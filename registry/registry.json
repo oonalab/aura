@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "oona",
-  "homepage": "https://github.com/oona/orbi/tree/main/packages/aura",
+  "homepage": "https://github.com/oonalab/aura",
   "items": [
     {
       "name": "aura",

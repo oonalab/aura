@@ -1,0 +1,13 @@
+packages:
+  - core
+  - site
+  - examples/*
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# Fallback for pnpm 10 before 10.28, which predates allowBuilds.
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

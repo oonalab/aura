@@ -3,7 +3,7 @@ export const metadata = {
   summary: "How to add a part, and what CI checks.",
 };
 
-Aura lives in `packages/aura`: `core/` is the `@oona/aura` package, `registry/` holds the items
+Aura is one repository: `core/` is the `@oona/aura` package, `registry/` holds the items
 the shadcn CLI installs, `site/` is this site, and `examples/` are two consumer projects. You
 need Node.js 24 and pnpm 10 or newer. The repository's `CONTRIBUTING.md` is the short version
 of this page.
@@ -32,11 +32,11 @@ Add a row for a new engine entry to `core/scripts/size-gate.mjs`, and for a new 
 pull request. The budgets are on [Performance](/performance/).
 
 ```sh
-pnpm --filter @oona/aura typecheck
-pnpm --filter @oona/aura test
-pnpm --filter @oona/aura build
+pnpm typecheck
+pnpm test
+pnpm build
 pnpm --filter @oona/aura size
-pnpm aura:registry && pnpm aura:css
+pnpm build:registry && pnpm check:css
 ```
 
 </Step>
@@ -60,34 +60,36 @@ pnpm --filter @oona/aura-site dev   # http://localhost:4174
 </Step>
 <Step title="Open the pull request">
 
-Describe the change from the user's side first, then how you verified it. Add a line to
-`CHANGELOG.md` under Unreleased.
+Describe the change from the user's side first, then how you verified it. Write the title as a
+[Conventional Commit](https://www.conventionalcommits.org/), such as `feat(agent): add a
+listening action`: it becomes the changelog line and decides the next version. Do not edit
+`CHANGELOG.md` or a version number.
 
 </Step>
 </Steps>
 
 ## What CI checks
 
-`.github/workflows/aura.yml` runs on every push and pull request that touches
-`packages/aura`, the lockfile or the workspace file. Each step is one command you can run
-locally, in this order.
+`.github/workflows/ci.yml` runs on every push to `main` and every pull request. Each step is one
+command you can run locally, in this order.
 
 | Step | Command | Fails when |
 | --- | --- | --- |
-| Typecheck | `pnpm --filter @oona/aura typecheck` | A type error in `core/`. |
-| Test | `pnpm --filter @oona/aura test` | A unit test fails. |
-| Build | `pnpm --filter @oona/aura build` | The engine does not bundle. |
+| Typecheck | `pnpm typecheck` | A type error in `core/`. |
+| Test | `pnpm test` | A unit test fails. |
+| Build | `pnpm build` | The engine does not bundle. |
 | Size budgets | `pnpm --filter @oona/aura size` | An engine entry is over its gzip budget. |
 | API reference | `pnpm --filter @oona/aura docs:api` | An export has no doc comment, or a doc link is broken. |
-| Registry | `pnpm aura:registry` | `registry.json` is invalid or names a missing file. |
-| CSS budgets | `pnpm aura:css` | An item's CSS, or all of it together, is over budget, or an item has no row. |
+| Registry | `pnpm build:registry` | `registry.json` is invalid or names a missing file. |
+| CSS budgets | `pnpm check:css` | An item's CSS, or all of it together, is over budget, or an item has no row. |
 | Docs site | `pnpm --filter @oona/aura-site build` | A page, a demo, the engine, the registry or the API reference is missing. |
 | Browser check | `pnpm --filter @oona/aura-site check` | A page is broken in Chromium or Firefox: a console error, a failed request, a blank canvas or sideways scroll. |
 | Examples | `pnpm --filter "@oona/aura-example-*" build` | A consumer project stops building, so an install path broke. |
+| Published package | `pnpm check:package` | The packed tarball is missing a file, or an entry does not import. |
 
 Later steps read what earlier ones build, so the order matters. The browser check first
 installs Chromium and Firefox with Playwright. No step needs a secret, and nothing is
-published.
+published. A separate check, `PR title`, reads the pull request's title.
 
 ## When a gate fails
 
@@ -100,9 +102,14 @@ published.
 | Browser check reports a blank canvas | An action or body drew nothing in that mode. Open the page in that mode locally. |
 | `--frozen-lockfile` fails | A `package.json` changed without the lockfile. |
 
+## Releases
+
+Merging to `main` keeps one release pull request up to date, with the next version and its
+changelog entry. Merging that pull request tags the version, runs every check above and publishes
+`@oona/aura` to npm. This site and the registry are published from `main` after every merge.
+
 ## Not automated yet
 
-- **Publishing to npm.** There is no release workflow. `@oona/aura` is published from `core/`.
 - **Safari.** The browser check covers Chromium and Firefox only.
 - **The registry in a real project.** The examples build against the workspace package, not
   through `shadcn add` from a published address.

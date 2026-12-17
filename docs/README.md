@@ -3,7 +3,7 @@
 The documentation is a site, not this folder. Its pages are MDX with live previews that run
 the real parts, so they do not read well as plain files on GitHub.
 
-- **Read it:** from the repository root, `pnpm aura:site`, then
+- **Read it:** from the repository root, `pnpm build:site`, then
   `pnpm --filter @oona/aura-site preview` and open http://localhost:4173.
 - **Edit it:** pages are in [`../site/content/`](../site/content), one folder per chapter:
   Start, The Agent, Foundations, Components, Patterns, Reference. The structure is in

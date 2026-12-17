@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*
+
+# Generated
+docs/api/
+registry/public/
+core/LICENSE
+core/NOTICE
+core/README.md
+
+# Local agent state
+.claude/agent-memory/
+.claude/settings.local.json

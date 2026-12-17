@@ -11,10 +11,10 @@ reference pages:
 From the repository root:
 
 ```sh
-pnpm aura:build && pnpm aura:registry      # once: the engine and the registry JSON
-pnpm --filter @oona/aura-site dev          # http://localhost:4174
-pnpm --filter @oona/aura-site build        # static export to packages/aura/site/dist
-pnpm --filter @oona/aura-site preview      # serve dist/ on http://localhost:4173
+pnpm build && pnpm build:registry      # once: the engine and the registry JSON
+pnpm --filter @oona/aura-site dev      # http://localhost:4174
+pnpm --filter @oona/aura-site build    # static export to site/dist
+pnpm --filter @oona/aura-site preview  # serve dist/ on http://localhost:4173
 ```
 
 `dev` and `build` run `scripts/prepare.mjs` first. It generates the registry CSS, copies the
@@ -319,8 +319,7 @@ blueprint; follow it.
 - Short sentences, active voice, British spelling (colour, behaviour).
 - Say what to do and why in one line each. No "simply", no "just", no marketing.
 - Name things by what the reader types: `AuraAgent`, `aura-panel`, `@oona/aura/paints`.
-- Prose that is still true in `packages/aura/docs/*.md` may be ported; check every claim
-  against the code in `core/` and `registry/` first.
+- Check every claim against the code in `core/` and `registry/` first.
 
 ## Before you hand a page back
 

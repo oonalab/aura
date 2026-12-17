@@ -3,11 +3,11 @@
 export const SITE_NAME = "Aura";
 export const SITE_DESCRIPTION = "A design system for interfaces where a person and an AI agent share the screen.";
 
-export const REPO_URL = "https://github.com/oona/orbi";
+export const REPO_URL = "https://github.com/oonalab/aura";
 /** Where this site's sources live in the repository. */
-export const SITE_SOURCE = `${REPO_URL}/edit/main/packages/aura/site`;
+export const SITE_SOURCE = `${REPO_URL}/edit/main/site`;
 
-/** "" at the root, "/orbi" under a GitHub Pages project path. Next's <Link> adds it itself. */
+/** "" at the root, "/aura" under a GitHub Pages project path. Next's <Link> adds it itself. */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** A URL for a static file in public/ or a generated file, with the base path. */
