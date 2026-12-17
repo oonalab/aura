@@ -1,0 +1,145 @@
+export const metadata = {
+  title: "Introduction",
+  summary: "The interface stays quiet. The agent moves.",
+};
+
+<Stage
+  demo="start/intro-stage"
+  minHeight={520}
+  className="place-items-stretch justify-items-center"
+  caption="One agent, three surfaces. In the chat it thinks, searches and writes. On the board it travels to each card it changes. In the document it rides the caret, then waits for you to keep or undo its line."
+/>
+
+## What Aura is
+
+Aura is a design system for interfaces where a person and an AI agent share the screen. It
+extends shadcn/ui: the theme and the parts install with the shadcn CLI, read your theme, and
+land in your repository as code you own. One small agent shows what your AI is doing, and it
+is the only thing that moves on its own; everything else stays quiet and monochrome.
+
+> **Pre-release.** Aura is being built inside Orbi, its first product. Nothing is published to
+> npm or to a public registry yet; [Installation](/installation/) shows how to install from a
+> local build.
+
+## What you can build
+
+Six patterns, each a few dozen lines. Every one has a page with the full scene and the steps
+to build it.
+
+<Example
+  title="Chat reply"
+  demo="start/build-chat"
+  description="One mark for the whole reply. It thinks, writes, says it is done, then rests. No typing dots, no spinner."
+  minHeight={220}
+/>
+
+[Build the chat reply](/chat-reply/)
+
+<Example
+  title="Voice mode"
+  demo="start/build-voice"
+  description="The agent takes the shape of a ring that follows the voice level. The agent listens, then speaks."
+  minHeight={260}
+/>
+
+[Build voice mode](/voice-mode/)
+
+<Example
+  title="Agent on a canvas"
+  demo="start/build-canvas"
+  description="Click a place. The agent leaves where it is and travels there on a spring, so you can see what it is working on."
+  minHeight={280}
+/>
+
+[Build the agent on a canvas](/agent-on-a-canvas/)
+
+<Example
+  title="Co-editing"
+  demo="start/build-co-editing"
+  description="Click at the end of the line, type a space and pause. The agent offers the rest of the sentence. Tab keeps it, Esc dismisses it."
+  minHeight={200}
+/>
+
+[Build co-editing](/co-editing/)
+
+<Example
+  title="Dashboard"
+  demo="start/build-dashboard"
+  description="Numbers stay ink and roll to their new value. Verdicts are plain words; a number the agent is still reading shows its work."
+  minHeight={220}
+/>
+
+[Build the dashboard](/dashboard/)
+
+<Example
+  title="Glass toolbar"
+  demo="start/build-glass-toolbar"
+  description="Scroll the list. The bar floats on glass, and content dissolves as it passes under it instead of being cut."
+  minHeight={320}
+/>
+
+[Build the glass toolbar](/glass-toolbar/)
+
+## What is inside
+
+Twenty-one registry items. Install any of them with
+`npx shadcn@latest add @oona/aura/<item>`; the theme is `@oona/aura` on its own. Each one
+costs only what you add; the sizes are on [Performance](/performance/).
+
+### Theme and foundations
+
+| Item | What it is | Page |
+| --- | --- | --- |
+| `@oona/aura` | The theme: four spring easings with their durations, and four glass utilities. Adds no colours. | [Motion](/motion/), [Glass](/glass/) |
+| `surfaces` | Depth by fill on shadcn's own variables: ground, panel, raised. The shape scale, two materials and the media world. | [Surfaces](/surfaces/) |
+| `type` | `aura-label`, the mono micro label, and `aura-num`, mono tabular numbers. | [Type and shape](/type/) |
+| `lights` | The agent's seven lights, each with a mark and an ink step for both schemes. The bloom dial, `aura-edge` and `aura-glow`. | [Light](/light/) |
+| `beam` | Light on an edge for the agent: it turns while the agent works, runs along an input, breathes while it offers or asks, and holds still when it is stuck. | [Light](/light/) |
+| `gradients` | The five named gradients, and `aura-lit-text`. A gradient always means light. | [Light](/light/) |
+| `field` | The lights as one slow mesh, for hero and empty states. | [Field](/field/) |
+
+### Motion and glass
+
+| Item | What it is | Page |
+| --- | --- | --- |
+| `enter` | `aura-enter`: arrive from a blur on the flow spring, leave faster. `aura-stack` staggers children. | [Motion](/motion/) |
+| `glass-touch` | `aura-press` sinks on press and springs back; `aura-light` follows the pointer. | [Glass](/glass/) |
+| `glass-morph` | `aura-morph`: a button that grows into its menu. | [Glass](/glass/) |
+| `scroll-edge` | Content dissolves under a floating bar instead of being cut by a line. | [Glass](/glass/) |
+| `controls` | What stock shadcn controls need to move the Aura way: segmented control, switch, lens. | [Controls](/controls/) |
+
+### The agent
+
+| Item | What it is | Page |
+| --- | --- | --- |
+| `agent` | `AuraAgent`: one body that morphs between nineteen actions, in three bodies. Server-rendered as an SVG still. | [Agent](/agent/) |
+| `cocreate` | `aura-owner-text`: text the agent proposed stays dimmed until a person keeps it. A whole surface wears the beam instead. | [Co-creation](/co-creation/) |
+
+Presence (the agent travelling to what it changes) is not an item. It is the engine entry
+`@oona/aura/presence`, imported where you need it. See [Presence](/presence/).
+
+### Components
+
+| Item | What it is | Page |
+| --- | --- | --- |
+| `meter` | `AuraMeter`: a bar for a measured fraction, such as an upload. Always ink. | [Meter](/meter/) |
+| `number` | `AuraNumber`: digits that roll to their new value. | [Number](/number/) |
+| `section-nav` | `AuraSectionNav`: a sticky rail on a wide container, jump pills on a narrow one, marking the section being read. | [Section nav](/section-nav/) |
+| `page-nav` | `AuraPageNav`: a rail of links between sibling pages, the open one marked. | [Page nav](/page-nav/) |
+| `stat` | `AuraStat`: a label, a rolling number and a verdict. | [Stat](/stat/) |
+| `work` | `AuraWork`: loading and progress as one part at four zooms, the question and its answers when the agent asks, and `aura-pending`, the fill for anything that waits. | [Work](/work/) |
+| `charts` | `AuraBars`, `AuraAxis`, `AuraDelta`, `AuraHeat`: grey first, one lit mark, no chart library. | [Charts](/charts/) |
+| `chat-parts` | `AuraThread`, `AuraMessage`, `AuraPrompt`. | [Chat parts](/chat-parts/) |
+
+Behind the items is one npm package, `@oona/aura`: the engines, in TypeScript, with no
+dependencies. The CLI adds it for you when an item needs it. Every entry is listed on
+[API](/api/).
+
+## Principles
+
+The interface is grey and the agent is light, and nothing on screen claims more than is
+known. [Principles](/principles/) explains each choice and what it rules out.
+
+## Related
+
+<Related ids={["installation", "first-agent", "agent", "theming"]} />

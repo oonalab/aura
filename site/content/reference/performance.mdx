@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "Performance",
+  summary: "Size budgets that CI enforces.",
+};
+
+This page is the one home for Aura's sizes. Every engine entry and every registry item's CSS
+has a gzip budget, and CI fails the build when one is exceeded. Budgets live in
+`core/scripts/size-gate.mjs` (engines) and `site/css-budget.mjs` (CSS). The "Measured" column
+was read from a build on 3 December 2026; CI holds the budget, not the measurement.
+
+## Engine budgets
+
+Each entry is measured as a browser would download it: the entry file and every chunk it
+imports, minified, then gzipped. Bytes.
+
+| Entry | Budget | Measured |
+| --- | --- | --- |
+| `@oona/aura` | 1,024 | 477 |
+| `@oona/aura/motion` | 1,024 | 463 |
+| `@oona/aura/agent` | 4,096 | 4,067 |
+| `@oona/aura/presence` | 1,600 | 1,565 |
+| `@oona/aura/glass` | 768 | 511 |
+| `@oona/aura/cocreate` | 2,304 | 2,163 |
+| `@oona/aura/paints` | 1,024 | 900 |
+| `@oona/aura/paints/glow` | 1,024 | 922 |
+| `@oona/aura/announce` | 512 | 338 |
+| `@oona/aura/reflow` | 1,280 | 1,057 |
+
+`@oona/aura/agent` has 29 bytes left. The next addition to the agent must go in its own entry.
+About 0.6 KB of `cocreate` is the spring and animation chunks that `presence` also loads, so a
+page with both pays for them once.
+
+### Add-ons
+
+Bodies and actions are only ever loaded beside the agent, and `presence/moves` beside
+`presence`, so each is budgeted on what it adds to its base.
+
+| Entry | Added to | Budget | Measured |
+| --- | --- | --- | --- |
+| `@oona/aura/presence/moves` | `presence` | 1,792 | 1,704 |
+| `@oona/aura/bodies/lines` | `agent` | 1,536 | 1,158 |
+| `@oona/aura/bodies/dotted-lines` | `agent` | 768 | 502 |
+| `@oona/aura/actions/working` | `agent` | 1,280 | 938 |
+| `@oona/aura/actions/planning` | `agent` | 768 | 506 |
+| `@oona/aura/actions/ring` (three ring-shaped actions) | `agent` | 1,024 | 637 |
+| The other sixteen actions | `agent` | 512 or 768 each | 236 to 434 each |
+
+A typical chat reply, the agent with `listening`, `thinking`, `writing` and `done`, comes to
+5,258 bytes.
+
+## CSS budgets
+
+Each registry item's CSS and variables, gzipped, on its own. Bytes. A project pays only for the
+items it adds, and Tailwind emits a utility only where it is used.
+
+| Item | Budget | Measured |
+| --- | --- | --- |
+| `aura` (the theme) | 1,536 | 863 |
+| `scroll-edge` | 512 | 316 |
+| `glass-touch` | 768 | 452 |
+| `glass-morph` | 768 | 369 |
+| `surfaces` | 1,024 | 693 |
+| `type` | 512 | 207 |
+| `lights` | 1,280 | 751 |
+| `beam` | 1,536 | 1,320 |
+| `gradients` | 768 | 418 |
+| `field` | 1,024 | 878 |
+| `enter` | 768 | 430 |
+| `controls` | 1,536 | 951 |
+| `cocreate` | 512 | 156 |
+| `agent` | 128 | 98 |
+| `number` | 512 | 356 |
+| `stat` | 512 | 281 |
+| `meter` | 768 | 394 |
+| `section-nav` | 128 | 0 |
+| `page-nav` | 128 | 0 |
+| `work` | 1,536 | 1,374 |
+| `charts` | 1,792 | 1,373 |
+| `chat-parts` | 768 | 530 |
+| **Every item together** | **14,336** | **12,210** |
+
+The agent item's only CSS hides its bloom layer in forced-colours mode.
+
+## Run the gates
+
+```sh
+pnpm --filter @oona/aura size   # engine budgets; needs a build first
+pnpm aura:css                   # CSS budgets
+```
+
+Both print the table above and exit with an error over budget. A new subpath or item adds a row
+to its file; raising a budget needs a reason in the pull request.
+
+## What runs when
+
+| Moment | What happens |
+| --- | --- |
+| Page load | Nothing. No entry runs code on import. |
+| Server or static render | Theme values are plain CSS; the agent is an inline SVG still in a sized box. |
+| An agent mounts | Its canvas draws the still's frame. Every agent shares one frame loop. |
+| An agent is off screen or the tab is hidden | It is not drawn. |
+| An agent is under 40 px | It draws at 30 fps instead of 60. |
+| Presence, co-creation, reflow | Each measures once per move, then animates only `transform`, `translate`, `opacity` or `clip-path`. |
+
+## Rules
+
+| Rule | Why |
+| --- | --- |
+| No DOM access at import time | Server and static rendering import every entry. |
+| No dependencies | Nothing to audit, nothing to duplicate in a bundle. |
+| `sideEffects: false`, one entry per part | You load what you import. |
+| Animate `transform`, `opacity`, `clip-path` | They stay off the layout path. |
+| Measure once per move, never per frame | No forced layout in a frame loop. |
+| CSS before script | A utility costs nothing until it is used. |

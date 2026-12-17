@@ -1,0 +1,1573 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "oona",
+  "homepage": "https://github.com/oona/orbi/tree/main/packages/aura",
+  "items": [
+    {
+      "name": "aura",
+      "type": "registry:item",
+      "title": "Aura theme",
+      "description": "The base every Aura part builds on: four spring easings with their durations, and four glass utilities (thin, regular, thick, clear) for surfaces that float. Adds no colours; Aura reads your shadcn variables.",
+      "cssVars": {
+        "theme": {
+          "ease-aura-snap": "linear(0,0.101,0.302,0.508,0.68,0.807,0.893,0.948,0.979,0.996,1.004,1.006,1.006,1.005,1)",
+          "aura-duration-snap": "349ms",
+          "ease-aura-flow": "linear(0,0.043,0.148,0.284,0.429,0.567,0.691,0.796,0.879,0.942,0.988,1.018,1.035,1.044,1.046,1.044,1.038,1.032,1.025,1.019,1.014,1.009,1.005,1.002,1,0.999,0.998,0.998,1)",
+          "aura-duration-flow": "706ms",
+          "ease-aura-bounce": "linear(0,0.031,0.112,0.226,0.357,0.494,0.627,0.748,0.854,0.942,1.012,1.063,1.098,1.118,1.126,1.124,1.116,1.103,1.087,1.069,1.052,1.036,1.022,1.011,1.001,0.994,0.989,0.986,0.984,0.984,0.985,0.986,0.988,0.991,0.993,0.995,0.997,0.998,1,1.001,1.001,1.002,1.002,1)",
+          "aura-duration-bounce": "1079ms",
+          "ease-aura-heavy": "linear(0,0.03,0.1,0.19,0.287,0.383,0.473,0.555,0.627,0.69,0.743,0.789,0.827,0.859,0.886,0.907,0.925,0.94,0.952,0.961,0.969,0.975,0.98,0.984,0.987,0.99,0.992,0.994,0.995,0.996,0.997,0.998,1)",
+          "aura-duration-heavy": "812ms"
+        }
+      },
+      "css": {
+        "@utility aura-glass-thin": {
+          "background-color": "color-mix(in oklab, var(--background) var(--aura-glass-fill, 20%), transparent)",
+          "-webkit-backdrop-filter": "blur(var(--aura-glass-blur, 12px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "backdrop-filter": "blur(var(--aura-glass-blur, 12px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.8))",
+          "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.35))",
+          "&:where(.dark, .dark *)": {
+            "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.2))",
+            "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.025))"
+          },
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "color-mix(in oklab, var(--background) 92%, transparent)"
+          },
+          "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
+            "background-color": "var(--background)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "background-color": "Canvas",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none",
+            "outline": "1px solid CanvasText",
+            "outline-offset": "-1px"
+          }
+        },
+        "@utility aura-glass": {
+          "background-color": "color-mix(in oklab, var(--background) var(--aura-glass-fill, 35%), transparent)",
+          "-webkit-backdrop-filter": "blur(var(--aura-glass-blur, 16px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "backdrop-filter": "blur(var(--aura-glass-blur, 16px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.8))",
+          "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.35))",
+          "&:where(.dark, .dark *)": {
+            "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.2))",
+            "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.025))"
+          },
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "color-mix(in oklab, var(--background) 92%, transparent)"
+          },
+          "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
+            "background-color": "var(--background)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "background-color": "Canvas",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none",
+            "outline": "1px solid CanvasText",
+            "outline-offset": "-1px"
+          }
+        },
+        "@utility aura-glass-thick": {
+          "background-color": "color-mix(in oklab, var(--background) var(--aura-glass-fill, 85%), transparent)",
+          "-webkit-backdrop-filter": "blur(var(--aura-glass-blur, 24px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "backdrop-filter": "blur(var(--aura-glass-blur, 24px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.8))",
+          "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.35))",
+          "&:where(.dark, .dark *)": {
+            "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.2))",
+            "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.025))"
+          },
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "color-mix(in oklab, var(--background) 92%, transparent)"
+          },
+          "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
+            "background-color": "var(--background)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "background-color": "Canvas",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none",
+            "outline": "1px solid CanvasText",
+            "outline-offset": "-1px"
+          }
+        },
+        "@utility aura-glass-clear": {
+          "background-color": "color-mix(in oklab, var(--background) var(--aura-glass-fill, 5%), transparent)",
+          "-webkit-backdrop-filter": "blur(var(--aura-glass-blur, 12px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "backdrop-filter": "blur(var(--aura-glass-blur, 12px)) saturate(var(--aura-glass-saturate, 1.8))",
+          "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.8))",
+          "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.35))",
+          "&:where(.dark, .dark *)": {
+            "--tw-inset-shadow": "inset 0 1px 0 0 rgb(255 255 255 / var(--aura-glass-light, 0.2))",
+            "--tw-inset-ring-shadow": "inset 0 0 0 1px rgb(255 255 255 / var(--aura-glass-rim, 0.025))"
+          },
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "color-mix(in oklab, var(--background) 92%, transparent)"
+          },
+          "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
+            "background-color": "var(--background)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "background-color": "Canvas",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none",
+            "outline": "1px solid CanvasText",
+            "outline-offset": "-1px"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/scroll-edge",
+      "type": "registry:item",
+      "title": "Aura scroll edge",
+      "description": "Content dissolves as it passes under a floating bar, instead of being cut by a line. One utility on the scroller, no script.",
+      "cssVars": {
+        "theme": {
+          "animate-aura-edge": "aura-edge linear both"
+        }
+      },
+      "css": {
+        "@property --aura-edge": {
+          "syntax": "\"<number>\"",
+          "inherits": "false",
+          "initial-value": "1"
+        },
+        "@keyframes aura-edge": {
+          "from": {
+            "--aura-edge": "0"
+          },
+          "to": {
+            "--aura-edge": "1"
+          }
+        },
+        "@utility aura-scroll-edge": {
+          "-webkit-mask-image": "linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--aura-edge, 1))) 0, #000 var(--aura-edge-top, 96px), #000 calc(100% - var(--aura-edge-bottom, 96px)), transparent 100%)",
+          "mask-image": "linear-gradient(to bottom, rgb(0 0 0 / calc(1 - var(--aura-edge, 1))) 0, #000 var(--aura-edge-top, 96px), #000 calc(100% - var(--aura-edge-bottom, 96px)), transparent 100%)",
+          "@supports (animation-timeline: scroll())": {
+            "animation": "--theme(--animate-aura-edge inline)",
+            "animation-timeline": "scroll(self)",
+            "animation-range": "0 60px"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/glass-touch",
+      "type": "registry:item",
+      "title": "Aura glass touch",
+      "description": "Glass that answers a finger: `aura-press` sinks on press and springs back, `aura-light` shows a highlight that follows the pointer (with `light()` from @oona/aura/glass).",
+      "dependencies": [
+        "@oona/aura"
+      ],
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@property --aura-lit": {
+          "syntax": "\"<number>\"",
+          "inherits": "false",
+          "initial-value": "0"
+        },
+        "@utility aura-press": {
+          "&:not(:active)": {
+            "transition": "scale --theme(--aura-duration-bounce inline) --theme(--ease-aura-bounce inline), --aura-lit 0.25s, background-color 0.15s, color 0.15s, opacity 0.15s, box-shadow 0.15s"
+          },
+          "&:active": {
+            "scale": "var(--aura-press-to, 0.93)",
+            "transition": "scale 90ms ease-out"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-press-to": "1"
+          }
+        },
+        "@utility aura-light": {
+          "background-image": "radial-gradient(var(--aura-light-size, 110px) circle at var(--aura-mx, 50%) var(--aura-my, 0%), rgb(255 255 255 / calc(var(--aura-light-strength, 0.5) * var(--aura-lit, 0))), transparent 70%)",
+          "transition": "--aura-lit 0.25s",
+          "&:hover": {
+            "--aura-lit": "var(--aura-light-hover, 0)"
+          },
+          "&:active": {
+            "--aura-lit": "1"
+          },
+          "&:where(.dark, .dark *)": {
+            "--aura-light-strength": "0.16"
+          },
+          "@media (forced-colors: active)": {
+            "background-image": "none"
+          },
+          "@media (hover: hover)": {
+            "--aura-light-hover": "1"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/glass-morph",
+      "type": "registry:component",
+      "title": "Aura glass morph",
+      "description": "One surface that grows into what it opens: a button that becomes its menu, a pill that becomes its panel. The `aura-morph` utility animates the size and cross-fades two children; `morph()` from @oona/aura/glass measures and switches them, and `AuraMorph` wraps both for React. `data-anchor=\"end\"` keeps both faces on the bottom edge, for a surface that grows upward.",
+      "files": [
+        {
+          "path": "items/morph/morph.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/morph.tsx"
+        }
+      ],
+      "dependencies": [
+        "@oona/aura"
+      ],
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@utility aura-morph": {
+          "contain": "layout",
+          "overflow": "hidden",
+          "width": "fit-content",
+          "transition": "width --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), height --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), border-radius --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline)",
+          "& > :where([data-morph])": {
+            "width": "max-content",
+            "transition": "opacity calc(0.18s * var(--aura-morph-motion, 1)), filter calc(0.25s * var(--aura-morph-motion, 1))"
+          },
+          "& > :where([data-morph=\"b\"])": {
+            "position": "absolute",
+            "top": "0",
+            "inset-inline-start": "0"
+          },
+          "&:where([data-anchor=\"end\"])": {
+            "display": "flex",
+            "flex-direction": "column",
+            "justify-content": "flex-end"
+          },
+          "&:where([data-anchor=\"end\"]) > :where([data-morph=\"b\"])": {
+            "top": "auto",
+            "bottom": "0"
+          },
+          "&:not([data-state=\"b\"]) > [data-morph=\"b\"], &[data-state=\"b\"] > [data-morph=\"a\"]": {
+            "opacity": "0",
+            "filter": "blur(6px)",
+            "pointer-events": "none"
+          },
+          "&[data-state=\"b\"] > [data-morph=\"b\"], &[data-state=\"a\"] > [data-morph=\"a\"]": {
+            "transition-delay": "calc(0.1s * var(--aura-morph-motion, 1))"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-morph-motion": "0",
+            "transition-duration": "0s"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/surfaces",
+      "type": "registry:item",
+      "title": "Aura surfaces",
+      "description": "Depth by fill, on shadcn's own variables: ground, panel and raised item. Adds the shape scale (panel, tile, glass radii), two materials for surfaces inside content that sits over a field or media, and the media world, where ink is white in both themes.",
+      "cssVars": {
+        "theme": {
+          "radius-aura-panel": "calc(var(--radius) + 4px)",
+          "radius-aura-tile": "calc(var(--radius) + 8px)",
+          "radius-aura-glass": "22px"
+        }
+      },
+      "css": {
+        "@utility aura-ground": {
+          "background-color": "var(--sidebar, var(--background))",
+          "color": "var(--foreground)"
+        },
+        "@utility aura-panel": {
+          "background-color": "var(--muted)",
+          "color": "var(--foreground)",
+          "border-radius": "calc(var(--radius) + 4px)"
+        },
+        "@utility aura-raised": {
+          "background-color": "var(--background)",
+          "color": "var(--foreground)",
+          "border-radius": "calc(var(--radius) + 4px)"
+        },
+        "@utility aura-material": {
+          "background-color": "color-mix(in oklab, var(--background) var(--aura-material-fill, 62%), transparent)",
+          "-webkit-backdrop-filter": "blur(12px) saturate(1.05)",
+          "backdrop-filter": "blur(12px) saturate(1.05)",
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "var(--background)"
+          },
+          "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
+            "background-color": "var(--background)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "background-color": "Canvas",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility aura-material-thick": {
+          "background-color": "color-mix(in oklab, var(--background) var(--aura-material-fill, 88%), transparent)",
+          "-webkit-backdrop-filter": "blur(24px) saturate(1.05)",
+          "backdrop-filter": "blur(24px) saturate(1.05)",
+          "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))": {
+            "background-color": "var(--background)"
+          },
+          "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)": {
+            "background-color": "var(--background)",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          },
+          "@media (forced-colors: active)": {
+            "background-color": "Canvas",
+            "-webkit-backdrop-filter": "none",
+            "backdrop-filter": "none"
+          }
+        },
+        "@utility aura-media": {
+          "color": "#fff",
+          "color-scheme": "dark",
+          "--background": "oklch(0.145 0 0)",
+          "--card": "oklch(0.175 0 0)",
+          "--card-foreground": "#fff",
+          "--popover": "oklch(0.175 0 0)",
+          "--popover-foreground": "#fff",
+          "--foreground": "#fff",
+          "--muted-foreground": "rgb(255 255 255 / 0.74)",
+          "--border": "rgb(255 255 255 / 0.16)",
+          "--input": "rgb(255 255 255 / 0.2)",
+          "--primary": "#fff",
+          "--primary-foreground": "oklch(0.145 0 0)",
+          "--secondary": "rgb(255 255 255 / 0.14)",
+          "--secondary-foreground": "#fff",
+          "--muted": "rgb(255 255 255 / 0.1)",
+          "--accent": "rgb(255 255 255 / 0.14)",
+          "--accent-foreground": "#fff",
+          "--ring": "rgb(255 255 255 / 0.6)",
+          "--aura-bloom": "0.6",
+          "--aura-cyan-mark": "#82e9fe",
+          "--aura-cyan-ink": "#b9edff",
+          "--aura-blue-mark": "#73b5ff",
+          "--aura-blue-ink": "#c6dcff",
+          "--aura-violet-mark": "#b59aff",
+          "--aura-violet-ink": "#d9d2ff",
+          "--aura-magenta-mark": "#ff7ede",
+          "--aura-magenta-ink": "#ffc4e2",
+          "--aura-mint-mark": "#6cf2b2",
+          "--aura-mint-ink": "#b4f9d6",
+          "--aura-amber-mark": "#ffcc69",
+          "--aura-amber-ink": "#ffe9a8",
+          "--aura-coral-mark": "#ff958e",
+          "--aura-coral-ink": "#ffc9c9"
+        }
+      }
+    },
+    {
+      "name": "aura/type",
+      "type": "registry:item",
+      "title": "Aura type",
+      "description": "Two type roles every Aura surface uses: `aura-label`, the quiet sentence-case label in your sans, and `aura-num`, mono tabular numbers.",
+      "css": {
+        "@utility aura-label": {
+          "font-family": "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
+          "font-size": "0.75rem",
+          "font-weight": "500",
+          "line-height": "1.35",
+          "color": "var(--muted-foreground)"
+        },
+        "@utility aura-num": {
+          "font-family": "var(--font-mono, ui-monospace, monospace)",
+          "font-weight": "600",
+          "letter-spacing": "-0.02em",
+          "font-variant-numeric": "tabular-nums",
+          "line-height": "1"
+        }
+      }
+    },
+    {
+      "name": "aura/lights",
+      "type": "registry:item",
+      "title": "Aura lights",
+      "description": "The agent's colours: seven lights, each with a mark step for shapes and an ink step for small text on a white surface, for both schemes, plus `--aura-warm`, the warm end of the spectrum. Adds the bloom dial, the glow recipe (`aura-glow`: a hot core and two halos) and a lit edge (`aura-edge`) for the moment work lands. Lights mean the agent; they never colour chrome or plain facts.",
+      "cssVars": {
+        "light": {
+          "aura-cyan": "#82e9fe",
+          "aura-cyan-mark": "#09a1b7",
+          "aura-cyan-ink": "#0a8091",
+          "aura-blue": "#73b5ff",
+          "aura-blue-mark": "#1e94ff",
+          "aura-blue-ink": "#0475d1",
+          "aura-violet": "#b59aff",
+          "aura-violet-mark": "#a278fe",
+          "aura-violet-ink": "#8a53ed",
+          "aura-magenta": "#ff7ede",
+          "aura-magenta-mark": "#f748d1",
+          "aura-magenta-ink": "#d319b1",
+          "aura-mint": "#6cf2b2",
+          "aura-mint-mark": "#04a66d",
+          "aura-mint-ink": "#058557",
+          "aura-amber": "#ffcc69",
+          "aura-amber-mark": "#bd8a05",
+          "aura-amber-ink": "#956d05",
+          "aura-coral": "#ff958e",
+          "aura-coral-mark": "#fe5956",
+          "aura-coral-ink": "#dd2d34",
+          "aura-warm": "#ffc29a"
+        },
+        "dark": {
+          "aura-cyan": "#82e9fe",
+          "aura-cyan-mark": "#82e9fe",
+          "aura-cyan-ink": "#82e9fe",
+          "aura-blue": "#73b5ff",
+          "aura-blue-mark": "#73b5ff",
+          "aura-blue-ink": "#73b5ff",
+          "aura-violet": "#b59aff",
+          "aura-violet-mark": "#b59aff",
+          "aura-violet-ink": "#b59aff",
+          "aura-magenta": "#ff7ede",
+          "aura-magenta-mark": "#ff7ede",
+          "aura-magenta-ink": "#ff7ede",
+          "aura-mint": "#6cf2b2",
+          "aura-mint-mark": "#6cf2b2",
+          "aura-mint-ink": "#6cf2b2",
+          "aura-amber": "#ffcc69",
+          "aura-amber-mark": "#ffcc69",
+          "aura-amber-ink": "#ffcc69",
+          "aura-coral": "#ff958e",
+          "aura-coral-mark": "#ff958e",
+          "aura-coral-ink": "#ff958e",
+          "aura-warm": "#ffc29a"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":root": {
+            "--aura-bloom": "0.3"
+          },
+          ".dark": {
+            "--aura-bloom": "0.6"
+          },
+          "[data-aura-bloom=\"off\"]": {
+            "--aura-bloom": "0"
+          },
+          "[data-aura-bloom=\"soft\"]": {
+            "--aura-bloom": "0.3"
+          },
+          "[data-aura-bloom=\"full\"]": {
+            "--aura-bloom": "0.8"
+          },
+          "[data-aura-light=\"cyan\"]": {
+            "--aura-hue": "var(--aura-cyan)",
+            "--aura-hue-mark": "var(--aura-cyan-mark)",
+            "--aura-hue-ink": "var(--aura-cyan-ink)"
+          },
+          "[data-aura-light=\"blue\"]": {
+            "--aura-hue": "var(--aura-blue)",
+            "--aura-hue-mark": "var(--aura-blue-mark)",
+            "--aura-hue-ink": "var(--aura-blue-ink)"
+          },
+          "[data-aura-light=\"violet\"]": {
+            "--aura-hue": "var(--aura-violet)",
+            "--aura-hue-mark": "var(--aura-violet-mark)",
+            "--aura-hue-ink": "var(--aura-violet-ink)"
+          },
+          "[data-aura-light=\"magenta\"]": {
+            "--aura-hue": "var(--aura-magenta)",
+            "--aura-hue-mark": "var(--aura-magenta-mark)",
+            "--aura-hue-ink": "var(--aura-magenta-ink)"
+          },
+          "[data-aura-light=\"mint\"]": {
+            "--aura-hue": "var(--aura-mint)",
+            "--aura-hue-mark": "var(--aura-mint-mark)",
+            "--aura-hue-ink": "var(--aura-mint-ink)"
+          },
+          "[data-aura-light=\"amber\"]": {
+            "--aura-hue": "var(--aura-amber)",
+            "--aura-hue-mark": "var(--aura-amber-mark)",
+            "--aura-hue-ink": "var(--aura-amber-ink)"
+          },
+          "[data-aura-light=\"coral\"]": {
+            "--aura-hue": "var(--aura-coral)",
+            "--aura-hue-mark": "var(--aura-coral-mark)",
+            "--aura-hue-ink": "var(--aura-coral-ink)"
+          }
+        },
+        "@utility aura-glow": {
+          "box-shadow": "0 0 2.8px color-mix(in oklch, color-mix(in oklch, var(--aura-hue, var(--aura-blue, #73b5ff)) 45%, #fff) calc(var(--aura-bloom, 0.3) * 250%), transparent), 0 0 8px color-mix(in oklch, var(--aura-hue, var(--aura-blue, #73b5ff)) calc(var(--aura-bloom, 0.3) * 170%), transparent), 0 0 24px 3.2px color-mix(in oklch, var(--aura-hue, var(--aura-blue, #73b5ff)) calc(var(--aura-bloom, 0.3) * 70%), transparent)",
+          "@media (forced-colors: active)": {
+            "box-shadow": "none"
+          }
+        },
+        "@utility aura-edge": {
+          "box-shadow": "inset 0 0 0 1.5px var(--aura-hue-mark, var(--aura-blue-mark, #1e94ff)), 0 0 3.1px color-mix(in oklch, color-mix(in oklch, var(--aura-hue, var(--aura-blue, #73b5ff)) 45%, #fff) calc(var(--aura-bloom, 0.3) * 250%), transparent), 0 0 9px color-mix(in oklch, var(--aura-hue, var(--aura-blue, #73b5ff)) calc(var(--aura-bloom, 0.3) * 170%), transparent), 0 0 27px 3.6px color-mix(in oklch, var(--aura-hue, var(--aura-blue, #73b5ff)) calc(var(--aura-bloom, 0.3) * 70%), transparent)",
+          "@media (forced-colors: active)": {
+            "outline": "2px solid Highlight",
+            "outline-offset": "-2px"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/beam",
+      "type": "registry:item",
+      "title": "Aura beam",
+      "description": "Light on an edge while the agent works, in three depths: a hairline on the edge, light that spills inside the surface, and bloom outside it, with a white-hot head and the colour trailing. Add `aura-beam`, then set `data-busy` while work is in flight. `data-beam=\"line\"` runs the bottom edge only (an input; it follows `--aura-level` when set), `data-beam=\"breathe\"` pulses the whole edge in place (waiting on the user). `data-beam=\"still\"` lights the whole edge with no motion (stuck). `data-aura-light` on the same element draws the beam in that one light. `data-strength` (`quiet`, `standard`, `vivid`) or `--aura-beam` (0 to 1) sets how much light spills; it multiplies with `--aura-bloom`, and the hairline always shows.",
+      "cssVars": {
+        "theme": {
+          "animate-aura-turn": "aura-turn 3s linear infinite",
+          "animate-aura-sweep": "aura-sweep 3s ease-in-out infinite alternate",
+          "animate-aura-breathe": "aura-breathe 3s ease-in-out infinite"
+        }
+      },
+      "css": {
+        "@property --aura-turn": {
+          "syntax": "\"<angle>\"",
+          "inherits": "false",
+          "initial-value": "0deg"
+        },
+        "@keyframes aura-turn": {
+          "to": {
+            "--aura-turn": "360deg"
+          }
+        },
+        "@property --aura-sweep": {
+          "syntax": "\"<percentage>\"",
+          "inherits": "false",
+          "initial-value": "50%"
+        },
+        "@keyframes aura-sweep": {
+          "from": {
+            "--aura-sweep": "12%"
+          },
+          "to": {
+            "--aura-sweep": "88%"
+          }
+        },
+        "@keyframes aura-breathe": {
+          "50%": {
+            "opacity": "calc(var(--aura-beam-o) * 0.3)"
+          }
+        },
+        "@utility aura-beam": {
+          "contain": "layout",
+          "&[data-strength=\"quiet\"]": {
+            "--aura-beam": "0.32"
+          },
+          "&[data-strength=\"standard\"]": {
+            "--aura-beam": "0.6"
+          },
+          "&[data-strength=\"vivid\"]": {
+            "--aura-beam": "1"
+          },
+          "&::before, &::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "border-radius": "inherit",
+            "pointer-events": "none",
+            "opacity": "0",
+            "transition": "opacity 0.4s",
+            "--aura-beam-g": "conic-gradient(in oklch from var(--aura-turn, 0deg), #0000 0 8%, color-mix(in oklch, var(--aura-c3, var(--aura-violet, #b59aff)) 50%, #0000) 16%, #0000 27% 44%, var(--aura-c1, var(--aura-cyan, #82e9fe)) 58%, var(--aura-c2, var(--aura-blue, #73b5ff)) 68%, var(--aura-c3, var(--aura-violet, #b59aff)) 77%, var(--aura-c4, var(--aura-magenta, #ff7ede)) 85%, var(--aura-c5, var(--aura-warm, #ffc29a)) 92%, #0000)",
+            "--aura-beam-x": "calc(50% + (var(--aura-sweep) - 50%) * max(0, -1 * var(--aura-level, -1)))"
+          },
+          "&::before": {
+            "inset": "-24px",
+            "padding": "24px",
+            "z-index": "-1",
+            "background": "var(--aura-beam-g)",
+            "filter": "blur(14px) saturate(1.5)",
+            "-webkit-mask": "linear-gradient(90deg, #000, #0005 6%, #0000 17% 83%, #0005 94%, #000) content-box, linear-gradient(#000, #0005 12%, #0000 36% 64%, #0005 88%, #000) content-box, linear-gradient(#000 0 0) content-box, linear-gradient(90deg, #0000, #0004 12px, #000 24px calc(100% - 24px), #0004 calc(100% - 12px), #0000), linear-gradient(#0000, #0004 12px, #000 24px calc(100% - 24px), #0004 calc(100% - 12px), #0000)",
+            "-webkit-mask-composite": "source-over, source-over, xor, source-in",
+            "mask": "linear-gradient(90deg, #000, #0005 6%, #0000 17% 83%, #0005 94%, #000) content-box, linear-gradient(#000, #0005 12%, #0000 36% 64%, #0005 88%, #000) content-box, linear-gradient(#000 0 0) content-box exclude, linear-gradient(90deg, #0000, #0004 12px, #000 24px calc(100% - 24px), #0004 calc(100% - 12px), #0000) intersect, linear-gradient(#0000, #0004 12px, #000 24px calc(100% - 24px), #0004 calc(100% - 12px), #0000)",
+            "--aura-beam-o": "min(1, var(--aura-beam, 0.32) * var(--aura-bloom, 0.3) * 1.6)"
+          },
+          "&::after": {
+            "inset": "-1px",
+            "padding": "1.2px",
+            "background": "conic-gradient(from var(--aura-turn, 0deg), #0000 70%, #fff 86%, #0000 95%), var(--aura-beam-g)",
+            "-webkit-mask": "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+            "-webkit-mask-composite": "xor",
+            "mask": "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)",
+            "--aura-beam-o": "calc(0.45 + 0.55 * var(--aura-beam, 0.32))"
+          },
+          "&[data-busy]::before, &[data-busy]::after": {
+            "opacity": "var(--aura-beam-o)",
+            "animation": "--theme(--animate-aura-turn inline)",
+            "animation-duration": "var(--aura-beam-speed, 3s)"
+          },
+          "&[data-beam=\"line\"]::before": {
+            "inset": "auto 0 0",
+            "padding": "0",
+            "block-size": "calc(16px + 56px * var(--aura-level, 0.5))",
+            "background": "radial-gradient(30% 100% at var(--aura-beam-x) 100%, color-mix(in oklch, var(--aura-c1, var(--aura-cyan, #82e9fe)) 70%, #0000), #0000 70%), radial-gradient(22% 80% at calc(var(--aura-beam-x) + 9%) 100%, color-mix(in oklch, var(--aura-c3, var(--aura-violet, #b59aff)) 75%, #0000), #0000 70%), radial-gradient(16% 70% at calc(var(--aura-beam-x) - 10%) 100%, color-mix(in oklch, var(--aura-c4, var(--aura-magenta, #ff7ede)) 55%, #0000), #0000 70%)",
+            "filter": "blur(7px)",
+            "-webkit-mask": "none",
+            "mask": "none"
+          },
+          "&[data-beam=\"line\"]::after": {
+            "inset": "0",
+            "padding": "0 0 1.5px",
+            "background": "radial-gradient(34% 100% at var(--aura-beam-x) 100%, #fff, var(--aura-c2, var(--aura-blue, #73b5ff)) 40%, #0000)"
+          },
+          "&[data-busy][data-beam=\"line\"]::before, &[data-busy][data-beam=\"line\"]::after": {
+            "animation": "--theme(--animate-aura-sweep inline)",
+            "animation-duration": "var(--aura-beam-speed, 3s)"
+          },
+          "&[data-beam=\"breathe\"]::before, &[data-beam=\"breathe\"]::after, &[data-beam=\"still\"]::before, &[data-beam=\"still\"]::after": {
+            "--aura-beam-g": "linear-gradient(120deg in oklch, var(--aura-c1, var(--aura-cyan, #82e9fe)), var(--aura-c2, var(--aura-blue, #73b5ff)), var(--aura-c3, var(--aura-violet, #b59aff)), var(--aura-c4, var(--aura-magenta, #ff7ede)), var(--aura-c5, var(--aura-warm, #ffc29a)))",
+            "background": "var(--aura-beam-g)"
+          },
+          "&[data-busy][data-beam=\"breathe\"]::before, &[data-busy][data-beam=\"breathe\"]::after": {
+            "animation": "--theme(--animate-aura-breathe inline)",
+            "animation-duration": "var(--aura-beam-speed, 3s)"
+          },
+          "&[data-busy][data-beam=\"still\"]::before, &[data-busy][data-beam=\"still\"]::after": {
+            "animation": "none"
+          },
+          "&[data-aura-light]": {
+            "--aura-c1": "var(--aura-hue)",
+            "--aura-c2": "var(--aura-hue)",
+            "--aura-c3": "var(--aura-hue)",
+            "--aura-c4": "var(--aura-hue)",
+            "--aura-c5": "var(--aura-hue)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-beam-speed": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "--aura-bloom": "0"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/gradients",
+      "type": "registry:item",
+      "title": "Aura gradients",
+      "description": "The five named gradients. A gradient always means light, and light means the agent: spectrum (the agent at work), live (the one mark the agent is pointing at), up and down (a rise or a fall the agent found), predicted (anything the agent estimates). `aura-lit-text` clips the live gradient to text.",
+      "css": {
+        "@utility aura-grad-spectrum": {
+          "background-image": "linear-gradient(90deg in oklch, var(--aura-cyan, #82e9fe), var(--aura-blue, #73b5ff), var(--aura-violet, #b59aff), var(--aura-magenta, #ff7ede), var(--aura-warm, #ffc29a))"
+        },
+        "@utility aura-grad-live": {
+          "background-image": "linear-gradient(180deg in oklch, var(--aura-cyan, #82e9fe), var(--aura-blue-mark, #1e94ff) 52%)"
+        },
+        "@utility aura-grad-up": {
+          "background-image": "linear-gradient(90deg in oklch, var(--aura-blue-mark, #1e94ff), var(--aura-cyan, #82e9fe))"
+        },
+        "@utility aura-grad-down": {
+          "background-image": "linear-gradient(270deg in oklch, var(--aura-coral-mark, #fe5956), var(--aura-magenta, #ff7ede))"
+        },
+        "@utility aura-grad-predicted": {
+          "background-image": "linear-gradient(90deg in oklch, var(--aura-violet, #b59aff), var(--aura-magenta, #ff7ede))"
+        },
+        "@utility aura-lit-text": {
+          "background-image": "linear-gradient(180deg in oklch, var(--aura-blue, #73b5ff), var(--aura-blue-ink, #0475d1))",
+          "-webkit-background-clip": "text",
+          "background-clip": "text",
+          "color": "transparent",
+          "filter": "drop-shadow(0 0 14px color-mix(in oklab, var(--aura-blue, #73b5ff) calc(var(--aura-bloom, 0.3) * 120%), transparent))",
+          "&:where(.dark, .dark *)": {
+            "background-image": "linear-gradient(180deg in oklch, var(--aura-cyan, #82e9fe), var(--aura-blue, #73b5ff) 62%)"
+          },
+          "@media (forced-colors: active)": {
+            "background-image": "none",
+            "color": "CanvasText",
+            "filter": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/field",
+      "type": "registry:item",
+      "title": "Aura field",
+      "description": "The lights as one slow mesh: a place the agent lives in, never a fill for chrome. Vivid (`spectrum`, `dawn`, `dusk`) is a fixed world like media; `data-quiet` is a wash that follows the theme, for home and empty states.",
+      "cssVars": {
+        "theme": {
+          "animate-aura-field": "aura-field 26s ease-in-out infinite alternate"
+        }
+      },
+      "css": {
+        "@keyframes aura-field": {
+          "to": {
+            "background-position": "0 0, 100% 60%, 20% 100%, 0% 30%, 80% 0%, 0 0"
+          }
+        },
+        "@utility aura-field": {
+          "--aura-field-1": "var(--aura-cyan, #82e9fe)",
+          "--aura-field-2": "var(--aura-blue-mark, #1e94ff)",
+          "--aura-field-3": "var(--aura-violet, #b59aff)",
+          "--aura-field-4": "var(--aura-magenta, #ff7ede)",
+          "--aura-field-0": "#1c3fb4",
+          "--aura-f1": "var(--aura-field-1)",
+          "--aura-f2": "var(--aura-field-2)",
+          "--aura-f3": "var(--aura-field-3)",
+          "--aura-f4": "var(--aura-field-4)",
+          "--aura-f0": "var(--aura-field-0)",
+          "isolation": "isolate",
+          "background": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E\"), radial-gradient(42% 56% at 14% 16%, var(--aura-f1), transparent 70%), radial-gradient(46% 60% at 88% 20%, var(--aura-f3), transparent 70%), radial-gradient(50% 64% at 76% 92%, var(--aura-f4), transparent 70%), radial-gradient(52% 62% at 18% 90%, var(--aura-f2), transparent 72%), var(--aura-f0)",
+          "background-size": "160px 160px, 170% 170%, 170% 170%, 170% 170%, 170% 170%, auto",
+          "background-position": "0 0, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0 0",
+          "animation": "--theme(--animate-aura-field inline)",
+          "animation-duration": "var(--aura-field-speed, 26s)",
+          "&[data-field=\"dawn\"]": {
+            "--aura-field-1": "var(--aura-cyan, #82e9fe)",
+            "--aura-field-2": "#2466e6",
+            "--aura-field-3": "var(--aura-blue, #73b5ff)",
+            "--aura-field-4": "#7fe3ff",
+            "--aura-field-0": "#2466e6"
+          },
+          "&[data-field=\"dusk\"]": {
+            "--aura-field-1": "var(--aura-violet, #b59aff)",
+            "--aura-field-2": "#5a3fd6",
+            "--aura-field-3": "var(--aura-magenta, #ff7ede)",
+            "--aura-field-4": "var(--aura-blue-mark, #1e94ff)",
+            "--aura-field-0": "#2a1f7a"
+          },
+          "&[data-quiet]": {
+            "--aura-f0": "var(--background)",
+            "--aura-f1": "color-mix(in oklab, var(--aura-field-1) var(--aura-field-mix, 20%), var(--background))",
+            "--aura-f2": "color-mix(in oklab, var(--aura-field-2) var(--aura-field-mix, 20%), var(--background))",
+            "--aura-f3": "color-mix(in oklab, var(--aura-field-3) var(--aura-field-mix, 20%), var(--background))",
+            "--aura-f4": "color-mix(in oklab, var(--aura-field-4) var(--aura-field-mix, 20%), var(--background))"
+          },
+          "&:where(.dark, .dark *)": {
+            "--aura-field-mix": "26%"
+          },
+          "&[data-still]": {
+            "animation": "none"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-field-speed": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "background": "Canvas",
+            "animation": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/enter",
+      "type": "registry:component",
+      "files": [
+        {
+          "path": "items/enter/leave.ts",
+          "type": "registry:lib",
+          "target": "lib/aura/leave.ts"
+        }
+      ],
+      "title": "Aura enter",
+      "description": "Arrive and leave. `aura-enter` brings an element in from a blur, up 14px, on the flow spring when it is inserted, and takes it out in 180ms when `data-out` is set: leaving is faster than arriving. `aura-stack` staggers its children by 60ms. `useAuraLeave` keeps a removed React value mounted for those 180ms.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@utility aura-enter": {
+          "transform-origin": "var(--aura-origin-x, 50%) var(--aura-origin-y, 50%)",
+          "transition": "opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), translate --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), scale --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), filter 0.34s cubic-bezier(0.16, 1, 0.3, 1)",
+          "transition-delay": "calc(var(--aura-i, 0) * var(--aura-stagger, 60ms))",
+          "@starting-style": {
+            "opacity": "0",
+            "translate": "0 var(--aura-enter-rise, 14px)",
+            "scale": "var(--aura-enter-scale, 0.92)",
+            "filter": "blur(var(--aura-enter-blur, 8px))"
+          },
+          "&[data-out]": {
+            "opacity": "0",
+            "scale": "0.96",
+            "filter": "blur(4px)",
+            "transition-duration": "0.18s",
+            "transition-timing-function": "cubic-bezier(0.6, 0, 0.9, 0.35)",
+            "transition-delay": "0s"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-enter-rise": "0px",
+            "--aura-enter-scale": "1",
+            "--aura-enter-blur": "0px",
+            "--aura-stagger": "0ms"
+          }
+        },
+        "@utility aura-stack": {
+          "& > :nth-child(2)": {
+            "--aura-i": "1"
+          },
+          "& > :nth-child(3)": {
+            "--aura-i": "2"
+          },
+          "& > :nth-child(4)": {
+            "--aura-i": "3"
+          },
+          "& > :nth-child(5)": {
+            "--aura-i": "4"
+          },
+          "& > :nth-child(6)": {
+            "--aura-i": "5"
+          },
+          "& > :nth-child(7)": {
+            "--aura-i": "6"
+          },
+          "& > :nth-child(8)": {
+            "--aura-i": "7"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/controls",
+      "type": "registry:item",
+      "title": "Aura controls",
+      "description": "What stock shadcn components need to move the Aura way: `aura-seg` (a segmented control whose thumb slides as one piece), `aura-switch` (a thumb that stretches under a press), `aura-lens` (a slider thumb that becomes clear glass while held) and two animations, `animate-aura-pop-in` and `animate-aura-pop-out`.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-aura-pop-in": "aura-pop-in 706ms linear(0,0.043,0.148,0.284,0.429,0.567,0.691,0.796,0.879,0.942,0.988,1.018,1.035,1.044,1.046,1.044,1.038,1.032,1.025,1.019,1.014,1.009,1.005,1.002,1,0.999,0.998,0.998,1) both",
+          "animate-aura-pop-out": "aura-pop-out 0.18s cubic-bezier(0.6, 0, 0.9, 0.35) both"
+        }
+      },
+      "css": {
+        "@keyframes aura-pop-in": {
+          "from": {
+            "opacity": "0",
+            "scale": "var(--aura-pop-from, 0.92)",
+            "filter": "blur(var(--aura-pop-blur, 8px))"
+          }
+        },
+        "@keyframes aura-pop-out": {
+          "to": {
+            "opacity": "0",
+            "scale": "var(--aura-pop-to, 0.96)",
+            "filter": "blur(calc(var(--aura-pop-blur, 8px) / 2))"
+          }
+        },
+        "@utility aura-seg": {
+          "contain": "layout",
+          "&::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset-block": "3px",
+            "inset-inline-start": "3px",
+            "inline-size": "calc((100% - 6px) / var(--aura-seg-n, 2))",
+            "translate": "calc(var(--aura-seg-i, 0) * 100%) 0",
+            "border-radius": "calc(var(--radius) - 3px)",
+            "background-color": "var(--background)",
+            "box-shadow": "0 1px 2px rgb(0 0 0 / 0.08)",
+            "z-index": "-1",
+            "transition": "translate --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), scale 0.2s",
+            "transition-duration": "var(--aura-seg-speed, --theme(--aura-duration-flow inline)), 0.2s"
+          },
+          "&:active::before": {
+            "scale": "1.04 0.94"
+          },
+          "&:where(.dark, .dark *)::before": {
+            "background-color": "color-mix(in oklab, var(--foreground) 14%, transparent)",
+            "box-shadow": "none"
+          },
+          "& > [data-state=\"active\"], & > [aria-selected=\"true\"], & > [aria-pressed=\"true\"], & > [data-state=\"on\"]": {
+            "background-color": "transparent !important",
+            "box-shadow": "none !important",
+            "border-color": "transparent !important"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-seg-speed": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "--aura-seg-speed": "0s"
+          }
+        },
+        "@utility aura-switch": {
+          "&[data-state] > *": {
+            "transition": "inline-size 0.18s, translate --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), background-color 0.2s",
+            "transition-duration": "0.18s, var(--aura-switch-speed, --theme(--aura-duration-flow inline)), 0.2s"
+          },
+          "&:active > *": {
+            "inline-size": "1.25rem"
+          },
+          "&[data-state=\"checked\"]:active > *": {
+            "--tw-translate-x": "calc(100% - 0.625rem)",
+            "translate": "calc(100% - 0.625rem) 0"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-switch-speed": "0s"
+          }
+        },
+        "@utility aura-lens": {
+          "transition": "scale --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), background-color 0.2s, box-shadow 0.2s",
+          "transition-duration": "var(--aura-lens-speed, --theme(--aura-duration-flow inline)), 0.2s, 0.2s",
+          "&:active, &[data-held]": {
+            "scale": "1.55 1.3",
+            "background-color": "rgb(255 255 255 / 0.16)",
+            "border-color": "transparent",
+            "-webkit-backdrop-filter": "blur(1.5px) brightness(1.15)",
+            "backdrop-filter": "blur(1.5px) brightness(1.15)",
+            "box-shadow": "inset 0 0 0 1.5px rgb(255 255 255 / 0.75), inset 0 6px 10px -6px rgb(255 255 255 / 0.8), 0 4px 14px rgb(0 0 0 / 0.25)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-lens-speed": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "--aura-lens-speed": "0s"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/cocreate",
+      "type": "registry:item",
+      "title": "Aura co-creation",
+      "description": "Ownership in running text: `aura-owner-text` dims what the agent proposed until a person keeps it, and suggestions from `suggest()` are styled as not yours yet. A whole surface the agent owns or offers wears the beam instead. The helpers (notice, carry, arrange, suggest) come from @oona/aura/cocreate.",
+      "dependencies": [
+        "@oona/aura"
+      ],
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@layer base": {
+          "[data-aura-suggestion]": {
+            "color": "color-mix(in oklab, currentColor 50%, transparent)"
+          }
+        },
+        "@utility aura-owner-text": {
+          "transition": "color 0.3s",
+          "&[data-owner=\"agent\"]": {
+            "color": "color-mix(in oklab, currentColor 55%, transparent)"
+          }
+        }
+      }
+    },
+    {
+      "name": "aura/agent",
+      "type": "registry:component",
+      "title": "Aura agent",
+      "description": "The agent: one body that morphs between actions. Server-rendered as an SVG still, drawn on a canvas once mounted. `bloom` adds a blurred halo for the `glow` paint.",
+      "dependencies": [
+        "@oona/aura"
+      ],
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@utility aura-agent-bloom": {
+          "@media (forced-colors: active)": {
+            "display": "none"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/agent/agent.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/agent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/number",
+      "type": "registry:component",
+      "title": "Aura number",
+      "description": "A number whose digits roll to their new value instead of being swapped. Real text for assistive technology; mono and tabular so nothing shifts.",
+      "registryDependencies": [
+        "@oona/aura",
+        "@oona/aura/type"
+      ],
+      "css": {
+        "@utility aura-roll": {
+          "display": "inline-flex",
+          "line-height": "1",
+          "white-space": "pre",
+          "font-variant-numeric": "tabular-nums",
+          "& [data-digit]": {
+            "display": "block",
+            "block-size": "1em",
+            "overflow": "hidden"
+          },
+          "& [data-digit]::before": {
+            "content": "\"0\\A 1\\A 2\\A 3\\A 4\\A 5\\A 6\\A 7\\A 8\\A 9\"",
+            "white-space": "pre",
+            "display": "block",
+            "translate": "0 calc(var(--aura-d, 0) * -10%)",
+            "transition": "translate --theme(--aura-duration-heavy inline) --theme(--ease-aura-heavy inline)",
+            "transition-delay": "calc(var(--aura-k, 0) * var(--aura-roll-stagger, 70ms))",
+            "transition-duration": "var(--aura-roll-speed, --theme(--aura-duration-heavy inline))"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-roll-speed": "0s",
+            "--aura-roll-stagger": "0ms"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/number/number.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/stat",
+      "type": "registry:component",
+      "title": "Aura stat",
+      "description": "A stat tile: a label, a rolling number, and a verdict in plain words. The number stays ink.",
+      "registryDependencies": [
+        "@oona/aura/number",
+        "@oona/aura/type"
+      ],
+      "css": {
+        "@utility aura-stat": {
+          "box-sizing": "border-box",
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "0.625rem",
+          "min-inline-size": "0",
+          "padding": "1rem",
+          "border-radius": "calc(var(--radius) + 8px)",
+          "background-color": "var(--muted)",
+          "color": "var(--foreground)",
+          "& > [data-foot]": {
+            "display": "flex",
+            "flex-wrap": "wrap",
+            "justify-content": "space-between",
+            "align-items": "center",
+            "gap": "0.5rem 0.625rem",
+            "font-size": "0.78125rem",
+            "color": "var(--muted-foreground)"
+          },
+          "& > [data-foot] > [data-verdict]": {
+            "color": "var(--foreground)",
+            "font-weight": "500"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/stat/stat.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/meter",
+      "type": "registry:component",
+      "title": "Aura meter",
+      "description": "A bar for a real, measured fraction (an upload, an export, storage used) that grows on the spring. Always ink. Agent work has no known length, so it never gets a meter: see `aura/work`.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@utility aura-meter": {
+          "contain": "layout",
+          "block-size": "8px",
+          "border-radius": "999px",
+          "overflow": "hidden",
+          "background-color": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "& > i": {
+            "position": "absolute",
+            "inset": "0",
+            "border-radius": "inherit",
+            "background-color": "var(--primary)",
+            "transform-origin": "0 50%",
+            "scale": "var(--aura-v, 0) 1",
+            "transition": "scale --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline)",
+            "transition-duration": "var(--aura-meter-speed, --theme(--aura-duration-flow inline))"
+          },
+          "&:where([dir=\"rtl\"], [dir=\"rtl\"] *) > i": {
+            "transform-origin": "100% 50%"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-meter-speed": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "outline": "1px solid CanvasText",
+            "--primary": "Highlight"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/meter/meter.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/section-nav",
+      "type": "registry:component",
+      "title": "Aura section nav",
+      "description": "A long page's section nav: a sticky rail of names on a wide container, a sticky glass row of jump pills on a narrow one. Marks the section being read and scrolls to the one pressed. Switches on its own container, never the window.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "files": [
+        {
+          "path": "items/section-nav/section-nav.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/section-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/page-nav",
+      "type": "registry:component",
+      "title": "Aura page nav",
+      "description": "A rail of links between sibling pages, such as the chapters of a guide, with the open page on a muted fill.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "files": [
+        {
+          "path": "items/page-nav/page-nav.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/page-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/work",
+      "type": "registry:component",
+      "title": "Aura work",
+      "description": "Loading and progress as one part at four zooms: `AuraWork` shows the mark (`pulse`), the mark with what it is doing and the time (`line`), its last few thoughts (`thought`) or everything so far (`trace`), and zooms in on its own as time passes. While `waiting` or `stopped` it carries the ask: `say` is the question or the reason and `children` are the answers. It draws no beam; the surface that holds it does. Adds `aura-work` and `aura-pending`, the fill for any element that waits: it keeps its box, hides its content and fills with ink dots; `data-live` runs a wave over the part being made now.",
+      "registryDependencies": [
+        "@oona/aura/agent"
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-aura-wave": "aura-wave 2.2s ease-in-out infinite"
+        }
+      },
+      "css": {
+        "@property --aura-wave": {
+          "syntax": "\"<percentage>\"",
+          "inherits": "false",
+          "initial-value": "50%"
+        },
+        "@keyframes aura-wave": {
+          "from": {
+            "--aura-wave": "105%"
+          },
+          "to": {
+            "--aura-wave": "-5%"
+          }
+        },
+        "@utility aura-work": {
+          "display": "inline-flex",
+          "flex-direction": "column",
+          "max-inline-size": "100%",
+          "min-inline-size": "0",
+          "padding": "4px",
+          "border-radius": "calc(var(--radius) + 8px)",
+          "transition": "opacity var(--aura-work-t, 0.45s), background-color var(--aura-work-t, 0.45s), padding var(--aura-work-t, 0.45s) cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "--aura-w": "0",
+          "&[data-zoom=\"none\"]": {
+            "opacity": "0",
+            "pointer-events": "none"
+          },
+          "&:not([data-zoom=\"none\"], [data-zoom=\"pulse\"])": {
+            "--aura-w": "1",
+            "padding": "8px 14px 8px 10px",
+            "background-color": "color-mix(in oklab, var(--foreground) 6%, transparent)"
+          },
+          "& > button": {
+            "display": "flex",
+            "align-items": "center",
+            "gap": "calc(var(--aura-w) * 10px)",
+            "min-inline-size": "0",
+            "text-align": "start",
+            "cursor": "pointer",
+            "border-radius": "inherit",
+            "outline": "none",
+            "transition": "gap var(--aura-work-t, 0.45s) cubic-bezier(0.2, 0.8, 0.2, 1)"
+          },
+          "&:has(> button:focus-visible)": {
+            "box-shadow": "0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)"
+          },
+          "&:has(> [data-ask])": {
+            "flex-flow": "row wrap",
+            "align-items": "center"
+          },
+          "& > [data-ask]": {
+            "display": "flex",
+            "flex-wrap": "wrap",
+            "gap": "6px",
+            "margin": "2px 0 2px auto",
+            "padding-inline-start": "12px"
+          },
+          "&:has(> [data-ask]) [data-say]": {
+            "white-space": "normal"
+          },
+          "& [data-say], & time": {
+            "max-inline-size": "calc(var(--aura-w) * 28rem)",
+            "opacity": "var(--aura-w)",
+            "overflow": "hidden",
+            "white-space": "nowrap",
+            "transition": "max-inline-size var(--aura-work-t, 0.45s) cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--aura-work-t, 0.45s)"
+          },
+          "& [data-say]": {
+            "font-size": "0.875rem",
+            "min-inline-size": "0"
+          },
+          "& [data-say] > span": {
+            "display": "block",
+            "text-overflow": "ellipsis",
+            "overflow": "hidden",
+            "transition": "translate var(--aura-work-t, 0.45s) cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--aura-work-t, 0.45s)",
+            "@starting-style": {
+              "translate": "0 100%",
+              "opacity": "0"
+            }
+          },
+          "& time": {
+            "max-inline-size": "calc(var(--aura-w) * 4rem)",
+            "font-family": "var(--font-mono, ui-monospace, monospace)",
+            "font-size": "0.75rem",
+            "font-variant-numeric": "tabular-nums",
+            "color": "var(--muted-foreground)"
+          },
+          "& [data-thoughts]": {
+            "display": "grid",
+            "grid-template-rows": "0fr",
+            "inline-size": "0",
+            "min-inline-size": "100%",
+            "opacity": "0",
+            "transition": "grid-template-rows var(--aura-work-t, 0.45s) cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--aura-work-t, 0.45s), margin var(--aura-work-t, 0.45s)"
+          },
+          "&[data-zoom=\"thought\"] [data-thoughts], &[data-zoom=\"trace\"] [data-thoughts]": {
+            "inline-size": "auto",
+            "grid-template-rows": "1fr",
+            "opacity": "1",
+            "margin-block-start": "8px"
+          },
+          "& ol": {
+            "min-block-size": "0",
+            "overflow": "hidden",
+            "margin": "0",
+            "padding-inline-start": "30px",
+            "list-style": "none",
+            "font-size": "0.8125rem",
+            "line-height": "1.6",
+            "color": "var(--muted-foreground)"
+          },
+          "&[data-zoom=\"thought\"] ol": {
+            "display": "flex",
+            "flex-direction": "column",
+            "justify-content": "flex-end",
+            "max-block-size": "4.8em",
+            "mask-image": "linear-gradient(#0000, #000 62%)"
+          },
+          "&[data-zoom=\"trace\"] ol": {
+            "max-block-size": "15rem",
+            "overflow-y": "auto"
+          },
+          "& li": {
+            "transition": "opacity var(--aura-work-t, 0.45s), translate var(--aura-work-t, 0.45s) cubic-bezier(0.2, 0.8, 0.2, 1)",
+            "@starting-style": {
+              "opacity": "0",
+              "translate": "0 6px"
+            }
+          },
+          "& li:last-child": {
+            "color": "var(--foreground)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-work-t": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "outline": "1px solid CanvasText"
+          }
+        },
+        "@utility aura-pending": {
+          "color": "transparent !important",
+          "background": "radial-gradient(circle, color-mix(in oklab, var(--foreground) var(--aura-dot, 22%), #0000) 1px, #0000 1.5px) center / 7px 7px !important",
+          "border-color": "transparent",
+          "box-shadow": "none",
+          "pointer-events": "none",
+          "user-select": "none",
+          "& *": {
+            "visibility": "hidden"
+          },
+          "&[data-live]": {
+            "--aura-dot": "75%",
+            "-webkit-mask": "linear-gradient(#0000004d 0 0), linear-gradient(100deg, #0000 35%, #000, #0000 65%) var(--aura-wave) 0 / 300% 100% no-repeat",
+            "mask": "linear-gradient(#0000004d 0 0), linear-gradient(100deg, #0000 35%, #000, #0000 65%) var(--aura-wave) 0 / 300% 100% no-repeat",
+            "animation": "--theme(--animate-aura-wave inline)",
+            "animation-duration": "var(--aura-wave-speed, 2.2s)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-wave-speed": "0s"
+          },
+          "@media (forced-colors: active)": {
+            "outline": "1px dashed GrayText"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/work/work.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/charts",
+      "type": "registry:component",
+      "title": "Aura charts",
+      "description": "Charts drawn grey first: bars (with a usual band, a baseline, a predicted range, an axis and tooltips), two-sided ink bars against a baseline, and a heat grid. Light marks only what the agent is pointing at or estimating. CSS and plain elements; no chart library.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@utility aura-bars": {
+          "contain": "layout",
+          "display": "flex",
+          "align-items": "flex-end",
+          "gap": "5px",
+          "block-size": "var(--aura-chart, 120px)",
+          "border-block-end": "1px solid var(--border)",
+          "& > i": {
+            "flex": "1",
+            "min-inline-size": "0",
+            "border-radius": "4px 4px 0 0",
+            "background-color": "color-mix(in oklab, var(--foreground) 22%, transparent)",
+            "block-size": "calc(var(--aura-v, 0.5) * 100%)",
+            "transition": "block-size --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), background-color 0.3s, box-shadow 0.5s",
+            "transition-delay": "calc(var(--aura-i, 0) * var(--aura-chart-stagger, 18ms)), 0s, 0s"
+          },
+          "&[data-off] > i": {
+            "block-size": "0"
+          },
+          "& > i[data-strong]": {
+            "background-color": "var(--foreground)"
+          },
+          "& > i[data-live]": {
+            "background-image": "linear-gradient(180deg in oklch, var(--aura-cyan, #82e9fe), var(--aura-blue-mark, #1e94ff) 52%)",
+            "box-shadow": "inset 0 1.5px 0 #fff, 0 0 3.1px color-mix(in oklch, color-mix(in oklch, var(--aura-blue, #73b5ff) 45%, #fff) calc(var(--aura-bloom, 0.3) * 250%), transparent), 0 0 9px color-mix(in oklch, var(--aura-blue, #73b5ff) calc(var(--aura-bloom, 0.3) * 170%), transparent), 0 0 27px 3.6px color-mix(in oklch, var(--aura-blue, #73b5ff) calc(var(--aura-bloom, 0.3) * 70%), transparent)"
+          },
+          "& > i[data-predicted]": {
+            "background-color": "transparent",
+            "background-image": "linear-gradient(180deg, color-mix(in oklab, var(--aura-violet-mark, #a278fe) 45%, transparent), color-mix(in oklab, var(--aura-magenta-mark, #f748d1) 25%, transparent))",
+            "outline": "1.5px dashed var(--aura-violet-mark, #a278fe)",
+            "outline-offset": "-1.5px"
+          },
+          "& > [data-band]": {
+            "position": "absolute",
+            "inset-inline": "0",
+            "background-color": "color-mix(in oklab, var(--foreground) 7%, transparent)",
+            "pointer-events": "none",
+            "z-index": "-1"
+          },
+          "& > [data-base]": {
+            "position": "absolute",
+            "inset-inline": "0",
+            "border-block-start": "1px dashed var(--muted-foreground)",
+            "pointer-events": "none"
+          },
+          "& > i[data-tip]": {
+            "position": "relative",
+            "outline-offset": "2px"
+          },
+          "& > i[data-tip]:focus-visible": {
+            "outline": "2px solid var(--ring)"
+          },
+          "& > i[data-tip]::after": {
+            "content": "attr(data-tip)",
+            "position": "absolute",
+            "inset-block-end": "calc(100% + 6px)",
+            "inset-inline-start": "50%",
+            "translate": "-50% 4px",
+            "z-index": "2",
+            "pointer-events": "none",
+            "padding": "0.3125rem 0.5625rem",
+            "border-radius": "999px",
+            "background-color": "oklch(0.205 0 0)",
+            "color": "#fafafa",
+            "box-shadow": "inset 0 0 0 1px rgb(255 255 255 / 0.14)",
+            "font-family": "var(--font-mono, ui-monospace, monospace)",
+            "font-size": "0.71875rem",
+            "font-weight": "500",
+            "line-height": "1.2",
+            "white-space": "nowrap",
+            "opacity": "0",
+            "transition": "opacity 0.15s, translate 0.2s"
+          },
+          "& > i[data-tip]:hover::after, & > i[data-tip]:focus::after": {
+            "opacity": "1",
+            "translate": "-50% 0"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-chart-stagger": "0ms"
+          },
+          "@media (forced-colors: active)": {
+            "--foreground": "CanvasText",
+            "--aura-bloom": "0"
+          }
+        },
+        "@utility aura-delta": {
+          "display": "grid",
+          "grid-template-columns": "minmax(0, 130px) minmax(0, 1fr) 58px",
+          "gap": "0.625rem",
+          "align-items": "center",
+          "font-size": "0.84375rem",
+          "color": "var(--foreground)",
+          "& > [data-track]": {
+            "position": "relative",
+            "block-size": "14px"
+          },
+          "& > [data-track]::before": {
+            "content": "\"\"",
+            "position": "absolute",
+            "inset-inline-start": "50%",
+            "inset-block": "-5px",
+            "border-inline-start": "1px solid var(--border)"
+          },
+          "& > [data-track] > i": {
+            "position": "absolute",
+            "inset-block": "0",
+            "border-radius": "3px",
+            "inset-inline-start": "50%",
+            "inline-size": "calc(var(--aura-v, 0) * 50%)",
+            "background-color": "var(--foreground)"
+          },
+          "& > [data-track] > i[data-neg]": {
+            "inset-inline": "auto 50%",
+            "background-color": "color-mix(in oklab, var(--foreground) 45%, transparent)"
+          },
+          "& > [data-value]": {
+            "font-family": "var(--font-mono, ui-monospace, monospace)",
+            "font-weight": "500",
+            "font-size": "0.78125rem",
+            "text-align": "end"
+          }
+        },
+        "@utility aura-heat": {
+          "display": "grid",
+          "grid-template-columns": "repeat(var(--aura-cols, 12), minmax(0, 1fr))",
+          "gap": "3px",
+          "& > i": {
+            "aspect-ratio": "1.5",
+            "border-radius": "4px",
+            "background-color": "color-mix(in oklab, var(--foreground) calc(var(--aura-v, 0) * 70%), var(--muted))"
+          },
+          "& > i[data-hot]": {
+            "background-image": "linear-gradient(135deg in oklch, var(--aura-cyan, #82e9fe), var(--aura-blue-mark, #1e94ff))",
+            "box-shadow": "0 0 1.8px color-mix(in oklch, color-mix(in oklch, var(--aura-cyan, #82e9fe) 45%, #fff) calc(var(--aura-bloom, 0.3) * 250%), transparent), 0 0 5px color-mix(in oklch, var(--aura-cyan, #82e9fe) calc(var(--aura-bloom, 0.3) * 170%), transparent), 0 0 15px 2.0px color-mix(in oklch, var(--aura-cyan, #82e9fe) calc(var(--aura-bloom, 0.3) * 70%), transparent)"
+          }
+        },
+        "@utility aura-axis": {
+          "display": "flex",
+          "gap": "5px",
+          "padding-block-start": "0.375rem",
+          "font-family": "var(--font-mono, ui-monospace, monospace)",
+          "font-size": "0.6875rem",
+          "line-height": "1.2",
+          "color": "var(--muted-foreground)",
+          "& > span": {
+            "flex": "1",
+            "min-inline-size": "0",
+            "text-align": "center",
+            "overflow": "hidden",
+            "white-space": "nowrap"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/charts/charts.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/charts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "aura/chat-parts",
+      "type": "registry:component",
+      "title": "Aura chat parts",
+      "description": "The pieces of a conversation with an agent: a thread, a message (yours is a bubble, the agent's is plain text beside its mark) and a prompt bar. Before a reply has text its slot shows `AuraWork`; once text streams, the text sits beside the agent's mark. One agent per thread.",
+      "registryDependencies": [
+        "@oona/aura"
+      ],
+      "css": {
+        "@utility aura-thread": {
+          "display": "flex",
+          "flex-direction": "column",
+          "gap": "0.875rem"
+        },
+        "@utility aura-msg": {
+          "display": "flex",
+          "gap": "0.625rem",
+          "align-items": "flex-start",
+          "max-inline-size": "100%",
+          "font-size": "0.9375rem",
+          "line-height": "1.5",
+          "color": "var(--foreground)",
+          "&[data-from=\"you\"]": {
+            "align-self": "flex-end",
+            "max-inline-size": "82%",
+            "padding": "0.625rem 1rem",
+            "border-radius": "18px 18px 6px 18px",
+            "background-color": "var(--primary)",
+            "color": "var(--primary-foreground)"
+          },
+          "&[data-from=\"agent\"] > [data-body]": {
+            "padding-block-start": "0.5rem",
+            "min-inline-size": "0"
+          }
+        },
+        "@utility aura-prompt": {
+          "display": "flex",
+          "align-items": "center",
+          "gap": "0.5rem",
+          "min-block-size": "52px",
+          "padding": "6px",
+          "border-radius": "32px",
+          "background-color": "var(--background)",
+          "box-shadow": "inset 0 0 0 1px var(--input)",
+          "transition": "scale --theme(--aura-duration-flow inline) --theme(--ease-aura-flow inline), box-shadow 0.24s",
+          "&:focus-within": {
+            "scale": "var(--aura-prompt-focus, 1.012)",
+            "box-shadow": "inset 0 0 0 1px var(--ring)"
+          },
+          "& > :where(input, textarea)": {
+            "flex": "1",
+            "min-inline-size": "0",
+            "border": "0",
+            "background": "none",
+            "outline": "none",
+            "color": "inherit",
+            "font": "inherit",
+            "padding": "0 6px",
+            "resize": "none"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "--aura-prompt-focus": "1"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "items/chat-parts/message.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/message.tsx"
+        },
+        {
+          "path": "items/chat-parts/prompt.tsx",
+          "type": "registry:component",
+          "target": "lib/aura/prompt.tsx"
+        }
+      ]
+    }
+  ]
+}

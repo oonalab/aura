@@ -1,0 +1,43 @@
+/* What a shadcn project already has: its neutral variables. Aura reads these and adds none
+   of its own for surfaces. The last block names the variables the converted styles expect
+   in place of Tailwind theme values. */
+.aura-home {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --ground: oklch(0.985 0 0);
+  --accent: #1e94ff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --spring-flow: 0.7s cubic-bezier(0.2, 1.15, 0.3, 1);
+  --spring-heavy: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--foreground);
+}
+@media (prefers-color-scheme: dark) {
+  .aura-home {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --muted: oklch(0.2 0 0);
+    --muted-foreground: oklch(0.7 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --border: rgb(255 255 255 / 0.1);
+    --ground: oklch(0.16 0 0);
+    color-scheme: dark;
+  }
+}
+.aura-home main { max-width: 640px; margin: 0 auto; padding: 48px 20px 120px; display: grid; gap: 16px; }
+.aura-home h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.01em; }
+.aura-home .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.aura-home .text-3xl { font-size: 30px; }
+.aura-home .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.aura-home .panel { padding: 16px; display: grid; gap: 10px; }
+.aura-home .talk { padding: 16px; display: grid; gap: 16px; }
+.aura-home .send { appearance: none; border: 0; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: 18px; }
+.aura-home .aura-prompt > span { margin-inline-start: 8px; display: inline-flex; }
+.aura-home .aura-msg[data-from="agent"] > span { margin-top: 8px; display: inline-flex; }

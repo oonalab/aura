@@ -1,0 +1,24 @@
+{
+  "name": "@oona/aura-example-next-ssr",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Aura in a Next.js App Router project: a server-rendered still, a client agent, and a static mark with no script at all.",
+  "scripts": {
+    "sync": "node sync-component.mjs",
+    "dev": "node sync-component.mjs && next dev --webpack --port 4175",
+    "build": "node sync-component.mjs && next build --webpack",
+    "typecheck": "node sync-component.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@oona/aura": "workspace:*",
+    "next": "16.0.7",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "@oona/aura-registry", "private": true, "description": "Source of the shadcn registry served as @oona. Built with `pnpm aura:registry`." }

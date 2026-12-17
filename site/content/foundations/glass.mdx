@@ -1,0 +1,183 @@
+export const metadata = {
+  title: "Glass",
+  summary: "A floating layer for controls that sit above content.",
+};
+
+<Stage
+  demo="foundations/glass-stage"
+  minHeight={520}
+  className="p-0 sm:p-0 place-items-stretch"
+  caption="Scroll the library under the bar, then switch tiers. Thin shows the most of what is underneath; thick keeps text readable over anything."
+/>
+
+Glass is for the layer that floats above content: a toolbar over a library, a prompt docked
+at the bottom, a label over a video. What is underneath shows through, softened and with its
+colour lifted, so the surface reads as a layer rather than a box. A white line along the top
+edge catches the light.
+
+## Install
+
+Glass ships with the theme. No files, no script.
+
+<Install />
+
+Three optional items make it move:
+
+<Install item="scroll-edge" />
+
+<Install item="glass-touch" />
+
+<Install item="glass-morph" />
+
+## Usage
+
+```tsx title="toolbar.tsx" {1}
+<header className="aura-glass-thin absolute inset-x-3 top-3 flex h-12 items-center rounded-full px-4 shadow-lg">
+  Library
+</header>
+```
+
+- **Add a shadow.** The lit edge is written into Tailwind's own shadow composition, so it
+  appears when the element also has a `shadow-*` or `ring-*` class. Glass with no shadow has
+  no edge.
+- **Radius, padding and text colour** belong to the component.
+- Glass takes variants like any utility: `md:aura-glass`.
+- A fill class written after it still wins: `aura-glass hover:bg-background`. `tailwind-merge`
+  does not know `aura-glass` sets a background, so it will not remove an earlier `bg-*`.
+
+## Tokens
+
+The only page with glass values.
+
+### Tiers
+
+Pick by what sits on the glass and what sits under it.
+
+| Utility | Fill of `--background` | Blur | Use it for |
+| --- | --- | --- | --- |
+| `aura-glass-thin` | 20% | 12 px | controls with an icon or a short label: toolbars, pills |
+| `aura-glass` | 35% | 16 px | surfaces people read: cards, a docked prompt |
+| `aura-glass-thick` | 85% | 24 px | anything over content you do not control: a label on a video |
+| `aura-glass-clear` | 5% | 12 px | a large panel where the blur does the work and the type is big |
+
+Fill and blur work against each other. A large blur averages what is behind it into one
+flat tone, so a half-clear surface with a heavy blur still reads as solid. Seeing soft shapes
+through it is what reads as glass, and that needs a smaller blur. Each tier is a point on
+that trade.
+
+### Variables
+
+Set them on the element or any ancestor.
+
+| Variable | Default | Sets |
+| --- | --- | --- |
+| `--aura-glass-fill` | per tier | how much of `--background` is mixed in |
+| `--aura-glass-blur` | per tier | how far the backdrop is blurred |
+| `--aura-glass-saturate` | `1.8` | how much colour underneath is lifted |
+| `--aura-glass-light` | `0.8`, `0.2` in dark | the white line along the top; `0` removes it |
+| `--aura-glass-rim` | `0.35`, `0.025` in dark | the faint white rim around the rest; `0` removes it |
+
+### Materials
+
+For a surface that is part of the content but sits over a field or media: a caption on
+footage, a tile in a scene. No lit edge, no shadow. See [Surfaces](/surfaces/).
+
+| Utility | Fill | Blur | Saturation |
+| --- | --- | --- | --- |
+| `aura-material` | 62% | 12 px | 1.05 |
+| `aura-material-thick` | 88% | 24 px | 1.05 |
+
+`--aura-material-fill` tunes the fill.
+
+### Glass in motion
+
+| Variable | Default | Sets |
+| --- | --- | --- |
+| `--aura-edge-top` · `--aura-edge-bottom` | `96px` | height of each scroll-edge fade; `0px` turns one off |
+| `--aura-press-to` | `0.93` | the pressed scale |
+| `--aura-light-size` | `110px` | radius of the pointer highlight |
+| `--aura-light-strength` | `0.5`, `0.16` in dark | its opacity |
+
+## Examples
+
+<Example
+  title="Four tiers"
+  demo="foundations/glass-tiers"
+  description="The same label on each tier over the same colour, edges and text. Less fill shows more; more fill reads better."
+  minHeight={340}
+/>
+
+<Example
+  title="Scroll edge"
+  demo="foundations/glass-scroll-edge"
+  description="`aura-scroll-edge` on the scroller: content dissolves under the bars instead of being cut. The top fade arrives over the first 60 px of scroll."
+  minHeight={420}
+/>
+
+The bars must be siblings of the scroller, not its children: the mask fades everything
+inside it. Give the scroller top padding as tall as the bar.
+
+<Example
+  title="Press"
+  demo="foundations/glass-press"
+  description="`aura-press` sinks to 0.93 in 90 ms while pressed and releases on the bounce spring. Press any button: the whole pill answers."
+  minHeight={280}
+/>
+
+Use it on small controls and pills, never on a panel or a list, where the whole surface
+would move under a tap on one row.
+
+<Example
+  title="Light follows the pointer"
+  demo="foundations/glass-light"
+  description="`aura-light` draws a soft highlight; `light(document)` from `@oona/aura/glass` moves it with the pointer. On touch screens it shows while pressed."
+  minHeight={280}
+/>
+
+<Example
+  title="Morph"
+  demo="foundations/glass-morph"
+  description="One surface grows into what it opens. `morph()` measures the face being shown; `aura-morph` animates the size on the flow spring and cross-fades the faces."
+  minHeight={320}
+/>
+
+| `morph(element)` returns | |
+| --- | --- |
+| `face` | `"a"` or `"b"`, the one showing |
+| `to(face)` · `toggle()` | show a face; the other becomes `inert` |
+| `refresh()` | measure the showing face again after its content changed |
+
+A surface placed at the bottom that grows upward takes `data-anchor="end"`: both faces then
+sit on its bottom edge, so the controls in face `a` do not ride up as it opens.
+
+In React, `AuraMorph` (installed at `lib/aura/morph.tsx`) wraps both halves: pass `open`,
+`rest` and `detail`. It follows the showing face when its content changes size, closes on
+Escape and, when focus was inside, moves it to the element marked `data-morph-focus` in
+the face that arrives.
+
+Before script runs the surface has face `a`'s size and face `b` is hidden, so nothing shifts
+when `morph()` starts. Use it for a small set of choices; a long menu or a form belongs in a
+popover or a sheet.
+
+## Playground
+
+<Playground demo="foundations/glass-playground" />
+
+## Rule
+
+**Glass is for the layer that floats above content. Never put glass on glass.** Inside the
+page, use [surfaces](/surfaces/); controls inside a glass pill are flat. One thing moves per
+action: a press sinks one pill, a morph resizes one surface.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">Press does not scale and morph switches faces at once. The scroll edge stays, since it follows the person's own scrolling.</Fallback>
+  <Fallback for="keyboard">None of the utilities take focus or change focus order. `morph()` makes the hidden face `inert`; moving focus, `aria-expanded` and Escape are yours, as in the Morph example.</Fallback>
+  <Fallback for="transparency">Under reduced transparency or increased contrast, glass and materials become solid `--background` with no blur. Without `backdrop-filter`, glass fill rises to 92% so text never sits over sharp content.</Fallback>
+  <Fallback for="contrast">Under forced colours, glass becomes the system `Canvas` with a one-pixel `CanvasText` outline, and the pointer highlight is removed. The tiers were chosen from the fills, not measured on your content: check contrast over the real thing.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["glass-toolbar", "field", "surfaces", "motion"]} />

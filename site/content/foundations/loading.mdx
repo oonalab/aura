@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Loading and progress",
+  summary: "One thing at different zooms: what shows, and when.",
+};
+
+<Stage
+  demo="foundations/loading-stage"
+  minHeight={420}
+  caption="Two waits that loop. A plain fetch shows the pending fill and nothing else. An agent shows its mark, then a line, then its thinking, and folds to one line when it is done."
+/>
+
+Loading and progress are one thing seen at different distances. Aura draws both with two
+pieces: the pending fill holds the place where a result will land, and the work shows who is
+on it and what they are doing, at the zoom that fits. What shows depends only on what is
+truly known.
+
+## Install
+
+<Install item="work" />
+
+Both pieces ship in one item: `AuraWork` and the `aura-pending` utility. Their props and
+markup are on [Work](/work/).
+
+## Tokens
+
+### What shows
+
+| What is truly known | What shows | Why |
+| --- | --- | --- |
+| Nothing yet, under about 300 ms | Nothing | A flash of loader is worse than a short wait. |
+| It is loading (a plain fetch) | The pending fill alone. No mark, no words. | Words must be true, and a fetch has nothing to say. |
+| An agent is on it | `pulse`, growing to `line` after about 2 s | The line names what it is doing now, with the time. |
+| It is thinking out loud | `thought` after about 8 s, or on a click | Showing the work makes the wait worth more, to those who look. |
+| Finished | The fill resolves into content; the work folds to one line, "Draft ready 0:14" | A click reopens the trace. Nothing is thrown away. |
+| Needs you, or stuck | The line stays with its answers and the mark rests. The beam breathes in the spectrum for an ask and holds still in coral when stuck. | It says what it needs or why it stopped, and what to do next. See [Status](/status/). |
+
+### Timing
+
+| | Value |
+| --- | --- |
+| Before the pending fill shows | 0.3 s |
+| Before the mark shows | 0.3 s |
+| `pulse` to `line` | 2 s |
+| `line` to `thought` | 8 s |
+
+The mark's timings are `zoomFor()` in `work.tsx`. The fill waits as long as the mark, so the two appear together. The beam that breathes is on
+[Light](/light/#the-beam).
+
+## Examples
+
+<Example
+  title="Nothing under 300 ms"
+  demo="foundations/loading-delay"
+  description="Hold the box at once, but draw the fill only after 300 ms. A fast load shows nothing at all."
+  minHeight={200}
+/>
+
+<Example
+  title="One job, one mark"
+  demo="foundations/loading-one-mark"
+  description="Six covers from one job: six fills and one mark. The wave sits on the cover being made now."
+  minHeight={360}
+/>
+
+<Example
+  title="Needs you"
+  demo="foundations/loading-needs-you"
+  description="The line stays and asks, with the answers beside it as `children`. The mark rests and the card's beam breathes until the person answers."
+  minHeight={240}
+/>
+
+<Example
+  title="A meter for a real fraction"
+  demo="foundations/loading-meter"
+  description="An upload knows how much is left, so it gets an `AuraMeter`, always in ink. Agent work does not, so it never does."
+  minHeight={200}
+/>
+
+## Rule
+
+Show only what is true, as close as the space allows.
+
+- **One job, one mark.** Many waiting places share one mark; each holds its own fill.
+- **Words only when true.** The line changes at real steps. A fetch says nothing.
+- **A meter only for a real fraction**, such as an upload. Never bars, step counts,
+  percentages or time left for agent work.
+- **Nothing pretends to be content.** The pending fill holds a box; it never draws fake
+  lines or shapes.
+
+## Related
+
+<Related ids={["work", "light", "meter", "motion"]} />

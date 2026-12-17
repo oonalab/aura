@@ -1,0 +1,233 @@
+export const metadata = {
+  title: "Presence",
+  summary: "The agent leaves its corner and goes to the thing it is changing.",
+};
+
+<Stage
+  demo="agent/presence-stage"
+  minHeight={440}
+  caption="Click a post. The agent leaves the composer, travels to the post, reads it, leaves a note and comes home. Click another mid-visit and it changes course."
+/>
+
+Most agents stay in a box and things change on their own. With presence, the agent goes to
+the thing it is working on: it leaves its home, points at a card, writes as the caret, and
+opens what it found from where it is. A person sees what the agent touched without reading a
+log.
+
+Presence is two entries of the engine: `@oona/aura/presence` carries the agent and grows
+surfaces out of it, and `@oona/aura/presence/moves` adds the rest. Both come with
+`@oona/aura`, which installing the [agent](/agent/#install) adds; there is no component to
+install. Load them with a dynamic `import()` when the agent first needs to move.
+
+## Usage
+
+```tsx title="visit.ts" {4,8}
+import { createTraveller } from "@oona/aura/presence";
+
+// The element is absolutely placed at left 0, top 0 inside a positioned scene.
+const traveller = createTraveller(agentElement);
+
+traveller.jump(home.x, home.y); // place it, no motion
+await traveller.to(x, y); // travel to a fixed point, in the scene's box
+await traveller.follow(() => cornerOf(card)); // travel to something that may move
+```
+
+- **Coordinates are the element's centre**, in its offset parent's box. Only `translate`
+  changes, so travel stays on the compositor.
+- **Travel can always be interrupted.** `to` and `follow` resolve on arrival, or as soon as
+  another call takes over. The next move starts from wherever the element is.
+- **`follow` asks its target every frame**, so the agent can chase a dot on a map while the
+  camera flies. It arrives once the target has held still. Return `null` when the target is
+  gone and the follow ends where it is.
+- `position`, `moving` and `stop()` tell you where it is, whether it is travelling, and stop
+  it and release its frame loop. Call `stop()` when the scene unmounts.
+
+`createTraveller` takes `stiffness` and `damping` for its spring, and `onFrame(x, y)`, called
+every frame it moves. The default values are on [Motion](/motion/).
+
+## Examples
+
+Eight moves, one per example. Each scene is its own; replay it with its button.
+
+<Example
+  title="Travel"
+  demo="agent/presence-travel"
+  description="Click the parts quickly. Each `to` takes over from wherever the agent is, so it never finishes a trip nobody wants."
+  minHeight={200}
+/>
+
+<Example
+  title="Grow"
+  demo="agent/presence-grow"
+  description="`grow` reveals a surface as a circle opening from the agent, so the answer visibly comes from it."
+  minHeight={300}
+/>
+
+The origin is in the panel's own box and may lie outside it; `pointIn` converts a viewport
+point. Only `clip-path` and `opacity` animate, and nothing is left on the element afterwards.
+`from` is the starting radius, usually half the agent's size.
+
+<Example
+  title="Dock"
+  demo="agent/presence-dock"
+  description="`dock` bends a card's edge inward and the agent rests in the hollow, so it never covers what a person is reading."
+  minHeight={280}
+/>
+
+The edge bends by half the agent's `size` plus a `gap` of 6 px, on a spring, and springs flat
+again when you call the function `dock` returns. Give the card at least that much padding on
+the docked side. The bend is a `clip-path`, so it also clips the card's own shadow: put a
+shadow on a wrapper. The card is measured when `dock` is called; if it resizes, undock and
+dock again.
+
+<Example
+  title="Bite"
+  demo="agent/presence-bite"
+  description="`bite` returns the bent outline as a `clip-path` string, for a bend you drive yourself. Here it follows the agent along the top edge, every frame."
+  minHeight={300}
+/>
+
+Every result for one element has the same path commands, whatever the side, position or
+depth. So two results always interpolate: a CSS transition between a flat edge
+(`depth: 0`) and a bent one works without any script.
+
+<Example
+  title="Write"
+  demo="agent/presence-write"
+  description="The agent is the caret. `write` grows real text two characters at a time and reports where the caret is after each step."
+  minHeight={260}
+/>
+
+The text is a plain text node: selectable, searchable and read as ordinary text by a screen
+reader. `speed` is in characters per second (48 by default). Abort the `signal` and it stops
+mid-word; what is written stays, and the promise resolves with it. For text streaming from a
+server you do not need `write`: append the chunks yourself and call `caretPoint(element)`
+after each to move the agent.
+
+<Example
+  title="Spawn"
+  demo="agent/presence-spawn"
+  description="Places, then substance: empty rows fly out of the working agent, then fill one at a time. Click a row to stop it."
+  minHeight={300}
+/>
+
+The rows are already in the page at their final size, so nothing shifts. Each gets
+`data-aura-ghost` while it is empty and `data-aura-filled` once `fill` has run. Style the
+empty state with the pending fill, `aura-pending`, never with pretend content. Aborting
+leaves filled rows filled and the rest empty.
+
+<Example
+  title="Hand off"
+  demo="agent/presence-hand-off"
+  description="`handOff` moves the element into your list at once and animates it from where it was, so what lands is visibly the thing that was offered."
+  minHeight={300}
+/>
+
+Text and state inside the element survive, because it is the same element. Pass
+`{ before: node }` to insert it somewhere other than the end.
+
+<Example
+  title="Retreat"
+  demo="agent/presence-retreat"
+  description="The reverse of grow: `retreat` closes a surface onto the agent and fades it, faster and with no bounce, because leaving should not ask for attention."
+  minHeight={300}
+/>
+
+The element is `hidden` afterwards; pass `hide: false` to keep it. `to` sets the radius it
+shrinks to and `duration` its length in milliseconds.
+
+## A visit, end to end
+
+The stage above is one visit. It is five steps, and every one is interruptible.
+
+<Steps>
+<Step title="Leave home">
+
+The agent has one home, here the composer's mark. When it leaves, the home empties: never
+show both.
+
+```tsx
+traveller.jump(homeCentre.x, homeCentre.y);
+setAway(true); // the home mark goes blank, the travelling agent appears
+setAction("analyzing");
+```
+
+</Step>
+<Step title="Arrive and mark the target">
+
+Follow the target's corner, not its centre, so the agent does not cover what it points at.
+Mark the target while the agent works on it.
+
+```tsx
+setBusy(card); // aura-beam with data-busy, see Co-creation
+await traveller.follow(() => local(scene, card, 1, 0));
+```
+
+</Step>
+<Step title="Work">
+
+Keep a run counter. After every `await`, stop if a newer visit has started, so an
+interrupted visit never finishes over the top of the next one.
+
+```tsx
+const token = ++run.current;
+await wait(1600);
+if (token !== run.current) return;
+```
+
+</Step>
+<Step title="Hand back">
+
+Show the result where the agent is, and say it in words.
+
+```tsx
+setAction("done");
+showNote(card);
+announce(`${title}: ${note}`);
+```
+
+</Step>
+<Step title="Return">
+
+Follow home rather than travel to a fixed point: home may have moved while it was away.
+
+```tsx
+setAction("resting");
+await traveller.follow(() => local(scene, home, 0.5, 0.5));
+setAway(false);
+```
+
+</Step>
+</Steps>
+
+## Rules
+
+- **One agent.** Orb, caret or docked on an edge, it is the same element in different
+  shapes. While it is away its home is empty.
+- **It moves as the answer to an ask.** A reply that points at something, or a pick. Never on
+  load, on hover, or to draw attention.
+- **Nothing else moves as it passes,** unless you opt a component in with `notice` (see
+  [Co-creation](/co-creation/#notice)). Moves that need room make it without moving the
+  layout: `dock` clips an edge, `spawn` fills rows already at their final size.
+- **It does not cover what it points at.** Stop just off the target's corner, or dock.
+- **The person always wins.** Abort `write` and `spawn` on the first key or pointer event.
+- **It always comes home.**
+- **Skip it when it cannot read well:** a small screen where the source and the target are
+  not both visible.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">`to` and `follow` jump and resolve at once; `grow` shows the surface; `write` and `spawn` put everything in at once; `dock` bends without animating; `retreat` hides; `handOff` only moves the element. Every end state is kept. The simplest policy is not to start a visit at all.</Fallback>
+  <Fallback for="reader">The travelling element is decoration: give it `aria-hidden` and `pointer-events: none`. Say what the agent found in words, in a polite live region.</Fallback>
+  <Fallback for="keyboard">The agent never takes focus, and never moves the pointer or the caret in a field a person is typing in.</Fallback>
+  <Fallback for="server">Nothing runs on import or on load. Every function touches the DOM only when called, so the entries are safe to import on a server.</Fallback>
+</Fallbacks>
+
+`dock` and `bite` need `clip-path: path()`; without it the edge stays flat and the agent
+overlaps it. Every move falls back to its end state where the Web Animations API is missing.
+See [Browser support](/browser-support/).
+
+## Related
+
+<Related ids={["co-creation", "agent-on-a-canvas", "actions"]} />

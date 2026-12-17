@@ -1,0 +1,112 @@
+export const metadata = {
+  title: "Your first agent",
+  summary: "From an empty page to an agent that follows your app state.",
+};
+
+<Stage
+  demo="start/first-agent"
+  minHeight={300}
+  caption="What you will have at the end. Press the button: the agent thinks while it waits, writes while the answer streams, says it is done, then rests."
+/>
+
+Five steps, about ten minutes. You need a shadcn project with the Aura theme installed; if you
+do not have one yet, start at [Installation](/installation/).
+
+## Five steps
+
+<Steps>
+<Step title="Add the agent">
+
+<Install item="agent" />
+
+This writes `lib/aura/agent.tsx` and adds `@oona/aura` to your `package.json`. Each action is
+its own import, so a page ships only the actions it uses. Keep the list a module constant: a
+new array on every render rebuilds the agent.
+
+```tsx
+import { done } from "@oona/aura/actions/done";
+import { thinking } from "@oona/aura/actions/thinking";
+import { writing } from "@oona/aura/actions/writing";
+import { AuraAgent } from "@/lib/aura/agent";
+
+const ACTIONS = [thinking, writing, done] as const;
+```
+
+</Step>
+<Step title="Render it beside some text">
+
+At 20 px the agent sits on a line of text. It draws in the text colour of its element, so it
+follows your theme and dark mode with nothing else to set.
+
+```tsx
+<p className="flex items-center gap-2.5 text-sm text-muted-foreground">
+  <AuraAgent size={20} actions={ACTIONS} action="resting" />
+  Ready
+</p>
+```
+
+</Step>
+<Step title="Drive the action from your own state">
+
+You already know whether you are waiting for a model or streaming its answer. Turn that into
+an action name. Changing `action` morphs the body; the component does not remount.
+
+```tsx {1}
+const action = streaming ? "writing" : loading ? "thinking" : finished ? "done" : "resting";
+
+<AuraAgent size={20} actions={ACTIONS} action={action} />
+```
+
+`done` is a moment, not a state. Hold it for about 1.8 s, then let the agent rest.
+
+```tsx
+useEffect(() => {
+  if (!finished) return;
+  const timer = setTimeout(() => setFinished(false), 1800);
+  return () => clearTimeout(timer);
+}, [finished]);
+```
+
+</Step>
+<Step title="Tell screen readers what it is doing">
+
+The agent is decoration to assistive technology. Say its state in words beside it, and say
+the finished answer once, never token by token. `label()` and `announce()` come from
+`@oona/aura/announce`.
+
+```tsx
+import { announce, label } from "@oona/aura/announce";
+
+<p role="status">
+  <AuraAgent size={20} actions={ACTIONS} action={action} />
+  {action === "resting" ? "Ready" : label(action, "Orbi")}
+</p>
+
+announce(answer); // once, when the stream ends
+```
+
+`label("thinking", "Orbi")` is `"Orbi is thinking"`. `announce()` speaks through one polite
+live region that every part shares.
+
+</Step>
+<Step title="Pick what to read next">
+
+You have an agent that follows your app. From here:
+
+- Put it beside every reply in a thread: [Chat reply](/chat-reply/).
+- Choose the right action for each kind of work: [Actions](/actions/).
+- Let it travel to the thing it is changing: [Presence](/presence/).
+
+</Step>
+</Steps>
+
+## Full code
+
+One file. The stage at the top of this page runs exactly this; replace `fakeStream` with your
+model's stream.
+
+<Source demo="start/first-agent" />
+
+## Next
+
+<Related ids={["agent", "chat-reply"]} />

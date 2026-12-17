@@ -1,0 +1,121 @@
+export const metadata = {
+  title: "Surfaces",
+  summary: "Depth by fill: ground, panel, raised, material.",
+};
+
+<Stage
+  demo="foundations/surfaces-stage"
+  minHeight={460}
+  caption="One screen, every step of the ladder. Turn off Show steps to see how little it takes: no border, no shadow, only fill."
+/>
+
+Depth comes from fill, not from lines or shadows. Nothing at rest has a border or a shadow;
+only things that float get [glass](/glass/). Every step is one of shadcn's own variables,
+so a themed app is already on the ladder.
+
+## Install
+
+<Install item="surfaces" />
+
+This adds the ground, panel and raised utilities, the radius scale, the two materials and
+`aura-media`.
+
+## Usage
+
+```tsx title="recent-posts.tsx" {1,3}
+<section className="aura-panel flex flex-col gap-2 p-4">
+  <h2 className="aura-label">Recent posts</h2>
+  <article className="aura-raised px-4 py-3">Founder story</article>
+  <article className="aura-raised px-4 py-3">Night shoot</article>
+</section>
+```
+
+## Tokens
+
+### The ladder
+
+| Step | Utility | Reads | Used for |
+| --- | --- | --- | --- |
+| Ground | `aura-ground` | `--sidebar`, then `--background` | the app shell, the canvas |
+| Page | `bg-background` | `--background` | the page itself |
+| Panel | `aura-panel` | `--muted` | a group: the dent that holds rows or stat tiles |
+| Raised | `aura-raised` | `--background` | a row or card sitting in a panel |
+| Chip | `bg-muted` | `--muted` | a tag inside a raised item |
+| Material | `aura-material`, `aura-material-thick` | `--background`, translucent | a surface inside content over a field or media |
+| Floating | [glass](/glass/) | `--background`, translucent | header, prompt, menu, anything over content |
+
+The ladder alternates: a raised item is the page's fill again, sitting in a darker dent. Two
+steps are enough for almost everything. For a third level inside a raised item, use a chip,
+not a border. Material fill and blur are on [Glass](/glass/#tokens).
+
+### Radii
+
+Square-ish rests, round floats.
+
+| Token | Value | Tailwind |
+| --- | --- | --- |
+| control | `--radius` | `rounded-lg` |
+| panel, raised item | `--radius` + 4 px | `rounded-aura-panel` |
+| stat tile | `--radius` + 8 px | `rounded-aura-tile` |
+| glass surface | `22px` | `rounded-aura-glass` |
+| floating control | a 44 px pill | `h-11 rounded-full` |
+
+`aura-panel` and `aura-raised` set their own radius. An inner radius is the outer radius
+minus the padding between them, and never less than 6 px.
+
+### The media world
+
+Footage, thumbnails and the vivid [field](/field/) decide their own ground. `aura-media`
+re-points shadcn's variables for its subtree, so ink is white in both themes and every stock
+component follows.
+
+| Inside `aura-media` | Becomes |
+| --- | --- |
+| `--foreground`, `--primary` | white |
+| `--muted-foreground` | white at 74% |
+| `--border`, `--input` | white at 16% and 20% |
+| `--muted`, `--secondary`, `--accent` | white at 10%, 14% and 14% |
+| `--background`, `--card`, `--popover` | near black, so glass and materials inside are dark-tinted |
+| the lights' mark and ink steps | the light, and a pale tint of it for small text |
+| `--aura-bloom` | `0.6` |
+
+It sets colours only. Put a material or glass under text that sits on a busy frame.
+
+## Examples
+
+<Example
+  title="Panel and raised"
+  demo="foundations/surfaces-panel-raised"
+  description="The everyday pair: a panel is the dent, raised items sit in it, a chip goes one level further."
+  minHeight={280}
+/>
+
+<Example
+  title="Material over media"
+  demo="foundations/surfaces-material"
+  description="A caption block on footage is part of the content, so it is a material: no lit edge, no shadow."
+  minHeight={300}
+/>
+
+<Example
+  title="Stock components on media"
+  demo="foundations/surfaces-media"
+  description="Inside `aura-media`, a stock shadcn `Button` turns to white ink with no extra classes."
+  minHeight={300}
+/>
+
+## Rule
+
+**Depth by fill. A shadow means it floats.** Nothing at rest has a line or a shadow. Dialogs,
+drawers, menus and glass pills may cast one; nothing else should.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="transparency">Materials turn solid `--background` under reduced transparency and increased contrast, and where `backdrop-filter` is missing.</Fallback>
+  <Fallback for="contrast">Primary text meets 4.5 to 1 on every step with shadcn's default neutrals. In forced colours the ladder collapses to the system canvas, so grouping must also be in the markup: headings, lists, regions.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["glass", "colour", "type"]} />

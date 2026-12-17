@@ -1,0 +1,69 @@
+export const metadata = {
+  title: "Section nav",
+  summary: "A rail or jump pills for a long page.",
+};
+
+<Stage demo="components/section-nav-stage" minHeight={560} caption="Three groups of a settings page. Wide, the names sit in a rail on the left; narrow, they become a row of glass pills that sticks above the content." />
+
+A long page of grouped settings needs a way to get to a group and to see where you are. The
+section nav is one part for both: a sticky rail of names on a wide container, a sticky glass
+row of jump pills on a narrow one. The section being read is marked as the page scrolls, and a
+press scrolls to the section.
+
+## Install
+
+<Install item="section-nav" />
+
+This writes `section-nav.tsx` to `lib/aura/`. It uses `aura-glass-thin` from the theme for the
+pills.
+
+## Usage
+
+```tsx title="settings-page.tsx" {9}
+import { AuraSectionNav } from "@/lib/aura/section-nav";
+
+const SECTIONS = [
+  { id: "settings-videos", label: "Videos" },
+  { id: "settings-space", label: "Space" },
+];
+
+export function SettingsPage() {
+  return (
+    <AuraSectionNav sections={SECTIONS} label="Settings sections" top={64}>
+      <section id="settings-videos">…</section>
+      <section id="settings-space">…</section>
+    </AuraSectionNav>
+  );
+}
+```
+
+- `sections` lists the sections in document order; each `id` is an element inside `children`.
+  Fewer than two shows no nav.
+- `top` is the height of your own sticky chrome, such as a header, in pixels. The rail and the
+  pills stick under it.
+- The switch follows the nav's own container (`@container/section-nav`, rail from `@4xl`),
+  never the window: a side panel that narrows the page brings the pills.
+- Every element with an `id` inside gets a scroll margin that clears the sticky chrome, so a
+  deep link to anything inside lands in view, not under the pills.
+- The page must scroll on the document. The position is read once per frame while it scrolls.
+
+`useSectionScrollSpy(ids, top)` is exported too, for a nav of your own.
+
+## Props
+
+<Props of="AuraSectionNav" />
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">A press jumps to the section instead of scrolling to it.</Fallback>
+  <Fallback for="reader">One `nav` landmark with `label` as its name (the other layout is hidden). Links are ordinary in-page links; the current one has `aria-current="location"`.</Fallback>
+  <Fallback for="keyboard">Every stop is a link in the tab order with a visible focus ring. A modified click opens it the browser's way.</Fallback>
+  <Fallback for="server">Renders both layouts as plain links; before script runs they are ordinary anchor links and nothing is marked.</Fallback>
+  <Fallback for="transparency">The pills' glass turns solid.</Fallback>
+  <Fallback for="contrast">Under forced colours the pill row is outlined by the glass utility.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["glass", "surfaces", "controls"]} />

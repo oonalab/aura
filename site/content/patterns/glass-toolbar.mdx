@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Glass toolbar",
+  summary: "A floating bar that splits, presses and fades content under it.",
+};
+
+<Stage
+  demo="patterns/glass-toolbar"
+  minHeight={640}
+  className="place-items-stretch"
+  caption="Scroll the library: photos dissolve under both bars instead of being cut. Press a tab and it sinks; move the pointer over a bar and it catches the light. Press Select and the bottom bar grows into the selection bar."
+/>
+
+Controls that float over content are glass. The content stays visible through them, fades
+as it passes underneath instead of being cut by a line, and the bar answers a finger the way
+a physical thing would. When the screen changes mode, the bar changes with it: one surface
+grows into the next, rather than a second bar appearing.
+
+## What is in it
+
+| Part | Its job here |
+| --- | --- |
+| `aura-glass`, `aura-glass-thin` from [Glass](/glass/) | The bottom bar and the header. Thin glass for the header, which carries less. |
+| `aura-scroll-edge` from [Glass](/glass/) | On the scroller: content fades under both bars. No script. |
+| `aura-press` from [Glass](/glass/) | Each button sinks while pressed and springs back on the bounce spring. |
+| `aura-light` and `light()` from [Glass](/glass/) | A highlight that follows the pointer across the bars. One listener for the whole scene. |
+| `aura-morph` and `morph()` from [Glass](/glass/) | The bottom bar's two faces: tabs, and the selection actions. |
+| `announce` from `@oona/aura/announce` | Says what a selection action did. |
+
+**Colour.** The bars carry no colour of their own. All of it comes from the photos under
+them, which is the point of glass. Tiers, fills and blur values are on [Glass](/glass/).
+
+## Build it
+
+<Steps>
+<Step title="Float the bar">
+
+Put the bars over the content, absolutely placed, as siblings of the scroller. Glass only
+floats: use it for bars, pills and menus over content, never for cards inside a page.
+
+<Install />
+
+```tsx
+<div className="relative h-[600px] overflow-hidden rounded-[28px]">
+  <div className="h-full overflow-y-auto pt-[76px] pb-28">{/* photos */}</div>
+  <header className="aura-glass-thin absolute inset-x-3 top-3 h-13 rounded-full">…</header>
+  <div className="aura-glass absolute bottom-4 rounded-full shadow-lg">…</div>
+</div>
+```
+
+</Step>
+<Step title="Fade content under it">
+
+Add `aura-scroll-edge` to the element that scrolls. The top fade arrives with the scroll, so
+the first row is fully visible at rest. Give the scroller padding as tall as each bar.
+
+<Install item="scroll-edge" />
+
+```tsx {1}
+<div className="aura-scroll-edge h-full overflow-y-auto pt-[76px] pb-28">
+```
+
+The bars must be siblings of the scroller, not its children: the mask fades everything
+inside the element it is on.
+
+</Step>
+<Step title="Add press and light">
+
+`aura-press` on each button; `aura-light` on the glass; one `light()` call for the scene.
+
+<Install item="glass-touch" />
+
+```tsx {2}
+useEffect(() => {
+  return light(root.current!);
+}, []);
+
+<Button variant="ghost" className="aura-press rounded-full">Photos</Button>
+```
+
+`aura-light` sets `transition`, and so does `aura-morph`. On the morphing bar, put the light
+on each face's inner row instead of on the surface itself.
+
+</Step>
+<Step title="Morph on selection">
+
+The bar holds two children, `data-morph="a"` and `data-morph="b"`. `morph()` measures the one
+showing and sizes the surface to it; the utility animates the size on the flow spring and
+cross-fades the faces.
+
+<Install item="glass-morph" />
+
+```tsx {2,5}
+useEffect(() => {
+  surface.current = morph(bar.current!);
+}, []);
+
+useEffect(() => surface.current?.to(selecting ? "b" : "a"), [selecting]);
+useEffect(() => surface.current?.refresh(), [selected.length]);
+```
+
+```tsx
+<div ref={bar} className="aura-morph aura-glass rounded-full">
+  <nav data-morph="a">…tabs…</nav>
+  <div data-morph="b" role="toolbar">…selection actions…</div>
+</div>
+```
+
+Call `refresh()` when the showing face changes size, here when the count changes. The hidden
+face is `inert`, so it cannot be focused or clicked.
+
+</Step>
+</Steps>
+
+## Full code
+
+Two files: the screen, and the photos it shows. The stage at the top of this page runs
+exactly these. The photos are gradients standing in for your images.
+
+<Source demo="patterns/glass-toolbar" />
+
+<Source demo="patterns/glass-tiles" />
+
+## Variations
+
+<Example
+  title="Lens"
+  demo="patterns/glass-lens"
+  description="Hold the scrubber's thumb: it grows and turns to clear glass, so the frame under your finger stays visible. `aura-lens` from the controls item, on the stock shadcn slider."
+  minHeight={340}
+/>
+
+## Related
+
+<Related ids={["glass", "motion", "controls"]} />

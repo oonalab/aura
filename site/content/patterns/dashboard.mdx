@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Dashboard",
+  summary: "Numbers that update themselves, in monochrome.",
+};
+
+<Stage
+  demo="patterns/dashboard"
+  minHeight={640}
+  className="place-items-stretch"
+  caption="Every four seconds a new reading arrives: the stats take the pending fill while it loads, then the numbers roll, today's bar grows and the goal meter fills. The breathing edge is the agent asking; schedule the reel, confirm, and its light goes out."
+/>
+
+A dashboard that refreshes itself should never flash or jump. Aura's numbers roll to their
+new value digit by digit, bars and meters grow on a spring, and everything stays grey. Light
+is kept for the one place where the agent is asking the person something.
+
+## What is in it
+
+| Part | Its job here |
+| --- | --- |
+| [Stat](/stat/) | `AuraStat`: a label, a rolling number and a verdict in plain words. |
+| [Number](/number/) | `AuraNumber` on its own, for the goal. Compact formats such as `48.2K` roll too. |
+| [Meter](/meter/) | `AuraMeter` for the posting goal: ink, because it is a measured value. |
+| [Charts](/charts/) | `AuraBars` and `AuraAxis`: reach per day, with the usual range as a band and today in full ink. |
+| [Status](/status/) | The one lit thing: a breathing beam on the panel where the agent asks, with `AuraWork` holding the question and its answer. The answer schedules a post, so it opens a confirm dialog. Once the person confirms, the light goes and a plain badge says "Scheduled". |
+| [Work](/work/) | `aura-pending` on the stats while a slow reading is in flight. A fetch is not the agent, so there is no mark and no words: only "Updated 12:01" in plain text. |
+| [Surfaces](/surfaces/) | `aura-raised` for the window and `aura-panel` for every block inside it. |
+
+**Colour.** Exactly one light: the breathing beam where the agent asks about the reel. The
+verdicts on the stats are plain words, today's bar is `strong` rather than `lit`, and the
+meter is ink. If everything is lit, nothing is. See [Status](/status/).
+
+## Build it
+
+<Steps>
+<Step title="Lay out the tiles">
+
+A raised window holds muted blocks: depth by fill, no borders. Stats sit two to a row on a
+phone and four on a wide screen.
+
+<Install item="stat" />
+
+```tsx
+<div className="aura-raised flex flex-col gap-3 p-5">
+  <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <AuraStat label="Reach" value={data.reach} format={COMPACT} verdict="+12%" note="vs last week" />
+    <AuraStat label="Watch hours" value={data.watchHours} verdict="+4%" note="vs last week" />
+  </div>
+</div>
+```
+
+</Step>
+<Step title="Roll numbers on change">
+
+Pass the new value; the digits do the rest. There is nothing to animate yourself and no key
+to change. Bars grow from the same data on the flow spring.
+
+```tsx {1}
+setData((now) => next(now, tick + 1));
+
+<AuraBars values={data.days} label={summary} usual={[2400, 3400]} strong={[today]} />
+<AuraMeter value={data.posts / GOAL} label={`${data.posts} of ${GOAL} posts this month`} />
+```
+
+Keep `format` a module constant so the formatter is not rebuilt on every reading. Give every
+chart a `label` that says what it shows in a sentence; it is the chart for anyone who cannot
+see it.
+
+</Step>
+<Step title="Show a slow refresh with the pending fill">
+
+A refresh from your API is a plain fetch, not the agent: no mark and no words. Once a fetch
+has taken longer than about 300 ms, put `aura-pending` on the values that are changing. They
+keep their size, so nothing shifts when the new numbers land. The timestamp stays plain
+text. Offer a way to pause: content that changes on its own needs a stop.
+
+<Install item="work" />
+
+```tsx {2}
+<div className="grid grid-cols-2 gap-3" aria-busy={pending}>
+  <AuraStat label="Reach" value={data.reach} className={pending ? "aura-pending" : undefined} />
+</div>
+<p className="text-muted-foreground">Updated {updated}</p>
+```
+
+</Step>
+<Step title="Light the one place the agent asks">
+
+Light means the agent. Here it is asking for approval, so the panel breathes and `AuraWork`
+carries the question and its answer. Scheduling publishes, so the answer opens a confirm
+dialog and only the dialog acts. When the person has confirmed, the light goes and a plain
+badge says what is true now.
+
+<Install item="beam" />
+
+```tsx {1,4}
+<section data-beam="breathe" data-busy={!approved || undefined} className="aura-panel aura-beam">
+  {approved ? (
+    <Badge variant="outline">Scheduled</Badge>
+  ) : (
+    <AuraWork work={{ state: "waiting", say: "Schedule Thursday's reel for 18:00?" }}>
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button>Schedule…</Button>
+        </DialogTrigger>
+        <DialogContent>{/* title, what happens, Cancel and "Schedule for 18:00" calling approve */}</DialogContent>
+      </Dialog>
+    </AuraWork>
+  )}
+</section>
+```
+
+`Badge` and `Dialog` are shadcn's. The demo draws the same neutral label with Tailwind
+utilities.
+
+</Step>
+</Steps>
+
+## Full code
+
+One file. The stage at the top of this page runs exactly this. `next()` stands in for your
+API; replace the timer with your own polling or a subscription.
+
+<Source demo="patterns/dashboard" />
+
+## Variations
+
+<Example
+  title="Dense"
+  demo="patterns/dashboard-dense"
+  description="A table of stats. Every number is an `AuraNumber`, so a column stays aligned while its values roll."
+  minHeight={320}
+  previewClassName="place-items-stretch"
+/>
+
+## Related
+
+<Related ids={["stat", "charts", "status", "loading"]} />

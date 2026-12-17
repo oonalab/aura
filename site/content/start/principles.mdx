@@ -1,0 +1,223 @@
+export const metadata = {
+  title: "Principles",
+  summary: "Why Aura is designed this way, and what each choice rules out.",
+};
+
+<Stage
+  demo="foundations/loading-stage"
+  minHeight={460}
+  caption="Most of the principles in one scene: a grey surface, one agent, light only where it is working, and nothing on screen that is not true."
+/>
+
+The other pages say what is in Aura. This page says why. Read it before you extend Aura, and
+when two parts seem to pull in different directions: the principle decides.
+
+## What Aura believes
+
+**An agent is a participant, not a feature.** Software used to have one actor, the person.
+Now a second one works on the same screen, and most interfaces still draw it as a spinner.
+Aura's first job is to show who is acting: what the agent is doing, where, and when it is
+your turn.
+
+**Honest beats reassuring.** A progress bar that invents its percentage is reassuring. So is a
+grey box shaped like a paragraph that does not exist yet. Both teach people not to believe the
+screen. An agent already asks for trust, so its interface cannot spend any on decoration.
+
+**Attention is the scarce thing.** An agent can produce more activity than a person can
+watch. If every part of that activity is lit and moving, none of it reads. Aura stays quiet
+so that the one thing that needs you can be seen.
+
+Every principle below follows from these three.
+
+## 1. The interface is grey. The agent is light.
+
+Chrome is monochrome and takes its colours from your theme. Colour, glow and the beam belong
+to the agent.
+
+- **Why.** If colour means one thing, it can be read at a glance. A product that uses blue for
+  links, green for success and purple for "AI" has spent its colours before the agent arrives.
+- **It rules out.** Coloured buttons, tinted cards and status colours on plain facts. A number
+  that went down is not red; it carries an arrow and a word.
+- **Where it is specified.** [Colour](/colour/) and [Light](/light/).
+
+<Example
+  title="Grey first, then one light"
+  demo="foundations/colour-stage"
+  description="The surface is ink on grey. The only colour on it is the agent."
+  minHeight={300}
+/>
+
+## 2. One body, many poses
+
+The agent is one small body that rearranges itself for each kind of work. A new behaviour is a
+new pose for that body, not a new part beside it.
+
+- **Why.** A person builds trust in one character. A spinner here, an avatar there and a
+  voice orb somewhere else are three strangers. Voice mode shows the rule: the ring is the
+  agent in a different shape, drawn by the same three bodies and the same paint.
+- **It rules out.** Separate loaders, typing dots, a second avatar, and options that exist for
+  one pose only. A knob is added only if it makes sense for the whole agent.
+- **Where it is specified.** [Agent](/agent/), [Actions](/actions/) and
+  [Voice mode](/voice-mode/).
+
+<Example
+  title="The ring is a pose"
+  demo="patterns/voice-looks"
+  description="Three bodies, in mono and in light, all hearing the same voice. No ring part exists."
+  minHeight={420}
+/>
+
+## 3. Light means the agent is on it, or needs you
+
+A surface is lit while the agent works on it, offers it, asks about it or is stuck on it.
+Everything else is quiet, and a settled fact is a plain badge.
+
+- **Why.** Status in an agent product is a hand-off: who holds this now? A coloured label
+  cannot carry a question, a reason or a way forward. The beam says "look here"; the words
+  beside it say what, and the buttons let you answer.
+- **It rules out.** Status pills, coloured dots, row tints, and light on anything the agent has
+  finished with. The light is never the only signal.
+- **Where it is specified.** [Status](/status/).
+
+<Example
+  title="Lit rows need you"
+  demo="foundations/status-list"
+  description="Two rows are lit: one asks, one is stuck. The working row shows the agent's mark. Settled rows carry a badge."
+  minHeight={460}
+/>
+
+## 4. Show only what is true
+
+What is on screen is what is known. Nothing pretends to be content, and no number is
+invented.
+
+- **Why.** An agent does not know how long its work will take or what shape the result will
+  have. A bar or a skeleton claims that it does. The first time the claim is wrong, the person
+  stops reading the interface and starts watching the clock.
+- **It rules out.** Skeleton screens, percentages and step counts for agent work, time left,
+  and a "thinking" label on a plain network request. A meter is for a real fraction only, such
+  as an upload.
+- **Where it is specified.** [Loading and progress](/loading/).
+
+<Example
+  title="One job, one mark"
+  demo="foundations/loading-one-mark"
+  description="Every waiting tile keeps its place and fills with dots. One mark speaks for the whole job."
+  minHeight={380}
+/>
+
+## 5. One thing, at different distances
+
+Loading and progress are the same part. From far away it is a mark. Closer, it is one line of
+what the agent is doing. Closer still, its thinking, then everything so far.
+
+- **Why.** A loader and a progress view differ only in how closely you look at the system.
+  Building them as two parts makes them look unrelated and forces every product to choose.
+  One part lets the person choose, by stepping closer.
+- **It rules out.** A separate spinner, skeleton, status line and activity log. Showing the
+  work is worth more to those who look, and costs nothing to those who do not.
+- **Where it is specified.** [Work](/work/).
+
+<Example
+  title="Four zooms of one job"
+  demo="components/work-zooms"
+  description="Pulse, line, thought and trace are the same work, seen closer each time."
+  minHeight={420}
+/>
+
+## 6. The agent asks. You decide, where you are.
+
+The agent proposes and the person decides. A question arrives with its answers, on the thing
+it is about, and anything that cannot be undone asks twice.
+
+- **Why.** Sending a person to another screen to approve something costs the context they
+  needed to decide. And an agent that can commit on its own turns every mistake into the
+  person's problem.
+- **It rules out.** Approvals in a separate inbox, an agent that takes focus or moves your
+  caret, and an answer in a row that publishes or spends without a confirm step.
+- **Where it is specified.** [Co-creation](/co-creation/) and [Status](/status/).
+
+<Example
+  title="An ask that publishes"
+  demo="foundations/status-confirm"
+  description="The answer sits in the row. Because posting cannot be undone, it opens a confirm step."
+  minHeight={320}
+/>
+
+## 7. Nothing appears. Everything comes from somewhere.
+
+The agent travels to what it changes. Surfaces grow out of the thing that opened them. Motion
+is on four springs, and every move can be interrupted.
+
+- **Why.** When a change shows where it came from, a person can follow it without reading a
+  log. Motion in Aura is an explanation, so it has to be exact, and it has to stop the moment
+  the person acts.
+- **It rules out.** Fades from nowhere, motion that draws attention to itself, and anything
+  that keeps moving at rest.
+- **Where it is specified.** [Presence](/presence/) and [Motion](/motion/).
+
+<Example
+  title="The agent goes to its work"
+  demo="agent/presence-travel"
+  description="Click a place. The agent leaves where it is and travels there."
+  minHeight={320}
+/>
+
+## 8. Depth by fill. Glass only floats.
+
+Things at rest are told apart by their fill, with no borders and no shadows. Glass is for the
+layer that floats above content, and nowhere else.
+
+- **Why.** Lines and shadows are noise that every element pays for. A surface made only of
+  fills is calm, which leaves the eye free for the agent. Glass has one meaning, "this
+  floats", and loses it the moment a card inside the page is glass too.
+- **It rules out.** Bordered cards, shadows on resting things, glass panels and glass on
+  glass.
+- **Where it is specified.** [Surfaces](/surfaces/) and [Glass](/glass/).
+
+<Example
+  title="Panel and raised item"
+  demo="foundations/surfaces-panel-raised"
+  description="A panel is a dent in the ground; an item is raised from it. No line is drawn."
+  minHeight={280}
+/>
+
+## 9. Your theme, your code, small, and honest when it degrades
+
+Aura extends shadcn/ui. It reads your theme before any token of its own, installs as code you
+own, and every part is small and separate. When a browser or a person turns something off,
+the part gets plainer and keeps its meaning.
+
+- **Why.** A design system that brings its own palette breaks the product it joins. One that
+  ships as a black box cannot be fitted to it. And one that only works with motion, blur and
+  colour all switched on does not work for everyone.
+- **It rules out.** A second theme switch, a runtime you cannot read, paying for parts you did
+  not add, and any state that exists only as motion or colour.
+- **Where it is specified.** [Theming](/theming/), [Performance](/performance/) and
+  [Accessibility](/accessibility/).
+
+<Example
+  title="It takes your theme"
+  demo="start/theming-stage"
+  description="Change the theme's variables and every Aura part follows. Aura adds none of its own for chrome."
+  minHeight={320}
+/>
+
+## Engineering choices
+
+The principles above shaped these, and each has a cost.
+
+| Choice | Why | Cost |
+| --- | --- | --- |
+| A shadcn registry, with one npm package behind it | Components are where projects differ, so you own that code. Engines are maths nobody should edit and everybody should get fixes for. | One package appears in `package.json`. |
+| One namespace, `@oona` | The scope is shared by every open-source project from Oona, so the product is in the path. `@oona/aura/agent` reads the same in the CLI and in an import. | Longer names. |
+| Files install to `lib/aura/` | Without an explicit target the CLI writes to your `components` alias, which mixes Aura's files with stock shadcn ones. | Aura's parts are not where your other components are. |
+| One drawing engine for the agent | One body that morphs needs one engine. It is held under a strict size budget so the agent costs less than an icon set. | Little room to grow; a new pose goes in its own entry. See [Performance](/performance/). |
+| Springs as recorded easings | Springs ship as CSS `linear()` easings with a fixed duration, so they run with no script and no library. | An easing cannot be retimed. Pick another spring; the four are on [Motion](/motion/). |
+| CSS before script | Light, the beam, glass and the pending fill are CSS. Script is used only where CSS cannot do the job. | Some effects need newer browsers. See [Browser support](/browser-support/). |
+| Tailwind v4 only | The theme merges into the CSS-first `@theme` block and the utilities use `@utility`. Neither exists in v3. | No Tailwind v3 support. |
+| No DOM at import | Server, static and client rendering share one contract, and the agent can ship its first frame as SVG. | Engines must wait to be called before measuring anything. |
+
+## Next
+
+<Related ids={["installation", "first-agent", "status", "loading"]} />

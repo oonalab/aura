@@ -1,0 +1,59 @@
+export const metadata = {
+  title: "Overview",
+  summary: "Every part, live, on one screen.",
+};
+
+<Stage demo="components/overview-grid" minHeight={460} caption="Every installable part, running. Open a tile for its page." />
+
+Aura's components are small parts for the moments an agent is at work: motion for stock
+controls, a number that moves, a stat tile, an ink bar for a measured fraction, the work at
+four zooms, charts drawn grey first, and the pieces of a chat.
+Each is its own registry item, so you install only the parts you use.
+
+Aura does not ship a button, a card or a dialog. You already have shadcn's, and you own that
+code. With the theme installed they take Aura's look, and a few classes give them Aura's
+motion.
+
+## Stock shadcn in Aura
+
+The examples below are stock shadcn components from `@/components/ui`, with the Aura theme
+and [Controls](/controls/) installed.
+
+<Example
+  title="Button"
+  demo="components/overview-button"
+  description="`aura-press` on a stock `Button`: it gives under the finger and settles back on the bounce spring."
+  minHeight={180}
+/>
+
+<Example
+  title="Card"
+  demo="components/overview-card"
+  description="A `Card` as a muted panel with `bg-muted border-0 shadow-none`, holding `aura-raised` items. Depth by fill, no borders."
+  minHeight={320}
+/>
+
+On a stock component, set the panel fill with `bg-muted` rather than `aura-panel`: the
+component's own `bg-card` stays beside `aura-panel` and wins, because `tailwind-merge` only
+removes a class it knows. See [Surfaces](/surfaces/) for the ladder of fills.
+
+<Example
+  title="Dialog"
+  demo="components/overview-dialog"
+  description="`DialogContent` with the pop animations in place of the stock zoom: it grows out of a blur and leaves fast."
+  minHeight={180}
+/>
+
+Make this change once, in your own `ui/dialog.tsx`; the diff is on
+[Controls](/controls/#pop-in-pop-out).
+
+<Example
+  title="Tabs"
+  demo="components/overview-tabs"
+  description="`aura-seg` on a stock `TabsList`: one thumb slides between the triggers on the flow spring."
+  minHeight={220}
+/>
+
+## Related
+
+<Related ids={["controls", "status", "surfaces", "motion"]} />

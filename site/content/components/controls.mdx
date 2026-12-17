@@ -1,0 +1,135 @@
+export const metadata = {
+  title: "Controls",
+  summary: "Segmented control, switch and lens.",
+};
+
+<Stage demo="components/controls-stage" minHeight={420} caption="Pick a range: the thumb slides as one piece. Press and hold a switch: its thumb stretches before it travels." />
+
+Aura does not ship its own controls. You already have shadcn's, and you own that code. This
+item adds the few pieces of CSS that stock components need to move the Aura way: a segmented
+thumb that slides, a switch that answers a press, a slider thumb that turns to glass, and two
+animations for things that open. To hold a place while content loads, use the pending fill
+from [Work](/work/).
+
+## Install
+
+<Install item="controls" />
+
+This adds CSS only: the `aura-seg`, `aura-switch` and `aura-lens` utilities and
+the `animate-aura-pop-in` and `animate-aura-pop-out` animations. No component file is
+written.
+
+## Usage
+
+```tsx title="range-picker.tsx" {10}
+import type { CSSProperties } from "react";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+const RANGES = ["week", "month", "year"];
+
+export function RangePicker({ range, setRange }: { range: string; setRange: (r: string) => void }) {
+  return (
+    <Tabs value={range} onValueChange={setRange}>
+      <TabsList
+        className="aura-seg w-full"
+        style={{ "--aura-seg-n": RANGES.length, "--aura-seg-i": RANGES.indexOf(range) } as CSSProperties}
+      >
+        {RANGES.map((r) => <TabsTrigger key={r} value={r}>{r}</TabsTrigger>)}
+      </TabsList>
+    </Tabs>
+  );
+}
+```
+
+Each utility goes on the stock component's own element. None of them changes a role, the
+focus order or keyboard behaviour: those stay Radix's. The springs they use are on
+[Motion](/motion/).
+
+## Examples
+
+<Example
+  title="Segmented control"
+  demo="components/controls-segmented"
+  description="`aura-seg` on a row of equal-width options. The thumb is one piece that slides between them."
+  minHeight={180}
+/>
+
+| Variable | |
+| --- | --- |
+| `--aura-seg-n` | How many options. |
+| `--aura-seg-i` | The selected one, from 0. |
+
+It works on a `TabsList`, a `ToggleGroup` or plain buttons. The options must share the width
+equally. The utility clears the selected option's own fill (`data-state="active"`,
+`aria-selected`, `aria-pressed` or `data-state="on"`), so the thumb is the only thing lit.
+
+<Example
+  title="Switch"
+  demo="components/controls-switch"
+  description="`aura-switch` on shadcn's `Switch`: the thumb stretches while pressed, then travels on the spring."
+  minHeight={180}
+/>
+
+It is tuned to shadcn's default switch, a 16 px thumb in a 32 px track. If you resized yours,
+change the two lengths in the utility to match.
+
+<Example
+  title="Lens"
+  demo="components/controls-lens"
+  description="`aura-lens` on a slider thumb: while held it grows and turns to clear glass, so the value under the finger stays visible."
+  minHeight={200}
+/>
+
+`aura-lens` reacts to `:active` and to `data-held`, for thumbs whose library moves the
+pointer capture elsewhere. Set `data-held` yourself while the pointer is down.
+
+<Example
+  title="Pop in, pop out"
+  demo="components/controls-pop"
+  description="`animate-aura-pop-in` grows a surface from its trigger out of a blur; `animate-aura-pop-out` leaves fast, with no bounce."
+  minHeight={240}
+/>
+
+In your own `ui/popover.tsx`, `ui/dropdown-menu.tsx`, `ui/select.tsx` and `ui/dialog.tsx`,
+replace the stock enter and exit classes on the content element. Edit the file rather than
+passing the new classes as a `className`: `tailwind-merge` does not know them, so the stock
+`animate-in` stays beside them and wins.
+
+```diff
+- data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0
+- data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95
++ data-[state=open]:animate-aura-pop-in data-[state=closed]:animate-aura-pop-out motion-reduce:animate-none
+```
+
+- Where it grows from is the element's `transform-origin`. shadcn's menus and popovers set it
+  to the trigger; keep that class. A dialog grows from the centre.
+- Both animate `scale`, `opacity` and `filter` only, so they compose with the `translate`
+  shadcn uses to centre a dialog.
+- Menus and popovers keep `bg-popover` and their hairline on an ordinary page. Over media or a
+  map, use [glass](/glass/) instead.
+
+## Props
+
+CSS only, so there are no props. The utilities and their variables:
+
+| Utility | Goes on | Variables |
+| --- | --- | --- |
+| `aura-seg` | `TabsList`, `ToggleGroup`, a row of buttons | `--aura-seg-n`, `--aura-seg-i` |
+| `aura-switch` | shadcn's `Switch` root | |
+| `aura-lens` | a slider thumb | `data-held` |
+| `animate-aura-pop-in` | content that opens | `--aura-pop-from` (0.92), `--aura-pop-blur` (8px) |
+| `animate-aura-pop-out` | content that closes | `--aura-pop-to` (0.96), `--aura-pop-blur` |
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The segmented thumb, the switch and the lens move at once. Add `motion-reduce:animate-none` with the pop animations, as shown.</Fallback>
+  <Fallback for="reader">Nothing changes: the selected state is still exposed by the component (`aria-selected`, `aria-pressed`, `aria-checked`).</Fallback>
+  <Fallback for="keyboard">Focus order and keys stay Radix's. Keep a visible focus ring on any plain button you put in `aura-seg`.</Fallback>
+  <Fallback for="transparency">The lens is the only glass here, and only while held.</Fallback>
+  <Fallback for="contrast">Under forced colours the segmented thumb and the lens move at once.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["components", "motion", "glass"]} />

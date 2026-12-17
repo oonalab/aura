@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Type and shape",
+  summary: "Quiet sentence-case labels and numbers that line up.",
+};
+
+<Stage
+  demo="foundations/type-stage"
+  minHeight={360}
+  caption="The numbers keep changing. Turn aura-num off and the digits jitter as their widths change; on, they hold their columns."
+/>
+
+Aura ships no fonts. It uses your sans and mono (shadcn's `--font-sans` and `--font-mono`)
+and adds two roles every Aura surface needs: a label that says what a thing is, and a number
+that does not move when it changes.
+
+## Install
+
+<Install item="type" />
+
+## Usage
+
+```tsx title="reach.tsx" {2,3}
+<div className="flex flex-col gap-2">
+  <span className="aura-label">Reach this week</span>
+  <span className="aura-num text-4xl">48,204</span>
+</div>
+```
+
+`aura-num` sets no size: pair it with a text-size utility.
+
+## Tokens
+
+### Roles
+
+| Role | Utility | Looks like | Use it for |
+| --- | --- | --- | --- |
+| Label | `aura-label` | your sans, 12 px, weight 500, sentence case, no added tracking, `--muted-foreground` | what a number or a group is |
+| Number | `aura-num` | mono, weight 600, tabular figures, -0.02em tracking, line height 1 | a number standing alone |
+| Body | none | your sans | anything you read |
+
+### Shape
+
+**Square-ish rests, round floats.** A resting control keeps your app's radius. The same
+control on a glass bar becomes a 44 px pill, which is also a comfortable touch target.
+The radius tokens are on [Surfaces](/surfaces/#radii).
+
+## Examples
+
+<Example
+  title="Numbers in a column"
+  demo="foundations/type-table"
+  description="Tabular figures line every digit up, so a column of numbers reads at a glance with no alignment tricks."
+  minHeight={280}
+/>
+
+<Example
+  title="A control that lifts off"
+  demo="foundations/type-capsule"
+  description="The same button is `h-9` with your radius in a form, and an `h-11` pill on a glass bar."
+  minHeight={240}
+/>
+
+## Rule
+
+**Mono means a number.** A number standing alone (a value, a count, a time in a column) is
+mono, in ink. A number inside a sentence stays in your sans with `tabular-nums`, so a short
+line never switches fonts. Words are never mono and never set in capitals: write labels in
+sentence case. The one exception to ink is the number the agent is pointing at, once per
+surface, in `aura-lit-text` (see [Light](/light/#lit-text)).
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="reader">A label is never the only text when the number alone would mean nothing: keep both in one element, or pair them as `dt` and `dd`.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["number", "stat", "surfaces"]} />

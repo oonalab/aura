@@ -1,0 +1,49 @@
+export const metadata = {
+  title: "Page nav",
+  summary: "A rail of links between sibling pages.",
+};
+
+<Stage demo="components/page-nav-stage" minHeight={320} caption="Two groups of a guide's chapter, with one page open." />
+
+A set of sibling pages, such as the chapters of a guide, needs a way to move between them and
+to see which one is open. The page nav is a quiet rail of names with the open page on a muted
+fill. For the sections of one long page, use the [section nav](/section-nav/).
+
+## Install
+
+<Install item="page-nav" />
+
+This writes `page-nav.tsx` to `lib/aura/`.
+
+## Usage
+
+```tsx title="chapter-rail.tsx" {7}
+import Link from "next/link";
+import { AuraPageNav } from "@/lib/aura/page-nav";
+
+const GROUPS = [{ label: "Plan", links: [{ href: "/guide/idea", label: "Start from an idea", current: true }] }];
+
+export function ChapterRail() {
+  return <AuraPageNav groups={GROUPS} label="Make the video" linkAs={Link} />;
+}
+```
+
+- `groups` lists the pages. A group without a `label` is a plain list.
+- `linkAs` takes your router's link, so a press does not reload the page.
+- The rail does not stick or hide by itself: pass `className` to place it.
+
+## Props
+
+<Props of="AuraPageNav" />
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="reader">One `nav` landmark with `label` as its name. The open page has `aria-current="page"`.</Fallback>
+  <Fallback for="keyboard">Every page is a link in the tab order with a visible focus ring.</Fallback>
+  <Fallback for="server">Plain links; it needs no script.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["section-nav", "surfaces"]} />

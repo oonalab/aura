@@ -1,0 +1,95 @@
+export const metadata = {
+  title: "Server rendering",
+  summary: "What renders before script runs.",
+};
+
+Aura's engines touch no browser API when they are imported, so every entry can load on a
+server, in a static build or in a worker. The agent goes one step further: it draws its first
+frame there, as an inline SVG in a box of fixed size, so it is in the first paint and nothing
+shifts when script arrives.
+
+## The contract
+
+| Stage | What happens | Script needed |
+| --- | --- | --- |
+| HTML | `still()` returns an SVG of the agent in `currentColor`, inside a box of fixed size. | None |
+| Mount | The canvas draws the same frame (time `2`), then the still is hidden. | The component |
+| Visible | The shared frame loop starts for this agent. | |
+
+<Example
+  title="The still and the canvas"
+  demo="reference/still"
+  description="Left, the markup `still()` returns. Right, the canvas that replaces it after mounting. The first canvas frame is the still."
+  minHeight={200}
+/>
+
+## `still()`
+
+```ts
+import { still } from "@oona/aura/agent";
+import { thinking } from "@oona/aura/actions/thinking";
+
+const svg = still(thinking, { size: 20 }); // a string; the same inputs give the same markup
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `size` | `20` | CSS pixels. |
+| `body` | the sphere | How it is drawn. |
+| `lines` | all the size allows | How many lines. |
+| `time` | `2` | The moment to draw, in seconds. |
+| `fluid` | `0.4` | Softness, 0 to 1. |
+
+A 20 px still is under 6 KB of markup before compression for every body. Use it on its own for
+a mark that never animates: an email-safe logo, an Open Graph image, a `<noscript>` fallback.
+
+## Next.js
+
+`AuraAgent` is a client component. Next.js still renders it on the server, so the still is in
+the HTML response; hydration then mounts the canvas. Nothing else is required.
+
+A server component can call `still()` directly for a static mark with no client script:
+
+```tsx title="app/page.tsx"
+import { resting, still } from "@oona/aura/agent";
+
+export default function Page() {
+  return <span aria-hidden dangerouslySetInnerHTML={{ __html: still(resting, { size: 32 }) }} />;
+}
+```
+
+## Static sites and plain HTML
+
+Write the still at build time and upgrade it when the module loads. Size the box in CSS so the
+swap moves nothing.
+
+```html title="index.html"
+<span id="agent" style="display:inline-block;width:96px;height:96px"><!-- still() output --></span>
+<script type="module">
+  import { createAgent } from "./lib/agent.js";
+  import { thinking } from "./lib/actions/thinking.js";
+
+  const canvas = document.createElement("canvas");
+  const agent = createAgent(canvas, { size: 96, actions: [thinking], action: "thinking" });
+  document.getElementById("agent").replaceChildren(canvas);
+  agent.refresh();
+</script>
+```
+
+Both setups are runnable projects in the repository, `examples/next-ssr` and
+`examples/static-html`, and CI builds them.
+
+## What each entry does on a server
+
+| Entry | On import | On a server |
+| --- | --- | --- |
+| `@oona/aura/agent` | Nothing | `still()` works. `createAgent` needs a canvas. |
+| `@oona/aura/motion` | Nothing | `spring()` is plain maths and works anywhere. |
+| `@oona/aura/presence`, `/presence/moves`, `/cocreate`, `/glass`, `/reflow` | Nothing | Touch the DOM only when called. |
+| `@oona/aura/announce` | Nothing | `announce()` is a no-op without a DOM. |
+| CSS items | | Plain CSS, applied in the first paint. Ownership marks and glass need no script. |
+
+## What is not rendered on the server
+
+Motion. A server response holds one frame. If script never loads, the still stays. A visitor who prefers
+reduced motion gets the canvas, but it draws one still frame per action.

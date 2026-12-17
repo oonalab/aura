@@ -1,0 +1,101 @@
+export const metadata = {
+  title: "Status",
+  summary: "The beam for what is the agent's or needs you. A badge for the rest.",
+};
+
+<Stage
+  demo="foundations/status-stage"
+  minHeight={380}
+  caption="One card passes through every hold: the agent works on it, it lands, the agent offers it to you. Keep or dismiss it, then press Replay."
+/>
+
+Status in Aura answers one question: is the agent on this, or does it need me? Anything that
+is the agent's, or needs the person, is drawn with the beam. Every other status is a plain
+badge. `AuraWork` carries the words and the answer buttons, so the light never has to say
+anything on its own.
+
+## Install
+
+<Install item="beam" />
+
+<Install item="work" />
+
+The coral of a stopped beam comes from `lights`. For the badge, use shadcn's own `Badge`:
+
+```sh
+npx shadcn@latest add badge
+```
+
+## Tokens
+
+### The five holds
+
+| What is true | What shows | Markup |
+| --- | --- | --- |
+| The agent is working on it | Beam, turning | `aura-beam` with `data-busy` |
+| It just landed | One lit edge, added for about 1.5 s, then removed | `aura-edge` with `data-aura-light="mint"` |
+| The agent offers it, or asks | Beam, breathing, in the agent's spectrum | `aura-beam` with `data-beam="breathe"` and `data-busy` |
+| It is stuck | Beam in coral, still | `aura-beam` with `data-beam="still"`, `data-aura-light="coral"` and `data-busy` |
+| It is the person's, or a plain fact | No light. shadcn's `Badge` if the fact is useful | none |
+
+An ask is the agent talking, not a warning, so it breathes in the agent's own colours. Coral
+is kept for the one hold where the work cannot go on. The beam's attributes are on
+[Light](/light/#the-beam).
+
+### Who says what
+
+| Piece | Its job |
+| --- | --- |
+| The beam | Says "look here". It never carries words. |
+| `AuraWork` | Says what, in words. While `waiting` or `stopped`, `say` is the question or the reason and `children` are the answers. It draws no beam: the surface that holds it does. |
+| `Badge` | A settled fact the person may want: Posted, Draft, Scheduled. |
+
+## Examples
+
+<Example
+  title="A list"
+  demo="foundations/status-list"
+  description="Only the two rows that need you are lit: an ask that breathes and a stop that holds still in coral. The working row shows the agent's mark and its line, with no beam. Settled rows carry a badge."
+  minHeight={460}
+/>
+
+Answer the ask or fix the stuck row: it works for a moment, then settles into a badge. The
+list resets on its own after a while. The demo draws the badge as a neutral bordered label;
+in your app it is shadcn's `Badge` with `variant="outline"`.
+
+<Example
+  title="An ask that publishes"
+  demo="foundations/status-confirm"
+  description="The answer opens a confirm step instead of acting from the row. Posting cannot be undone, so the row only asks."
+  minHeight={240}
+/>
+
+## Rule
+
+Status is the beam, or a badge. Light means the agent: on what it is working on, on what it
+offers, and on what it cannot finish without you. A settled thing has no agent on it, so it
+has no light. Four limits keep the rule honest:
+
+1. **Rows in a list do not get the turning beam.** A working row shows the agent's mark and
+   its line (`AuraWork`). The turning beam is for the one surface in focus, such as a card
+   or the prompt.
+2. **Several asks on one screen breathe in step.** Keep them at the quiet strength (the
+   default) and light them together, so the screen pulses once, not out of phase.
+3. **The beam never carries the meaning alone.** It stops under reduced motion and assistive
+   technology does not see it. The question, the reason and the buttons are always there as
+   text.
+4. **An ask in a row that publishes or spends opens a confirm step.** It does not act from
+   the row.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">A turning beam shows its head at the top, a breathing edge stays lit and a still edge is unchanged. The words and the buttons carry the state.</Fallback>
+  <Fallback for="reader">The beam is decoration. `AuraWork` reads `say` from a polite status region; the answers are ordinary buttons, after it in the tab order. A badge is a word.</Fallback>
+  <Fallback for="keyboard">The answers are separate tab stops, outside the work's own zoom button.</Fallback>
+  <Fallback for="contrast">Under forced colours bloom is off and edges use the system highlight colour. Nothing depends on colour alone.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["light", "work", "loading", "co-creation"]} />

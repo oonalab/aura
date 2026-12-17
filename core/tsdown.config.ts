@@ -1,0 +1,47 @@
+import { defineConfig } from "tsdown";
+
+export default defineConfig({
+  // One entry per public subpath; keep in step with `exports` in package.json and the
+  // budgets in scripts/size-gate.mjs.
+  entry: {
+    index: "src/index.ts",
+    motion: "src/motion/index.ts",
+    agent: "src/agent/index.ts",
+    presence: "src/presence/index.ts",
+    "presence/moves": "src/presence/moves/index.ts",
+    glass: "src/glass/index.ts",
+    cocreate: "src/cocreate/index.ts",
+    paints: "src/paints/index.ts",
+    "paints/glow": "src/paints/glow.ts",
+    announce: "src/announce/index.ts",
+    reflow: "src/reflow/index.ts",
+    "bodies/lines": "src/bodies/lines.ts",
+    "bodies/dotted-lines": "src/bodies/dotted-lines.ts",
+    "actions/thinking": "src/actions/thinking.ts",
+    "actions/searching": "src/actions/searching.ts",
+    "actions/planning": "src/actions/planning.ts",
+    "actions/writing": "src/actions/writing.ts",
+    "actions/done": "src/actions/done.ts",
+    "actions/listening": "src/actions/listening.ts",
+    "actions/speaking": "src/actions/speaking.ts",
+    "actions/recording": "src/actions/recording.ts",
+    "actions/organizing": "src/actions/organizing.ts",
+    "actions/researching": "src/actions/researching.ts",
+    "actions/analyzing": "src/actions/analyzing.ts",
+    "actions/summarizing": "src/actions/summarizing.ts",
+    "actions/editing": "src/actions/editing.ts",
+    "actions/creating": "src/actions/creating.ts",
+    "actions/working": "src/actions/working.ts",
+    "actions/connecting": "src/actions/connecting.ts",
+    "actions/waiting": "src/actions/waiting.ts",
+    "actions/stuck": "src/actions/stuck.ts",
+    "actions/ring": "src/actions/ring.ts",
+  },
+  format: "esm",
+  platform: "neutral",
+  target: "es2022",
+  // package.json is "type": "module", so emit .js/.d.ts (matches `exports`).
+  fixedExtension: false,
+  dts: true,
+  clean: true,
+});

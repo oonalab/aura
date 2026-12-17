@@ -1,0 +1,192 @@
+export const metadata = {
+  title: "Work",
+  summary: "One part for loading and progress, at four zooms.",
+};
+
+<Stage demo="components/work-stage" minHeight={520} caption="A simulated run that loops. Each part of the draft waits as dots, carries the wave while it is made, then arrives. Click the work line to look closer." />
+
+A loader and a progress view are the same thing seen from different distances. `AuraWork`
+is that one thing: the agent's mark, what it is doing, and what it is thinking, at the zoom
+that fits. `aura-pending` is the other half: it holds the place where a result will land.
+When to show which is on [Loading and progress](/loading/).
+
+## Install
+
+<Install item="work" />
+
+This writes `work.tsx` to `lib/aura/` and adds the `aura-work` and `aura-pending`
+utilities. It brings `@oona/aura/agent` with it, for the mark.
+
+## Usage
+
+```tsx title="draft-status.tsx" {12}
+import { thinking } from "@oona/aura/actions/thinking";
+import { AuraWork } from "@/lib/aura/work";
+
+const ACTIONS = [thinking];
+
+export function DraftStatus({ job }: { job: Job }) {
+  const work = {
+    state: job.state,          // "working" | "waiting" | "stopped" | "done"
+    action: "thinking",
+    say: job.step,             // one plain sentence, changed at real steps only
+    thoughts: job.thoughts,
+    startedAt: job.startedAt,
+  };
+  return <AuraWork work={work} actions={ACTIONS} />;
+}
+```
+
+One `work` object feeds every zoom. Keep `say` true and short: it is what the line shows and
+what a screen reader hears. Raw thinking goes in `thoughts`, never in `say`, where it would
+flicker.
+
+## Examples
+
+<Example
+  title="Four zooms"
+  demo="components/work-zooms"
+  description="One job shown four times, side by side for comparison; in an app it has one mark. `pulse` is the mark. `line` adds what it is doing and the time. `thought` adds its last few thoughts. `trace` shows all of it."
+  minHeight={420}
+/>
+
+| Zoom | Shows | Use it where |
+| --- | --- | --- |
+| `pulse` | the mark | a tight space: a table cell, a tab, a button |
+| `line` | the mark, `say` and the elapsed time | a card footer, a status bar, a chat row |
+| `thought` | the line and the last three thoughts, older ones fading | a panel with room to read |
+| `trace` | everything so far, scrollable | when the person asks to see the work |
+
+<Example
+  title="Auto"
+  demo="components/work-auto"
+  description='With `zoom="auto"`, the default, it zooms in as time passes and folds to one line when the work is done.'
+  minHeight={260}
+/>
+
+| Time since `startedAt` | Auto shows |
+| --- | --- |
+| under 0.3 s | nothing |
+| to 2 s | `pulse` |
+| to 8 s | `line` |
+| after 8 s | `thought` |
+| done, waiting or stopped | `line` |
+
+Clicking the work, or pressing Enter on it, steps one zoom closer. Finished work opens
+straight to the trace and folds back. A zoom the person chose holds until the state changes.
+The rule is a pure function, `zoomFor(elapsedMs, state)`, exported for your tests.
+
+<Example
+  title="States"
+  demo="components/work-states"
+  description="Working, waiting on you, stopped and done. The mark rests unless the agent is working, and the clock stops with it."
+  minHeight={300}
+/>
+
+`AuraWork` draws no beam. The surface that holds it carries the light: the
+[beam](/light/#the-beam) turns while it works, breathes while it asks, holds still in coral
+when it stopped, and an edge lands in mint when it is done. Which mode for which state is on
+[Status](/status/).
+
+### The ask
+
+While `waiting` or `stopped`, `say` is the question or the reason, and `children` are the
+answers: buttons you supply. They sit beside the words and wrap below them on a narrow
+surface. In any other state `children` are not rendered, and an ask never folds below `line`.
+
+```tsx {3-4}
+<article data-beam="breathe" data-busy className="aura-beam aura-raised">
+  <AuraWork work={{ state: "waiting", say: "Which frame should be the cover?" }}>
+    <Button onClick={() => pick(212)}>Frame 212</Button>
+    <Button variant="ghost" onClick={() => pick(340)}>Frame 340</Button>
+  </AuraWork>
+</article>
+```
+
+The answers sit outside the zoom button, so each is its own tab stop. An answer that
+publishes or spends should open a confirm step, not act at once.
+
+### The pending fill
+
+`aura-pending` goes on any element that waits for content. The element keeps its box, its
+content is hidden, and it fills with a grid of ink dots. Nothing is drawn that pretends to be
+content, so there is nothing to design per element. Swap it for `aura-enter` when the content
+arrives (with a new `key`), so it comes in on the flow spring.
+
+<Example
+  title="On text and a paragraph"
+  demo="components/work-pending-text"
+  description="Put it on the heading or paragraph itself, with the text it will hold, or with its final size."
+  minHeight={200}
+/>
+
+<Example
+  title="On an icon and a button"
+  demo="components/work-pending-controls"
+  description="The fill replaces the background, so the circle and the pill keep their shape."
+  minHeight={180}
+/>
+
+<Example
+  title="On a list"
+  demo="components/work-pending-list"
+  description="One fill per row keeps the list's rhythm without drawing fake rows."
+  minHeight={220}
+/>
+
+<Example
+  title="On an image"
+  demo="components/work-pending-image"
+  description="Put it on the box that sizes the image. An `img` has no content to hide."
+  minHeight={280}
+/>
+
+<Example
+  title="Live"
+  demo="components/work-pending-live"
+  description="`data-live` runs a wave of brighter dots over the part being made right now. Without it the dots are faint and still."
+  minHeight={200}
+/>
+
+The fill needs a box. When the size of the result is not known, hold no space and let the
+result grow out from the mark instead. Twelve waiting tiles show twelve fills and one mark,
+never twelve marks.
+
+## Playground
+
+<Playground demo="components/work-playground" />
+
+## Props
+
+<Props of="AuraWork" />
+
+The part passes every other prop to its outer `div`. `work` takes:
+
+| Field | Type | |
+| --- | --- | --- |
+| `state` | `"working"`, `"waiting"`, `"stopped"`, `"done"` | where the job is |
+| `action` | `string` | the mark's action while working, one of `actions` |
+| `say` | `string` | what it is doing now, in one sentence; the question while `waiting`, the reason while `stopped` |
+| `thoughts` | `string[]` | its thinking out loud, oldest first |
+| `startedAt` | `number` | epoch ms; without it the clock starts when the part first sees the work |
+| `endedAt` | `number` | epoch ms; without it the clock stops when the state leaves `working` |
+
+| Utility or attribute | |
+| --- | --- |
+| `aura-pending` | the pending fill, on any element |
+| `data-live` | on `aura-pending`: the wave over the part being made now |
+| `aura-work` | the part's own layout, keyed on `data-zoom` and `data-state` |
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The zooms change without sliding, the mark holds a still frame and the wave stops in the middle of the element.</Fallback>
+  <Fallback for="reader">The work is a button with a label that says what the next zoom shows. `say` is read from a polite status region at every zoom, even `pulse`. Set `aria-busy` on the region that holds pending elements.</Fallback>
+  <Fallback for="keyboard">Tab to the work and press Enter or Space to step closer. At `trace` the list scrolls with the arrow keys. The answers of an ask are the next tab stops.</Fallback>
+  <Fallback for="server">Renders the mark as an SVG still. Before script runs the auto zoom shows nothing for live work and one line for finished work. The pending fill is CSS only.</Fallback>
+  <Fallback for="contrast">Under forced colours the work gets an outline and the pending fill a dashed one.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["loading", "status", "light", "agent"]} />

@@ -1,0 +1,119 @@
+{
+  "name": "@oona/aura",
+  "version": "0.1.0",
+  "description": "Aura: the engines behind Oona's design system for agentic interfaces. A living agent body, spring maths and presence, with no dependencies. Components install through the shadcn registry.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oona/orbi.git",
+    "directory": "packages/aura/core"
+  },
+  "homepage": "https://github.com/oona/orbi/tree/main/packages/aura#readme",
+  "bugs": "https://github.com/oona/orbi/issues",
+  "keywords": [
+    "design-system",
+    "shadcn",
+    "registry",
+    "agents",
+    "ai",
+    "canvas",
+    "animation",
+    "spring"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js",
+      "default": "./dist/motion.js"
+    },
+    "./agent": {
+      "types": "./dist/agent.d.ts",
+      "import": "./dist/agent.js",
+      "default": "./dist/agent.js"
+    },
+    "./presence": {
+      "types": "./dist/presence.d.ts",
+      "import": "./dist/presence.js",
+      "default": "./dist/presence.js"
+    },
+    "./presence/moves": {
+      "types": "./dist/presence/moves.d.ts",
+      "import": "./dist/presence/moves.js",
+      "default": "./dist/presence/moves.js"
+    },
+    "./glass": {
+      "types": "./dist/glass.d.ts",
+      "import": "./dist/glass.js",
+      "default": "./dist/glass.js"
+    },
+    "./cocreate": {
+      "types": "./dist/cocreate.d.ts",
+      "import": "./dist/cocreate.js",
+      "default": "./dist/cocreate.js"
+    },
+    "./paints": {
+      "types": "./dist/paints.d.ts",
+      "import": "./dist/paints.js",
+      "default": "./dist/paints.js"
+    },
+    "./paints/*": {
+      "types": "./dist/paints/*.d.ts",
+      "import": "./dist/paints/*.js",
+      "default": "./dist/paints/*.js"
+    },
+    "./announce": {
+      "types": "./dist/announce.d.ts",
+      "import": "./dist/announce.js",
+      "default": "./dist/announce.js"
+    },
+    "./reflow": {
+      "types": "./dist/reflow.d.ts",
+      "import": "./dist/reflow.js",
+      "default": "./dist/reflow.js"
+    },
+    "./bodies/*": {
+      "types": "./dist/bodies/*.d.ts",
+      "import": "./dist/bodies/*.js",
+      "default": "./dist/bodies/*.js"
+    },
+    "./actions/*": {
+      "types": "./dist/actions/*.d.ts",
+      "import": "./dist/actions/*.js",
+      "default": "./dist/actions/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "size": "node scripts/size-gate.mjs",
+    "docs:api": "typedoc",
+    "prepack": "cp ../LICENSE ../NOTICE ../README.md ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "tsdown": "^0.23.0",
+    "typedoc": "^0.28.20",
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.9"
+  }
+}

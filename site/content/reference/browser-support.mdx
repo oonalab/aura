@@ -1,0 +1,105 @@
+export const metadata = {
+  title: "Browser support",
+  summary: "What works where, and the fallback.",
+};
+
+Aura targets the browsers Tailwind CSS v4 targets, and degrades on purpose below that: where a
+feature is missing, a part gets plainer, never broken. Minimum versions are from MDN's browser
+compatibility data, read on 3 December 2026.
+
+## Baseline
+
+| Browser | Everything works from | Why that version |
+| --- | --- | --- |
+| Chrome, Edge | 113 | `linear()` easings |
+| Firefox | 128 | Tailwind CSS v4's own floor |
+| Safari, iOS Safari | 17.2 | `linear()` easings |
+
+Tailwind CSS v4 itself needs Chrome 111, Firefox 128 and Safari 16.4. Between those versions
+and the ones above, Aura works with one difference: the spring easings fall back.
+
+## Agent
+
+| Feature | Chrome | Firefox | Safari | Without it |
+| --- | --- | --- | --- | --- |
+| Canvas 2D | 1 | 1.5 | 2 | The server still stays in place. |
+| `IntersectionObserver` | 51 | 55 | 12.1 | The agent runs while off screen too. |
+| `prefers-reduced-motion` | 74 | 63 | 10.1 | The agent always moves. |
+| `forced-colors` | 89 | 89 | 16 | No redraw when a forced palette switches on. |
+
+The agent paints with whatever colour CSS resolves for it, so a theme written in `oklch()`
+(Chrome 111, Firefox 113, Safari 15.4) needs a browser that can parse it.
+
+## Motion
+
+| Feature | Chrome | Firefox | Safari | Without it |
+| --- | --- | --- | --- | --- |
+| `linear()` easing | 113 | 112 | 17.2 | `ease-aura-*` classes use the browser's default easing; the duration still applies. |
+| `@starting-style` | 117 | 129 | 17.5 | `aura-enter` elements appear without the rise and blur. |
+
+`spring()` is plain maths and runs anywhere, including the server. It returns a
+`cubic-bezier()` `fallback` beside the `linear()` easing for script that must run on older
+engines.
+
+## Presence
+
+| Feature | Chrome | Firefox | Safari | Without it |
+| --- | --- | --- | --- | --- |
+| `translate` property | 104 | 72 | 14.1 | The traveller does not move. Below Tailwind's floor in every browser. |
+| `Element.animate()` | 36 | 48 | 13.1 | `grow()` resolves at once; the surface simply shows. |
+| `clip-path: circle()` | 55 | 3.5 | 9.1 | The surface fades in without the circle. |
+| `linear()` easing | 113 | 112 | 17.2 | `grow()` runs on the `cubic-bezier()` fallback. |
+
+## Glass
+
+| Feature | Chrome | Firefox | Safari | Without it |
+| --- | --- | --- | --- | --- |
+| `backdrop-filter` | 76 | 103 | 18 (9 with `-webkit-`, which Aura also sets) | The fill rises to 92%, so text never sits over sharp content. |
+| `color-mix()` | 111 | 113 | 16.2 | Below Tailwind's floor in every browser. |
+| `prefers-contrast` | 96 | 101 | 14.1 | Glass stays translucent for people who ask for more contrast. |
+| `prefers-reduced-transparency` | 118 | behind a flag | no | Glass stays translucent. On macOS and iOS, "Increase contrast" still makes it solid through `prefers-contrast`. |
+| `forced-colors` | 89 | 89 | 16 | No system-colour outline in forced-colours modes. |
+
+## Glass in motion
+
+| Feature | Chrome | Firefox | Safari | Without it |
+| --- | --- | --- | --- | --- |
+| Scroll timelines (`animation-timeline: scroll()`) | 115 | 159 | 26 | The scroll edge's top fade is always on instead of arriving with the scroll. |
+| `@property` | 85 | 128 | 16.4 | No scroll-linked fade; the pointer light appears without fading in. |
+| `mask-image` | 120 (4 with `-webkit-`, which Aura also sets) | 53 | 15.4 | Content is cut by the bar's edge, as without the utility. |
+| `inert` | 102 | 112 | 15.5 | Below Tailwind's floor in every browser. |
+
+## Light, beam and work
+
+| Feature | Chrome | Firefox | Safari | Without it |
+| --- | --- | --- | --- | --- |
+| Gradient interpolation `in oklch` | 111 | 127 | 16.2 | The gradient is dropped: the beam, lit bars and the named gradients show no colour. Below the baseline in every browser. |
+| `@property` | 85 | 128 | 16.4 | The beam lights its edge but does not turn, the line beam does not sweep, and the pending wave does not travel. |
+| `color-mix()` | 111 | 113 | 16.2 | Below Tailwind's floor in every browser. |
+| Canvas `createConicGradient()` | 99 | 112 | 16.1 | The `glow` paint falls back to a linear gradient, top to bottom. |
+| `mix-blend-mode: plus-lighter` | 100 | 99 | 9.1 | The `bloom` halo blends normally, so it is dimmer where it meets the body. |
+| `:has()` | 105 | 121 | 15.4 | An ask's answers wrap below the question instead of beside it, and the work's focus ring is not drawn round the whole part. |
+| `mask-composite` | 120 (earlier with `-webkit-`, which Aura also sets) | 53 | 15.4 | The beam's light is not cut to the edge, so it fills the surface. |
+
+All of these are inside the baseline above.
+
+## What has been checked
+
+| Browser | How | Result |
+| --- | --- | --- |
+| Chromium | Automated: every docs page and live preview, in light, dark, reduced motion, forced colours and at phone width | Clean |
+| Firefox | The same automated run | Clean. Headless Firefox computes the backdrop blur but does not paint it, which is how the 92% fallback was found. |
+| Safari | Not checked yet | Unknown. Expect it to work from 17.2; please [report](https://github.com/oona/orbi/issues) what you see. |
+
+"Clean" means no console errors, no failed requests, no blank canvas and no sideways scroll.
+CI runs this on every change with `pnpm --filter @oona/aura-site check`; see
+[Contributing](/contributing/#what-ci-checks). The run uses the current stable build of each
+engine, not the minimum versions above: those come from compatibility data, not from testing.
+
+## Environments
+
+| Where | What works |
+| --- | --- |
+| Server and build time | `still()` and `spring()` use no browser API. They run in Node, Bun, Deno and edge runtimes. |
+| No script | The agent's still, the glass utilities and the easings are HTML and CSS. |
+| Modules | The package is ES modules only. There is no CommonJS build. |

@@ -1,0 +1,142 @@
+export const metadata = {
+  title: "Installation",
+  summary: "Add the registry, add the theme, check it worked.",
+};
+
+Aura installs through the shadcn CLI. The theme and every part are registry items copied into
+your project; the engines behind them are one npm package, `@oona/aura`, which the CLI adds
+when an item needs it.
+
+## Before you start
+
+| You need | Version |
+| --- | --- |
+| A shadcn project | initialised with `npx shadcn@latest init` |
+| shadcn CLI | 4 or newer |
+| Tailwind CSS | 4. Aura merges into the CSS-first `@theme` block and adds `@utility` rules; v3 has neither. |
+| React | 19 for the components, the version they are built and checked with. The engines need no framework. |
+
+## Install
+
+<Steps>
+<Step title="Point the CLI at the registry">
+
+Add the `@oona` registry to `components.json`, once.
+
+```json title="components.json"
+{
+  "registries": {
+    "@oona": "https://<registry-host>/r/{name}.json"
+  }
+}
+```
+
+The public host is not live yet. Until it is, install from a local build: see
+[From a local build](#from-a-local-build).
+
+</Step>
+<Step title="Add the theme">
+
+<Install />
+
+This writes eight values into the `@theme` block of your global stylesheet (four spring
+easings and their durations) and four glass utilities after it. No files are created and no
+package is installed.
+
+</Step>
+<Step title="Add the parts you use">
+
+<Install item="agent" />
+
+Each part is its own item: `work`, `meter`, `chat-parts` and the rest are listed on
+[Introduction](/#what-is-inside). Nobody pays for a part they did not add.
+
+</Step>
+</Steps>
+
+### Next.js
+
+Nothing more to do. `AuraAgent` is a client component, and Next.js still renders it on the
+server, so the agent's first frame is in the HTML as an SVG. See
+[Server rendering](/server-rendering/).
+
+### Vite
+
+The same commands, in a Vite project set up with shadcn and Tailwind v4. The agent renders its
+still when React mounts and the canvas takes over straight away.
+
+### No React
+
+Use the engines directly. Install the package and draw on any canvas.
+
+```sh
+npm install @oona/aura
+```
+
+```ts title="agent.ts"
+import { createAgent } from "@oona/aura/agent";
+import { thinking } from "@oona/aura/actions/thinking";
+
+const agent = createAgent(canvas, { size: 28, actions: [thinking], action: "thinking" });
+```
+
+Every subpath is listed on [API](/api/).
+
+## Where the files land
+
+| Layer | Delivered by | You get |
+| --- | --- | --- |
+| Theme and utilities | the `@oona/aura` item and the CSS-only items | values and `@utility` rules merged into your global stylesheet |
+| Components | the items with React parts, such as `@oona/aura/agent` | source files in `lib/aura/`, yours to edit |
+| Engines | the npm package `@oona/aura` | added by the CLI when a component needs it |
+
+Aura's files always go to `lib/aura/` under your source root, whatever your `components`
+alias is, so they never mix with your shadcn `ui/` folder. `chat-parts` writes two files,
+`message.tsx` and `prompt.tsx`; every other part writes one, named after it.
+
+| You type | Tool | It means |
+| --- | --- | --- |
+| `npx shadcn@latest add @oona/aura` | shadcn CLI | the theme |
+| `npx shadcn@latest add @oona/aura/agent` | shadcn CLI | one part |
+| `import { spring } from "@oona/aura/motion"` | your bundler | one engine entry |
+
+## Check it worked
+
+<Example
+  title="One agent"
+  demo="start/install-check"
+  description="Render one agent. If it draws in your text colour, the theme, the part and the engine are all in place."
+  minHeight={140}
+/>
+
+Then switch your app to dark mode. The agent redraws in the new text colour with no extra
+code, because it watches the class on `<html>`.
+
+## From a local build
+
+Inside the Aura repository the registry is built to disk and installed by path:
+
+```sh
+pnpm aura:registry
+npx shadcn@latest add packages/aura/registry/public/r/aura.json
+```
+
+A part that depends on another item still resolves it through the `@oona` registry in
+`components.json`, so point that at a local server while developing:
+
+```sh
+npx serve packages/aura/registry/public -l 8765
+# components.json: "@oona": "http://localhost:8765/r/{name}.json"
+```
+
+## Updating and removing
+
+Registry items are copied code. To take a newer version, run the same `add` command again and
+review the diff. The npm package updates like any dependency.
+
+To remove Aura, delete the files under `lib/aura/` and the `--ease-aura-*` and `--aura-*`
+values from your stylesheet, then uninstall `@oona/aura` if it was added.
+
+## Next
+
+<Related ids={["first-agent", "theming"]} />

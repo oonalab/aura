@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Stat",
+  summary: "A labelled number with a change.",
+};
+
+<Stage demo="components/stat-stage" minHeight={360} caption="Switch weeks. The numbers roll and the verdicts change, in plain words." />
+
+A stat is a tile: a mono label, a rolling [number](/number/), and a verdict in plain words.
+The number stays ink and the verdict stays text. A settled number has no agent on it, so it
+has no light. See [Status](/status/).
+
+## Install
+
+<Install item="stat" />
+
+This writes `stat.tsx` to `lib/aura/` and adds the `aura-stat` utility. It brings the
+`number` and `type` items with it.
+
+## Usage
+
+```tsx title="reach-tile.tsx" {8}
+import { AuraStat } from "@/lib/aura/stat";
+
+export function ReachTile({ reach, lift }: { reach: number; lift: number }) {
+  return (
+    <AuraStat
+      label="Reach this week"
+      value={reach}
+      verdict={`${lift.toFixed(1)}× your usual`}
+      note="vs last 30 days"
+    />
+  );
+}
+```
+
+The tile is filled with `muted`, so place it on a raised surface or on the page, not on a
+panel of the same fill. See [Surfaces](/surfaces/).
+
+## Examples
+
+<Example
+  title="Verdict"
+  demo="components/stat-verdict"
+  description="`verdict` is the agent's reading of the number, in words. `note` says what it is measured against."
+  minHeight={240}
+/>
+
+<Example
+  title="A number that fell"
+  demo="components/stat-quiet"
+  description="A number that went down is not red. The verdict is a plain fact in words. If it needs a decision, that is an ask: the breathing beam and a question, not the verdict."
+  minHeight={240}
+/>
+
+<Example
+  title="Working it out"
+  demo="components/stat-working"
+  description="While the agent is still reading the number, put `AuraWork` in `children`. Set `verdict` when it knows. `format` prints the number your way."
+  minHeight={280}
+/>
+
+<Example
+  title="Something below"
+  demo="components/stat-children"
+  description="`children` go under the verdict: a small chart or a meter."
+  minHeight={300}
+/>
+
+## Props
+
+<Props of="AuraStat" />
+
+The stat passes every other prop to its `div`.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The number changes at once.</Fallback>
+  <Fallback for="reader">The label, the number and the verdict are all text, read in that order.</Fallback>
+  <Fallback for="server">Renders as plain HTML and CSS, with no client script.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["number", "status", "charts", "dashboard"]} />

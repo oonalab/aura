@@ -1,0 +1,2 @@
+- [Beam v2 + Work](project_beam_v2_work.md) — 2026-12-03 beam three depths/line/breathe/strength + AuraWork/aura-pending built, uncommitted, no site browser pass
+- [Status rule](project_status_rule.md) — 2026-12-03 beam-or-badge status rule; capsule + aura-owner removed; AuraWork ask slot; Status page; uncommitted

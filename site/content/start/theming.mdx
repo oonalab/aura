@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Theming",
+  summary: "Aura reads your shadcn theme before any token of its own.",
+};
+
+<Stage
+  demo="start/theming-stage"
+  minHeight={460}
+  caption="Switch the theme. The card, the agent at work and the button follow, because none of them names a colour. Toggle dark mode in the top bar too."
+/>
+
+Aura has no palette of its own for chrome. Every surface, label and part reads the variables
+shadcn already defines, so it looks native in any shadcn theme, light or dark. The agent's
+coloured lights are a separate, optional item; see [Light](/light/).
+
+## Steps
+
+<Steps>
+<Step title="Keep your shadcn theme">
+
+Nothing to configure. If your `globals.css` defines shadcn's variables on `:root` and `.dark`,
+Aura is already themed.
+
+</Step>
+<Step title="Colour the agent with text">
+
+The agent draws in the text colour of its element. Put it in a muted line and it is muted.
+
+<Example
+  title="Colour from the text"
+  demo="start/theming-ink"
+  description="Ink is the element's text colour. With `paint` set to `accent`, the active dots light in `--primary`."
+  minHeight={200}
+/>
+
+</Step>
+<Step title="Override one region">
+
+To change one region only, set Aura's own variable there. `--aura-ink` replaces the text
+colour for the agent; `--aura-accent` replaces `--primary` for `paint="accent"`.
+
+```css title="globals.css"
+.brand-panel {
+  --aura-ink: var(--muted-foreground);
+  --aura-accent: oklch(0.6 0.2 260);
+}
+```
+
+The values in your stylesheet are yours once installed, so you can also edit them in place.
+
+</Step>
+</Steps>
+
+## What Aura reads
+
+| Variable | Used for |
+| --- | --- |
+| `--foreground` | The agent's ink, through the text colour. Text on panels and raised items, chart marks, the meter track. |
+| `--background` | Raised items, the prompt bar, the segmented thumb, and the fill mixed into glass and materials. |
+| `--muted` | Panels, stat tiles and charts. |
+| `--muted-foreground` | `aura-label`, chart labels. |
+| `--primary` | `paint="accent"` on the agent (after `--aura-accent`), the measured meter bar, your chat bubble. |
+| `--primary-foreground` | Text in your chat bubble. |
+| `--border` | Hairlines in charts and controls. |
+| `--input`, `--ring` | The prompt bar's outline, and its outline when focused. Chart focus. |
+| `--radius` | Panel radius (`--radius` + 4px), tile radius (+ 8px), and the controls. |
+| `--sidebar` | `aura-ground`, falling back to `--background`. |
+| `--font-mono` | Labels and numbers. |
+| `--chart-1` to `--chart-4` | The `gradient()` paint, after `--aura-c1` to `--aura-c4`. |
+
+Aura adds a variable only for something shadcn has no word for, always with the `aura-`
+prefix.
+
+## Dark mode
+
+Dark mode follows shadcn's `.dark` class. Aura adds no second switch.
+
+An agent reads its colours when it is created. It reads them again when the `class`, `style`
+or `data-theme` attribute on `<html>` changes, or when the system colour scheme or forced
+colours change. A theme scoped to one element, as in the stage above, does none of these; give
+the agent a `key` so it remounts when that theme changes.
+
+## Tokens live with their subject
+
+The spring easings and their durations are on [Motion](/motion/). The glass tiers and their
+variables are on [Glass](/glass/). This page repeats neither. Springs are recorded easings with
+a fixed duration: never retime one, pick another spring instead.
+
+## Next
+
+<Related ids={["motion", "glass", "light"]} />

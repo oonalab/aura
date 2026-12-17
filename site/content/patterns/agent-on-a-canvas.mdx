@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Agent on a canvas",
+  summary: "The agent travels across a map or board to the item it is working on.",
+};
+
+<Stage
+  demo="patterns/canvas-board"
+  minHeight={620}
+  className="place-items-stretch"
+  caption="Pick a suggestion or type a request. The agent leaves the prompt, goes to the card, works on it while the beam runs round the edge, then comes home."
+/>
+
+When an agent changes something on a large surface, the person should see where. Here
+the agent leaves its place in the prompt, travels to the card it is changing, marks the
+card while it works, and comes back when it is done. The change never happens off to the
+side, and there is never more than one agent body on the board.
+
+## What is in it
+
+| Part | Its job here |
+| --- | --- |
+| [Agent](/agent/) | One body for the whole scene: `searching` on the way, `editing` at the card, `done` when the change lands. |
+| `createTraveller` from [Presence](/presence/) | Carries the agent on a spring. `follow()` asks where the card is every frame, so it lands even if the board reflows. |
+| `aura-beam` from [Light](/light/) | The spectrum travels round the card's edge while `data-busy` is set. |
+| `aura-edge` from [Light](/light/) | One lit edge in mint for a moment after the change lands. |
+| [Chat parts](/chat-parts/) | `AuraPrompt`, the bar the person asks through. Its mark slot is the agent's home. |
+| `announce` from `@oona/aura/announce` | Says what changed, once, in a polite live region. |
+
+**Colour.** The board is monochrome: `aura-raised` cards on `aura-panel` columns. There is
+one light, and it is the agent on its work: the agent takes the colour of its work with
+`meaning()`, and the beam on the card it is at is the same light, so the two read as one. A
+card on a board is a surface in focus, not a list row, so it may carry the turning beam; a
+row in a list shows [Work](/work/) instead. Content does not move aside as the agent passes; that needs `notice`, which
+this board does not opt in to. See [Co-creation](/co-creation/).
+
+## Build it
+
+<Steps>
+<Step title="Give the agent a home">
+
+Render one agent, absolutely placed at the scene's top left, and an empty slot where it
+lives. Put it in the slot with `jump`, and again whenever the layout changes while it is at
+home.
+
+```tsx {2,4}
+useEffect(() => {
+  const agent = (traveller.current = createTraveller(body.current!));
+  const settle = () => {
+    if (!away.current) agent.jump(at(home.current!).x, at(home.current!).y);
+  };
+  settle();
+  const watch = new ResizeObserver(settle);
+  watch.observe(root.current!);
+  return () => (watch.disconnect(), agent.stop());
+}, []);
+```
+
+```tsx
+<span ref={body} className="pointer-events-none absolute top-0 left-0 z-10">
+  <AuraAgent size={36} actions={ACTIONS} action={action} paint={PAINT} />
+</span>
+```
+
+Coordinates are the agent's centre, in the box of its positioned parent. `at()` in the full
+code measures an element against that box.
+
+</Step>
+<Step title="Travel to the target">
+
+`follow` takes a function, not a point. It is asked every frame, so the agent arrives
+where the card is now, not where it was when the request started.
+
+```tsx {3}
+const mine = ++visits.current;
+setAction("searching");
+await traveller.current!.follow(() => at(card, true));
+if (mine !== visits.current) return;
+```
+
+Count visits and bail out after each `await` if a newer one has started. A new request takes
+the agent over mid-flight, and the old one must not finish over the top of it.
+
+</Step>
+<Step title="Mark it while it works">
+
+At the card, the action changes to `editing` and the card's beam turns on. When the change
+lands, the beam gives way to one mint edge for about 1.5 s, and the change is said in words.
+
+<Install item="beam" />
+
+```tsx {3,4}
+<article
+  data-busy={working === card.id ? "" : undefined}
+  data-aura-light={landed === card.id ? "mint" : undefined}
+  className={cn("aura-raised aura-beam", landed === card.id && "aura-edge")}
+>
+```
+
+```tsx
+announce("Orbi shortened the launch caption.");
+```
+
+</Step>
+<Step title="Return">
+
+Clear the mint edge after about 1.5 s, then go home. Follow home rather than a stored
+point: the prompt may have moved while the agent was away.
+
+```tsx {3}
+setLanded(null);
+setAction("resting");
+await traveller.current!.follow(() => at(home.current!));
+away.current = false;
+```
+
+With reduced motion every move is a jump, so the agent is simply at the card, then home.
+
+</Step>
+</Steps>
+
+## Full code
+
+One file. The stage at the top of this page runs exactly this. The edit is faked with a
+pause; replace it with your agent's call.
+
+<Source demo="patterns/canvas-board" />
+
+## Variations
+
+<Example
+  title="On a map"
+  demo="patterns/canvas-map"
+  description="The camera pans and the pin moves under the frame. `follow()` chases the pin each frame and lands once it has stopped."
+  minHeight={420}
+  previewClassName="place-items-stretch"
+/>
+
+<Example
+  title="Two agents"
+  demo="patterns/canvas-two-agents"
+  description="`spawn` sends empty rows out of one agent, in the pending fill, and fills them in order; `handOff` moves an item into another list and lets it travel there."
+  minHeight={360}
+  previewClassName="place-items-stretch"
+/>
+
+Two agents need two paints: each `meaning()` remembers the colour it is fading from. Keep
+the second agent for work that is truly separate, and let only one move at a time.
+
+## Related
+
+<Related ids={["presence", "agent", "light", "co-editing"]} />

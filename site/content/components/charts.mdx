@@ -1,0 +1,154 @@
+export const metadata = {
+  title: "Charts",
+  summary: "Bars, axis, delta and heat in the monochrome set.",
+};
+
+<Stage demo="components/charts-stage" minHeight={420} caption="A card in the agent's reply. The bars rise when it scrolls into view. Hover or tab to a bar for its value. The lit bar is the day the agent is pointing at." />
+
+Grey first. Aura's charts are drawn in ink. Light goes on a mark only when the agent is
+pointing at it or estimating it, because light means the agent. They are plain elements and
+CSS: no chart library, no canvas, and they render on the server.
+
+They are for the small charts that sit beside a number or inside a reply. For lines, areas
+and large dashboards, keep your charting library and take only the rule: ink steps for the
+series, and light only on what the agent is pointing at.
+
+## Install
+
+<Install item="charts" />
+
+This writes `charts.tsx` to `lib/aura/`, with `AuraBars`, `AuraAxis`, `AuraDelta` and
+`AuraHeat`, and adds their utilities.
+
+## Usage
+
+```tsx title="reach-chart.tsx" {9}
+import { AuraAxis, AuraBars } from "@/lib/aura/charts";
+
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+export function ReachChart({ reach, best }: { reach: number[]; best: number }) {
+  return (
+    <div>
+      <AuraBars
+        values={reach}
+        lit={best}
+        names={DAYS}
+        label={`Reach by day this week. ${DAYS[best]} was highest.`}
+      />
+      <AuraAxis labels={DAYS} />
+    </div>
+  );
+}
+```
+
+1. **Light only where the agent points.** `lit` and `hot` mark the one bar or cell the agent
+   is talking about. A chart with no agent in the view has no light at all.
+2. **Series are ink steps**, never the lights. Light belongs to the agent.
+3. **A prediction is the agent's estimate**, drawn dashed. Keep `lit` and `predictedFrom` in
+   separate charts unless the text beside the chart names both.
+4. **The label states the finding**, not only the axes.
+5. **Nothing grows on load.** Remove `off` when the chart scrolls into view or the agent
+   presents it.
+
+Set a chart's height with `--aura-chart` (default `120px`), for example
+`className="[--aura-chart:160px]"`.
+
+## Examples
+
+<Example
+  title="Bars"
+  demo="components/charts-bars"
+  description="Every bar is ink; `lit` lights the one the agent is pointing at."
+  minHeight={220}
+/>
+
+<Example
+  title="Bars that matter"
+  demo="components/charts-strong"
+  description="`strong` draws bars in full ink: plain facts that matter, with no light."
+  minHeight={220}
+/>
+
+<Example
+  title="Usual range and baseline"
+  demo="components/charts-usual"
+  description="`usual` is a quiet band behind the bars; `baseline` is a dashed line. `max` fixes the top of the scale."
+  minHeight={220}
+/>
+
+<Example
+  title="Predicted"
+  demo="components/charts-predicted"
+  description="Bars from `predictedFrom` on are the agent's estimate: dashed, with a faint violet tint."
+  minHeight={220}
+/>
+
+<Example
+  title="Axis and tooltips"
+  demo="components/charts-axis"
+  description="With `names` each bar takes focus and shows its value in a tooltip. `AuraAxis` labels the bars."
+  minHeight={260}
+/>
+
+Use `names` when a person may want an exact value. Without them the chart is one image with
+one sentence, which suits a small chart beside a number. On a narrow chart, pass `""` to
+`AuraAxis` to skip a label.
+
+<Example
+  title="Growing in"
+  demo="components/charts-grow"
+  description="`off` holds the bars at zero. Remove it and they grow, one after another."
+  minHeight={240}
+/>
+
+<Example
+  title="Delta"
+  demo="components/charts-delta"
+  description="`AuraDelta` is one two-sided bar against your usual. Stack several to compare."
+  minHeight={220}
+/>
+
+The delta is ink: above the usual is full ink, below is muted ink. Colour never carries the
+direction; `text` always says it.
+
+<Example
+  title="Heat"
+  demo="components/charts-heat"
+  description="`AuraHeat` is a grid in ink steps, each value 0 to 1. `hot` lights the one cell the agent is pointing at."
+  minHeight={240}
+/>
+
+## Props
+
+### AuraBars
+
+<Props of="AuraBars" />
+
+### AuraAxis
+
+<Props of="AuraAxis" />
+
+### AuraDelta
+
+<Props of="AuraDelta" />
+
+### AuraHeat
+
+<Props of="AuraHeat" />
+
+Each part passes every other prop to its `div`.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">Bars appear at full height at once, with no stagger.</Fallback>
+  <Fallback for="reader">`AuraBars` and `AuraHeat` are `role="img"` with your `label`. With `names`, bars become a labelled group of items read as "Tue: 48K". For exact values, add a table beside the chart or behind a "Show data" control. The delta's bar is hidden; its name and `text` are read.</Fallback>
+  <Fallback for="keyboard">With `names`, every bar is a tab stop and shows its value on focus.</Fallback>
+  <Fallback for="server">Plain HTML and CSS, with no client script.</Fallback>
+  <Fallback for="contrast">Under forced colours the bars use the system text colour and the glow is off. A prediction keeps its dashed outline, so it never relies on colour.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["stat", "light", "dashboard"]} />

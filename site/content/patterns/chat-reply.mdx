@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Chat reply",
+  summary: "Thinking, writing, done, in a real thread.",
+};
+
+<Stage
+  demo="patterns/chat-reply"
+  minHeight={520}
+  className="place-items-stretch justify-items-center"
+  caption="Type a question and send it. The reply slot shows the work, then the text arrives beside the mark: writing, done, then resting. Only the newest reply wears the agent."
+/>
+
+The most common place an agent lives is beside its replies. The goal is one body from the
+moment a message is sent until the reply has settled, and never more than one agent moving
+in the thread.
+
+## What is in it
+
+| Part | Its job here |
+| --- | --- |
+| [Work](/work/) | The reply slot before any text arrives: `AuraWork` at `zoom="auto"`. Nothing for 300 ms, then the mark, then what it is doing. No typing dots. |
+| [Agent](/agent/) | The reply's mark once text streams: writing, done for a moment, then resting. |
+| [Chat parts](/chat-parts/) | `AuraThread`, `AuraMessage` and `AuraPrompt`: your bubble, the agent's plain reply, the bar you type in. |
+| `announce` from `@oona/aura/announce` | Says the finished reply once, in a polite live region. |
+| `aura-enter` from [Motion](/motion/) | New messages arrive on the flow spring. |
+
+That is the whole pattern: one component, one job at a time, one announcement.
+
+**Colour.** The chrome stays monochrome: the thread, the bubble and the prompt use your theme's greys.
+The agent may take the colour of its work with `meaning()` from `@oona/aura/paints`: violet
+while it thinks, magenta while it writes, mint when it is done. While it waits on the person
+the mark stays ink and the surface that holds the ask breathes. The action's shape and the
+words carry the same meaning, so colour is never the only signal. See [Light](/light/).
+
+## Build it
+
+<Steps>
+<Step title="Lay out the thread">
+
+Install the chat parts, and the [agent](/agent/) if you have not yet. Your message is a
+bubble; the agent's reply is the page's own text beside its mark. `role="log"` reads new
+messages politely; `aria-busy` holds them while a reply streams.
+
+<Install item="chat-parts" />
+
+```tsx
+<AuraThread role="log" aria-busy={busy}>
+  {turns.map((turn) => (
+    <AuraMessage key={turn.id} from={turn.from} mark={/* step 2 */}>
+      {turn.text}
+    </AuraMessage>
+  ))}
+</AuraThread>
+```
+
+</Step>
+<Step title="Drive the reply from stream state">
+
+Create the reply's place as soon as the message is sent. Until the first chunk arrives, the
+slot shows [Work](/work/) at `zoom="auto"`: a fast reply shows nothing at all, a slow one
+shows the mark, then what the agent is doing and the time.
+
+<Install item="work" />
+
+```tsx {3}
+turn.id === newest && !turn.text ? (
+  <AuraWork
+    zoom="auto"
+    actions={ACTIONS}
+    work={{ state: "working", action: "thinking", say: "Reading your last 30 posts", startedAt }}
+  />
+) : (
+  <AuraMessage from={turn.from} mark={/* below */}>{turn.text}</AuraMessage>
+)
+```
+
+Move to `writing` when the first chunk arrives, and to `done` when the stream ends.
+
+```tsx
+setPhase("thinking");
+for await (const chunk of stream) {
+  setPhase("writing");
+  append(chunk);
+}
+setPhase("done");
+```
+
+One agent per thread: only the newest reply wears the mark. Earlier replies keep an empty
+slot the size of the mark, so their text stays aligned.
+
+```tsx
+mark={turn.id === newest
+  ? <AuraAgent size={24} actions={ACTIONS} action={phase} />
+  : <span aria-hidden style={{ width: 24, flex: "none" }} />}
+```
+
+</Step>
+<Step title="Hold done for 1.8 s, then rest">
+
+`done` is a moment, not a state. Hold it long enough to be seen, then settle. A reply loaded
+from history mounts already resting, with no pulse.
+
+```tsx
+useEffect(() => {
+  if (phase !== "done") return;
+  const timer = setTimeout(() => setPhase("resting"), 1800);
+  return () => clearTimeout(timer);
+}, [phase]);
+```
+
+</Step>
+<Step title="Announce to screen readers">
+
+The mark is decoration. Say the finished reply once, not token by token, and let the prompt's
+own mark listen while the person types.
+
+```tsx
+announce(answer);
+
+<AuraPrompt mark={<AuraAgent size={28} actions={ACTIONS} action={draft ? "listening" : "resting"} />}>
+```
+
+</Step>
+</Steps>
+
+## Full code
+
+One file. The stage at the top of this page runs exactly this. The stream is faked; replace
+`fakeStream` with your model's.
+
+<Source demo="patterns/chat-reply" />
+
+## Variations
+
+<Example
+  title="Waiting on the user"
+  demo="patterns/chat-waiting"
+  description="When a reply ends on something only the person can do, it ends on `AuraWork` at `waiting` inside a breathing beam. The mark rests in ink. Posting publishes, so the answer opens a confirm step."
+  minHeight={300}
+/>
+
+<Example
+  title="Tool calls"
+  demo="patterns/chat-tool-calls"
+  description="Before text arrives, each tool call is `AuraWork`: the action names the tool (`searching`), `say` says it in words and `thoughts` hold the detail. When text arrives, the reply wears the mark."
+  minHeight={260}
+/>
+
+## Related
+
+<Related ids={["chat-parts", "work", "status", "voice-mode"]} />

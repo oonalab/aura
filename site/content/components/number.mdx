@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Number",
+  summary: "Digits that roll to a new value.",
+};
+
+<Stage demo="components/number-stage" minHeight={400} caption="New views arrive every couple of seconds. Each digit rolls to its new value; the ones column moves first." />
+
+A number whose digits roll to their new value instead of being swapped. It is mono and
+tabular, so nothing beside it shifts, and screen readers read it as ordinary text.
+
+## Install
+
+<Install item="number" />
+
+This writes `number.tsx` to `lib/aura/` and adds the `aura-roll` utility. It brings
+`@oona/aura/type` with it, for `aura-num`.
+
+## Usage
+
+```tsx title="view-count.tsx" {4}
+import { AuraNumber } from "@/lib/aura/number";
+
+export function ViewCount({ views }: { views: number }) {
+  return <AuraNumber value={views} className="text-4xl" />;
+}
+```
+
+- It sets no size: add a text-size class.
+- Keep the same element when the value changes. A number that is removed and added again, or
+  moved in the page, starts over and shows its value at once.
+- The roll is CSS only. The component renders on the server and ships no script.
+
+The roll uses the heavy spring; its values are on [Motion](/motion/).
+
+## Examples
+
+<Example
+  title="Rolling"
+  demo="components/number-rolling"
+  description="Change `value` and each digit rolls. Digits are keyed from the right, so a new column appears on the left without a jump."
+  minHeight={240}
+/>
+
+<Example
+  title="Formats"
+  demo="components/number-format"
+  description="`format` takes `Intl.NumberFormat` options: percent, compact, currency."
+  minHeight={240}
+/>
+
+`locale` defaults to `"en-US"`, so the server and the browser print the same digits. Pass the
+person's locale if you know it on the server.
+
+<Example
+  title="Your own format"
+  demo="components/number-own-format"
+  description="Pass a function to `format` for a figure Intl cannot print. A string `value` is shown as written."
+  minHeight={240}
+/>
+
+<Example
+  title="In a sentence"
+  demo="components/number-inline"
+  description="With no size class it takes the size of the text around it."
+  minHeight={200}
+/>
+
+## Props
+
+<Props of="AuraNumber" />
+
+The number passes every other prop to its `span`.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The digits change at once, with no roll and no stagger.</Fallback>
+  <Fallback for="reader">The formatted number is real text in a visually hidden span. The rolling digits are `aria-hidden`. For a number that changes, announce what matters in words; a live region on a fast counter is noise.</Fallback>
+  <Fallback for="server">Renders at its value as plain HTML and CSS. With a fixed `locale`, the server and the browser print the same text.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["stat", "type", "dashboard"]} />

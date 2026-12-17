@@ -1,0 +1,142 @@
+export const metadata = {
+  title: "Co-creation",
+  summary: "How a person and an agent share the same surface.",
+};
+
+<Stage
+  demo="agent/cocreate-stage"
+  minHeight={460}
+  caption="Click at the end of the last paragraph. The agent moves to the margin beside it and offers the rest of the sentence in grey. Tab keeps it, Esc dismisses it, and typing carries on without it."
+/>
+
+[Presence](/presence/) is where the agent goes. Co-creation is the other half: the
+interface reacts to the agent, a person can pick the agent up, the two can finish each
+other's sentences, and it is always visible whose work something is.
+
+## Install
+
+<Install item="cocreate" />
+
+This adds the styles for ownership in running text (`aura-owner-text` and the look of a
+suggestion) and installs `@oona/aura`. A whole surface the agent owns or offers wears the
+beam instead, from the `beam` item. The four helpers come from the engine; each is
+independent, so use one without the others.
+
+```ts
+import { arrange, carry, notice, suggest } from "@oona/aura/cocreate";
+```
+
+## Examples
+
+<Example
+  title="Notice"
+  demo="agent/cocreate-notice"
+  description="Rows lean away as the agent passes. `notice` gives each item one number, `--aura-near`, from 0 to 1; what it does with it is CSS."
+  minHeight={340}
+/>
+
+Nothing else on the page moves as the agent passes unless you opt it in like this.
+
+| | |
+| --- | --- |
+| `notice(items, { reach })` | Measures the items once. `reach` (default `64`) is how close the agent must be, in pixels. |
+| `at(point)` | A viewport point. Plain arithmetic on the measured boxes, safe every frame from a traveller's `onFrame`. |
+| `clear()` | Every item back to 0. |
+| `measure()` | Measure again after a scroll, a resize or a reorder. |
+
+Travel slowly when things are to make room: at full speed the parting is over before it
+reads.
+
+<Example
+  title="Carry"
+  demo="agent/cocreate-carry"
+  description="Pick the agent up and drop it on a number to ask about it. `carry` reports the drag; your traveller moves the agent."
+  minHeight={240}
+/>
+
+- Pointer events with capture, so a mouse, a finger and a pen all work. Give the element
+  `touch-action: none`.
+- The target under the pointer gets `data-aura-over`, so CSS can lift it to say "drop here".
+- `onDrop(over, moved)` gets the target, or `null`, and `moved` is `false` for a plain click.
+- **A drag is never the only way.** Every target needs a click and a keyboard path that does
+  the same thing. Here each tile is a button.
+
+<Example
+  title="Suggest"
+  demo="agent/cocreate-suggest"
+  description="You start, the agent finishes. Pause while typing in a `contenteditable` field and the agent continues your sentence in text that is visibly not yours yet."
+  minHeight={280}
+/>
+
+| Key | |
+| --- | --- |
+| Tab | Keep it. It becomes ordinary text, with the caret after it. |
+| Escape | Dismiss it. |
+| Anything else, or a click | It is removed before the edit applies; the field is exactly as typed. |
+
+`idle` is the pause before an offer (1100 ms by default) and `pace` the milliseconds per
+character as it appears (26). The suggestion is a `<span data-aura-suggestion>`, hidden from
+assistive technology because it is not the field's value yet: say it through `onOffer`. A new
+keystroke aborts a request in flight through the `signal` passed to `complete`. The other
+direction, where the agent drafts and you take over, is [`write`](/presence/#write) with an
+abort signal.
+
+<Example
+  title="Arrange"
+  demo="agent/cocreate-arrange"
+  description="When the agent changes the interface, you watch it happen: `arrange` reorders the rows at once, then each travels to its place, one after another, with the agent beside it."
+  minHeight={340}
+/>
+
+Rows that did not move are left alone. Each moving row is marked `data-aura-moving` while it
+travels (`lit`, 800 ms by default), `stagger` sets the gap between rows (110 ms), and
+`onMove(row)` fires as each starts, so the agent can stand beside it. Use it for a change the
+agent made; a sort the person clicked needs no ceremony.
+
+<Example
+  title="Ownership"
+  demo="agent/cocreate-ownership"
+  description="Press Replay. The card goes from working, to landed, to offered until you keep it. The words under the title say whose it is at each step; the light only points."
+  minHeight={280}
+/>
+
+Ownership is status, and status is the beam: anything that is the agent's, or needs the
+person, is lit. What is the person's has no light.
+
+| State | Looks like | Markup | Install |
+| --- | --- | --- | --- |
+| The agent is working on it | The beam turns round the edge | `aura-beam` with `data-busy` | `beam` |
+| It landed | One lit edge, added for about 1.5 s, then removed | `aura-edge` with `data-aura-light="mint"` | `lights` |
+| The agent offers it | The beam breathes in place | `aura-beam` with `data-beam="breathe"` and `data-busy` | `beam` |
+| Kept | No light, in place | no attribute | |
+| Text inside a paragraph | Dimmed until kept | `aura-owner-text` with `data-owner="agent"` | `cocreate` |
+
+A card is in one state at a time. **Nothing moves when ownership changes**: the light fades
+in and out in 400 ms, so a kept proposal settles where it stands. Running text cannot wear a
+beam, so a suggested phrase inside a paragraph stays dimmed with `aura-owner-text` until it
+is kept. The light is never the only signal: pair it with words ("Suggested") and with the
+actions that resolve it. The full rule is on [Status](/status/).
+
+## Rules of engagement
+
+1. **The agent proposes; the person decides.** Its work is marked until it is kept, and it
+   never overwrites without a way back.
+2. **Any input from the person pauses the agent at once.** Abort `write`, `spawn` and
+   `suggest` on the first key or pointer event.
+3. **The agent never takes focus and never moves the caret.**
+4. **Changes are announced in words** in a polite live region: "Sorted five posts by lift".
+5. **Every drag has a click and a keyboard path.**
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">`arrange` only reorders; `suggest` shows the whole suggestion at once; the beam stops turning. `notice` still sets its number, so drop the lean in a `motion-reduce:` variant, as the Notice example does.</Fallback>
+  <Fallback for="reader">The agent is decoration. Everything it does needs words in a live region; every example on this page has one.</Fallback>
+  <Fallback for="keyboard">Tab and Escape resolve a suggestion. Every carry target is also a button.</Fallback>
+  <Fallback for="server">The beam and `aura-owner-text` are CSS and apply in the first paint, so a server-rendered proposal is marked before any script runs. The helpers touch the DOM only when called.</Fallback>
+  <Fallback for="contrast">Under forced colours bloom is off and the lit edge becomes a highlight outline. The words and the buttons carry the state.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["presence", "co-editing", "status"]} />

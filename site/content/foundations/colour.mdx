@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Colour",
+  summary: "Monochrome by default, taken from your theme.",
+};
+
+<Stage
+  demo="foundations/colour-stage"
+  minHeight={460}
+  caption="Point at a role to see where it lands. Every grey is one of your theme's variables; the only colour is the agent at work."
+/>
+
+Aura adds almost no colour, on purpose. The interface is grey, one accent marks the
+button that commits, and colour belongs to the agent. Every grey comes from your shadcn theme, so Aura
+looks native in any theme, light or dark, with no palette of its own.
+
+## Install
+
+<Install />
+
+The theme adds no colour variables. The agent's colours are a separate, optional item: see
+[Light](/light/).
+
+## Tokens
+
+### Roles
+
+What Aura reads from your theme. It adds a variable only where shadcn has no word for the
+job.
+
+| Role | Reads | Used for |
+| --- | --- | --- |
+| Ground | `--sidebar`, then `--background` | the app shell, the canvas |
+| Page and raised item | `--background` | the page, a row or card sitting in a panel |
+| Panel and chip | `--muted` | a group that holds rows; a tag |
+| Floating surface | glass over `--background`, `--popover` when solid | header, prompt, menu, dialog |
+| Ink | `--foreground` | text, and the agent |
+| Quiet ink | `--muted-foreground` | labels and metadata |
+| Hairline | `--border` | the rare line that is needed |
+| Commit | `--primary` | the button that commits |
+| Chart series | `--chart-1` to `--chart-4` | the `gradient()` paint's fallback |
+
+### What Aura adds
+
+| Variable | Default | Overrides |
+| --- | --- | --- |
+| `--aura-ink` | the text colour | the agent's ink, where it should differ from the text beside it |
+| `--aura-accent` | `--primary` | what `paint="accent"` lights |
+
+Dark mode follows shadcn's `.dark` class. Aura adds no second switch.
+
+### Three seats
+
+| Seat | What sits there | Where it comes from |
+| --- | --- | --- |
+| The interface | every surface, label, control and most data | your theme's neutral variables, untouched |
+| The accent | the button that commits, one per surface | `--primary` |
+| The agent | what it is doing, where it is working, and the one bar or number it is pointing at | the seven lights, opt in: [Light](/light/) |
+
+The [field](/field/) and media look like colour but are places: fixed worlds, the same in
+both themes, with white ink on top. The field is the one lit thing that is not a status.
+
+## Examples
+
+<Example
+  title="One lit thing per surface"
+  demo="foundations/colour-one-answer"
+  description="Draw the whole surface in grey. The agent lights the one bar it found, and the button that commits takes your accent. If everything is lit, nothing stands out."
+  minHeight={300}
+/>
+
+<Example
+  title="A falling number stays ink"
+  demo="foundations/colour-falling-number"
+  description="A number that went down carries an arrow and a word, not red. Coral is the agent saying it is stuck."
+  minHeight={240}
+/>
+
+## Rule
+
+**Grey first. Then light one thing.** The interface is drawn on your theme's greys, one
+accent marks the button that commits, and light means the agent. When colour is allowed beyond that, and what it means, is
+settled once on [Light](/light/#when-to-use-colour).
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="contrast">Primary text meets 4.5 to 1 on every surface step with shadcn's default neutrals. Quiet ink on a panel is close to that line, so keep it for labels and metadata. Colour is never the only signal: a state carries a word, a change carries an arrow.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["light", "surfaces", "theming"]} />

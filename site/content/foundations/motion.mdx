@@ -1,0 +1,160 @@
+export const metadata = {
+  title: "Motion",
+  summary: "Four springs and six verbs. Every moving thing uses them.",
+};
+
+<Stage
+  demo="foundations/motion-stage"
+  minHeight={400}
+  caption="The four springs race on the theme's real easings. Click to replay: snap is quick and nearly flat, flow and bounce overshoot the line, heavy arrives with no overshoot."
+/>
+
+Aura moves on springs. A spring is described by how long it feels and how much it
+overshoots. Each one is delivered twice: as a CSS easing and duration from the theme, and
+as a function for script. Every moving part in Aura uses one of these four.
+
+## Install
+
+The springs ship with the theme.
+
+<Install />
+
+Arrive and leave are an optional item:
+
+<Install item="enter" />
+
+## Usage
+
+In CSS, always pair an easing with its own duration:
+
+```tsx title="card.tsx" {1}
+<div className="transition-[translate] duration-(--aura-duration-flow) ease-aura-flow" />
+```
+
+```css title="card.css"
+.card {
+  transition: translate var(--aura-duration-flow) var(--ease-aura-flow);
+}
+```
+
+In script, `spring()` from `@oona/aura/motion` solves the same spring:
+
+```ts title="slide-in.ts" {3}
+import { spring } from "@oona/aura/motion";
+
+const flow = spring({ duration: 0.5, bounce: 0.3 });
+element.animate([{ translate: "0 12px" }, { translate: "0 0" }], {
+  duration: flow.duration,
+  easing: flow.easing,
+});
+```
+
+`spring()` is pure maths with no DOM access, so it runs on the server and at build time.
+
+| Returns | Type | |
+| --- | --- | --- |
+| `easing` | `string` | a CSS `linear()` easing that traces the spring |
+| `fallback` | `string` | a `cubic-bezier()` approximation for engines without `linear()` |
+| `duration` | `number` | milliseconds until it is within 0.2% of rest |
+| `stiffness`, `damping` | `number` | the same spring for a physics loop, mass 1 |
+| `at(seconds)` | `number` | position, from 0 towards 1 |
+
+## Tokens
+
+### Springs
+
+The only place spring values are listed. Every other page links here.
+
+| Name | Duration | Bounce | Settles in | CSS | Use it for |
+| --- | --- | --- | --- | --- | --- |
+| `snap` | 0.3 s | 0.15 | 349 ms | `ease-aura-snap`, `--aura-duration-snap` | hover, press, small state changes |
+| `flow` | 0.5 s | 0.3 | 706 ms | `ease-aura-flow`, `--aura-duration-flow` | anything changing size or position |
+| `bounce` | 0.6 s | 0.45 | 1079 ms | `ease-aura-bounce`, `--aura-duration-bounce` | release after a press |
+| `heavy` | 0.6 s | 0 | 812 ms | `ease-aura-heavy`, `--aura-duration-heavy` | drawers and large surfaces |
+
+"Duration" is the spring's perceived length, what you pass to `spring()`. "Settles in" is
+when it is within 0.2% of rest: the value the theme gives CSS.
+
+### Arrive and leave
+
+| Variable | Default | |
+| --- | --- | --- |
+| `--aura-enter-rise` | `14px` | how far an arriving element rises |
+| `--aura-origin-x` · `--aura-origin-y` | `50%` | where it scales from: point it at what opened it |
+| `--aura-stagger` | `60ms` | delay between children of an `aura-stack`, for the first eight |
+
+## Examples
+
+Six verbs cover how things move. Each has one implementation.
+
+<Example
+  title="Arrive"
+  demo="foundations/motion-arrive"
+  description="`aura-enter` comes in from a blur, up 14 px, on the flow spring when the element is inserted. `aura-stack` staggers the children by 60 ms."
+  minHeight={340}
+/>
+
+<Example
+  title="Leave"
+  demo="foundations/motion-leave"
+  description="Set `data-out`, wait 180 ms, then remove. Leaving is faster than arriving and does not bounce."
+  minHeight={300}
+/>
+
+<Example
+  title="Grow"
+  demo="foundations/motion-grow"
+  description="`grow()` from `@oona/aura/presence` reveals a surface as a circle out of the point that opened it. Only `clip-path` and `opacity` animate."
+  minHeight={300}
+/>
+
+For a glass button that becomes its menu, see [Morph](/glass/#morph).
+
+<Example
+  title="Reflow"
+  demo="foundations/motion-reflow"
+  description="`reflow()` from `@oona/aura/reflow` measures the children, runs your change, and slides each one to its new place. New items rise in."
+  minHeight={340}
+/>
+
+Use it for a change a person made. For a change the agent made, `arrange` from
+`@oona/aura/cocreate` moves one item at a time so it can be followed: see
+[Co-creation](/co-creation/).
+
+<Example
+  title="Travel"
+  demo="foundations/motion-travel"
+  description="`createTraveller()` from `@oona/aura/presence` carries an element on a spring, moving `translate` only. Click a card; click another before it lands."
+  minHeight={300}
+/>
+
+The traveller integrates its own spring (stiffness 170, damping 22 by default) so a move can
+be taken over mid-flight. The full story is on [Presence](/presence/).
+
+<Example
+  title="Settle"
+  demo="foundations/motion-settle"
+  description="While work runs, the beam turns. When it lands, one lit edge for about 1.5 s while the agent shows done. Then the light goes and nothing moves."
+  minHeight={240}
+/>
+
+## Rule
+
+**Never retime a spring. Pick a different one.** A `linear()` easing is a recording of one
+spring; stretched over another duration it becomes a different, wrong motion. If `flow`
+feels slow, the move wants `snap`.
+
+Animate `transform`, `opacity`, `filter` or `clip-path`. Animate one element's size only
+when it is measured once, not every frame. Every move can be interrupted and starts from
+where the last one is.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">Every end state is kept and the travel is dropped: `aura-enter` appears without rising or blurring, `reflow()`, `grow()` and the traveller jump to the result. In your own CSS, apply motion under `motion-safe:`.</Fallback>
+  <Fallback for="server">`aura-enter` uses `@starting-style` and needs no script. Where `@starting-style` is missing the element simply appears; where `linear()` is missing, `grow()` and `reflow()` run on the spring's `cubic-bezier()` fallback.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["presence", "glass", "co-creation"]} />

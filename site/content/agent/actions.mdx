@@ -1,0 +1,250 @@
+export const metadata = {
+  title: "Actions",
+  summary: "Nineteen things an agent can be doing, and how to pick one.",
+};
+
+<Stage
+  demo="agent/actions-stage"
+  minHeight={640}
+  caption="Pick a name and the agent morphs into it. It is painted with meaning(), so it also takes the colour of its work."
+/>
+
+An action is one thing the agent can be doing. There are nineteen, and each is its own
+entry, so a page ships only the ones it uses. The names describe the work for your code;
+the people using your product read what the agent is doing in words beside it.
+
+```tsx title="actions.ts"
+import { searching } from "@oona/aura/actions/searching";
+import { writing } from "@oona/aura/actions/writing";
+
+// `resting` is built into the agent and needs no import.
+export const ACTIONS = [searching, writing] as const;
+```
+
+Every action works on every [body](/agent/#bodies). The actions come with `@oona/aura`,
+which installing the [agent](/agent/#install) adds.
+
+## Choosing
+
+Start from what your AI is doing, not from the shape you like.
+
+| Your AI is | Use |
+| --- | --- |
+| idle, but present | `resting` |
+| hearing the person | `listening` |
+| talking back | `speaking` |
+| taking a recording | `recording` |
+| waiting on a model, kind of work unknown | `thinking` |
+| laying out steps | `planning` |
+| sorting, ranking, tidying | `organizing` |
+| calling a search tool | `searching` |
+| reading sources | `researching` |
+| measuring or comparing | `analyzing` |
+| condensing | `summarizing` |
+| streaming text | `writing` |
+| changing something that exists | `editing` |
+| making something new | `creating` |
+| running a long job | `working` |
+| calling other systems | `connecting` |
+| blocked on the person | `waiting` |
+| finished, just now | `done`, then `resting` after a moment |
+| failed | `stuck`, with the reason in words beside it |
+
+Use one agent per surface and move it between actions; never show two. A product rarely
+needs more than five or six actions. Pick the ones that match the work it really does.
+
+## Examples
+
+The six groups, each at 64 px. "Reads well from" is a judgement from looking at each action
+at 20, 28 and 64 px, not a measured limit. Below it an action still draws, but it is hard to
+tell from its neighbours.
+
+<Example
+  title="Presence"
+  demo="agent/actions-presence"
+  description="The agent is here: idle, hearing, talking or taking a recording. The last three follow a `level`."
+  minHeight={200}
+/>
+
+| Action | What the body does | Reads well from |
+| --- | --- | --- |
+| `resting` | A globe turning slowly and breathing, with one signature line in front | 20 px |
+| `listening` | The globe opens into a voice wave; its height follows `level` | 20 px |
+| `speaking` | Rings flow out from the centre, rippling with `level` | 28 px |
+| `recording` | Lines stand up as a ring of levels; a light sweeps round | 28 px |
+
+<Example
+  title="Thinking"
+  demo="agent/actions-thinking"
+  description="Work with nothing to show yet. `thinking` is the default when you do not know the kind."
+  minHeight={200}
+/>
+
+| Action | What the body does | Reads well from |
+| --- | --- | --- |
+| `thinking` | Lines leave the globe as orbits, each with a bright head | 20 px |
+| `planning` | Lines lay down as a board; one cell lifts, then the next | 20 px |
+| `organizing` | Loose lines drift, then settle in order, shortest to longest | 28 px |
+
+<Example
+  title="Finding"
+  demo="agent/actions-finding"
+  description="Looking, reading, measuring and condensing: most tool calls land here."
+  minHeight={200}
+/>
+
+| Action | What the body does | Reads well from |
+| --- | --- | --- |
+| `searching` | The globe looks around while a scan band sweeps it | 20 px |
+| `researching` | Lines become pages, turning one after another | 28 px |
+| `analyzing` | Lines stand in a row as bars that rise and fall | 20 px |
+| `summarizing` | Many lines fold into one short line, then open again | 28 px |
+
+<Example
+  title="Making"
+  demo="agent/actions-making"
+  description="Producing or changing something the person will see."
+  minHeight={200}
+/>
+
+| Action | What the body does | Reads well from |
+| --- | --- | --- |
+| `writing` | Rows of handwriting, faint at first, turning to ink as a bright pen passes | 20 px |
+| `editing` | Lines become cut clips; one lifts out and trades places | 28 px |
+| `creating` | The body shape-shifts: sphere, cube, pyramid, twisted tower | 28 px |
+
+At 20 px, `summarizing` and `editing` look alike, as do `researching` and `creating`. If a
+small mark has to tell them apart, the words beside it must.
+
+<Example
+  title="Doing"
+  demo="agent/actions-doing"
+  description="Long jobs and calls to other systems."
+  minHeight={200}
+/>
+
+| Action | What the body does | Reads well from |
+| --- | --- | --- |
+| `working` | The globe scrambles itself slab by slab, then solves itself and rests | 28 px |
+| `connecting` | Arcs reach from point to point, drawing a network | 28 px |
+
+<Example
+  title="Status"
+  demo="agent/actions-status"
+  description="Where the work stands. `waiting` means the agent needs the person; with `meaning()` it stays ink while the surface breathes."
+  minHeight={200}
+/>
+
+| Action | What the body does | Reads well from |
+| --- | --- | --- |
+| `waiting` | Lines gather into one loose ring that breathes and bobs | 20 px |
+| `done` | Back to the globe, still, with one soft pulse | 20 px |
+| `stuck` | The globe stops and tangles, shivering | 20 px |
+
+## Level
+
+`listening`, `speaking` and `recording` read a level from 0 to 1. Pass the `level` prop, or
+call `agent.level(value)` on an engine agent, with the loudness of a microphone or a stream.
+Your app opens the microphone and reads the level; Aura never opens one.
+Leave it `null` and the agent simulates a voice, so these actions still look alive before
+any audio arrives. The other sixteen actions ignore the level.
+
+### Ring shapes for voice
+
+`@oona/aura/actions/ring` has a second shape for three of these actions: `listening`,
+`speaking` and `thinking`, each drawn as a few loose loops that sit on top of each other as
+one ring. A voice pulls the loops apart and bends them deeper. They keep the same names, so
+`meaning()` and `announce` treat them as before. Import them in place of the wave-shaped
+ones; they are alternates, not new actions.
+
+```tsx
+import { listening, speaking, thinking } from "@oona/aura/actions/ring";
+```
+
+On the `lines` and `dottedLines` bodies each line is one loop. On the sphere the dotted ball
+swells and ripples instead. [Voice mode](/voice-mode/) shows all three.
+
+<Example
+  title="One level, three actions"
+  demo="agent/actions-level"
+  description="Drag the level, or switch it off and let the agent simulate one."
+  minHeight={300}
+/>
+
+```tsx title="use-level.ts" {9}
+// Loudness from a microphone your app opened, 0 to 1, once per frame. Aura never asks for one.
+export function readLevel(stream: MediaStream, onLevel: (level: number) => void) {
+  const context = new AudioContext();
+  const analyser = context.createAnalyser();
+  context.createMediaStreamSource(stream).connect(analyser);
+  const samples = new Uint8Array(analyser.fftSize);
+  let frame = requestAnimationFrame(function read() {
+    analyser.getByteTimeDomainData(samples);
+    onLevel(Math.min(1, (Math.max(...samples) - 128) / 64));
+    frame = requestAnimationFrame(read);
+  });
+  return () => {
+    cancelAnimationFrame(frame);
+    void context.close();
+  };
+}
+```
+
+[Voice mode](/voice-mode/) builds a whole screen on this.
+
+## Morphs
+
+A change of action takes 1.26 seconds. Each dot eases over 0.72 s and sets off up to 0.54 s
+late, so the body moves as one thing rather than sliding. On the sphere the delays are
+scattered, like a swarm. On the line bodies they run line by line and along each line.
+
+- **A morph can be interrupted.** Set a new action mid-morph and the next one starts from
+  exactly what is on screen.
+- **Dots travel; they never fade between actions.** A small twist and swell on the way
+  makes the change read as one movement.
+- **Under reduced motion there is no morph.** The new action's still frame replaces the old
+  one at once.
+
+These are the morph's own timings, from `frame.ts`. They are not springs; the springs are on
+[Motion](/motion/).
+
+## Writing your own action
+
+An action is a pure function of time: given a dot's line and its place along that line, it
+says where the dot is. The engine does the rest: the morph, the depth, the paint, every body.
+
+<Example
+  title="A spiral action"
+  demo="agent/actions-custom"
+  description="Implement `place` from the `Action` type and pass it in `actions` beside the built-in ones."
+  minHeight={280}
+/>
+
+`place(index, time, env, out)` reads and writes:
+
+| Name | Meaning |
+| --- | --- |
+| `time` | Seconds. Use it for anything that moves. |
+| `env.line`, `env.lines` | Which line this dot is on, and how many lines the body has. |
+| `env.along` | Where on its line the dot sits, 0 to 1. |
+| `env.count` | How many dots the body has. |
+| `env.level` | The level, 0 to 1, real or simulated. |
+| `out[0..2]` | Write `x`, `y`, `z`, in body radii: the body fits in -1 to 1. |
+| `out[3]` | Alpha, preset to 1. |
+| `out[4]` | Active, preset to 0. Active dots are drawn brighter, and `paint="accent"` colours them. |
+
+`place` must not allocate or read the DOM: it runs for every dot, every frame. An action may
+also define `scatter(index, time, env, out)`. The sphere, whose dots are free rather than on
+lines, uses it instead of `place` when it is there.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">Each action draws one still frame, and a change of action swaps the frame without a morph. The state still reads.</Fallback>
+  <Fallback for="reader">Action names are for your code. Say what the agent is doing in words beside it, and announce changes with `announce()` from `@oona/aura/announce`.</Fallback>
+  <Fallback for="server">The server sends an SVG still of the first action. See [Server rendering](/server-rendering/).</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["agent", "voice-mode", "chat-reply"]} />

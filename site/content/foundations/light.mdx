@@ -1,0 +1,236 @@
+export const metadata = {
+  title: "Light",
+  summary: "Seven lights, bloom, and when colour is allowed.",
+};
+
+<Stage
+  demo="foundations/light-stage"
+  minHeight={460}
+  caption="Seven lights, each on a lit edge. A palette is the one place lit edges sit side by side and stay on; in a product one edge lands, then goes. Switch bloom to see the glow scale."
+/>
+
+The interface is grey. The agent is light. Aura's seven colours say what the agent is
+doing, travel round an edge while it works, and light an edge for a moment when its work
+lands. Nothing it has finished with stays lit. Everything here is opt
+in: without it Aura is mono, and the agent, glass and presence all still work in ink.
+
+## Install
+
+<Install item="lights" />
+
+The beam and the gradients are separate items. Both work without `lights` installed and
+follow its variables when it is.
+
+<Install item="beam" />
+
+<Install item="gradients" />
+
+## Tokens
+
+### What each light means
+
+| Light | Means | Actions that carry it |
+| --- | --- | --- |
+| cyan | listening, finding | `listening`, `recording`, `searching`, `researching` |
+| blue | speaking, measuring, working | `speaking`, `analyzing`, `summarizing`, `working`, `connecting` |
+| violet | thinking, planning | `thinking`, `planning`, `organizing` |
+| magenta | making | `writing`, `editing`, `creating` |
+| mint | done | `done` |
+| coral | stuck | `stuck` |
+| amber | no assigned meaning | none |
+
+The right-hand column is `MEANING` from `@oona/aura/paints`, the map `meaning()` uses.
+`waiting` and `resting` carry no light: while the agent waits on the person its body stays
+ink, and the surface that holds the question breathes in the spectrum
+(`data-beam="breathe"`). Amber stays in the palette for a meaning of your own.
+
+### Three steps per light
+
+One value cannot work on both a white page and an ink surface, so each light has three.
+
+| Step | Variable | Use it for |
+| --- | --- | --- |
+| The light | `--aura-mint` | a beam, a glow, anything on ink, glass or media. The same in both schemes. |
+| Mark | `--aura-mint-mark` | a shape on the page: a bar, an edge. Deeper on white, the light itself in dark. |
+| Ink | `--aura-mint-ink` | small text on the page. Deeper still on white. |
+
+`data-aura-light="mint"` on an element points `--aura-hue`, `--aura-hue-mark` and
+`--aura-hue-ink` at that light for everything inside it. In Tailwind, use the variables
+directly: `text-(--aura-hue-ink)`, `bg-(--aura-blue-mark)`.
+
+### Bloom
+
+The light a lit thing spills onto what is around it. `--aura-bloom` scales every glow from 0
+to 1.
+
+| Setting | Value |
+| --- | --- |
+| Light scheme default | `0.3` |
+| Dark scheme default, and inside `aura-media` | `0.6` |
+| `data-aura-bloom="off"` · `"soft"` · `"full"` | `0` · `0.3` · `0.8` |
+
+Bloom is for live things: something working, or something that just landed. Selection,
+focus and a resting accent stay crisp.
+
+### Glow
+
+`aura-glow` lights one thing in three layers: a white-hot core, the body in its light, and a
+wide halo. It is for dark and media surfaces, where a mark on its own would sink. One lit
+thing per view. The agent's own version is the `glow()` paint with `bloom` on
+[`AuraAgent`](/agent/#paint).
+
+### The beam
+
+`aura-beam` puts light on an edge while `data-busy` is set, in three depths: a hairline on
+the edge, light that spills inside the surface, and bloom outside it. The head of the light
+is white-hot and the colour trails behind it, with a weaker echo on the far side.
+
+| Attribute | Values | |
+| --- | --- | --- |
+| `data-busy` | present or absent | the light fades in and out in 400 ms |
+| `data-beam` | none, `line`, `breathe`, `still` | none turns round the edge (working). `line` runs the bottom edge only (an input). `breathe` pulses the whole edge in place (the agent offers or asks). `still` lights the whole edge with no motion (stuck). |
+| `data-strength` | `quiet`, `standard`, `vivid` | sets `--aura-beam` to `0.32`, `0.6` or `1` |
+| `data-aura-light` | any of the seven lights | draws all five colours in that one light, so `coral` with `still` reads as stopped. Needs `lights`. |
+
+| Variable | Default | |
+| --- | --- | --- |
+| `--aura-beam` | `0.32` | strength, 0 to 1: how much light spills in and blooms out. It multiplies with `--aura-bloom`. At 0 the hairline still shows. |
+| `--aura-c1` to `--aura-c5` | cyan, blue, violet, magenta, warm | the five colours, blended in OKLCH |
+| `--aura-level` | not set | `line` only, 0 to 1. When set, the light stops sweeping, sits in the middle and its height follows the level. |
+| `--aura-beam-speed` | `3s` | one turn, one sweep or one breath |
+
+### The five gradients
+
+| Utility | Runs | Means |
+| --- | --- | --- |
+| `aura-grad-spectrum` | cyan, blue, violet, magenta | the agent at work: the beam's colours |
+| `aura-grad-live` | cyan down to blue | the one bar the agent is pointing at |
+| `aura-grad-up` | blue to cyan | a rise above your usual that the agent found |
+| `aura-grad-down` | coral to magenta | a fall below your usual that the agent found |
+| `aura-grad-predicted` | violet to magenta | anything the agent estimates |
+| `aura-lit-text` | the live gradient, clipped to text, with bloom | the one number the agent is pointing at |
+
+Each gradient sets `background-image` only.
+
+## Examples
+
+<Example
+  title="Edge"
+  demo="foundations/light-edge"
+  description='When work lands, one lit edge, then it goes. Add `aura-edge` with `data-aura-light="mint"` and remove it after about 1.5 s; the CSS does not fade it. It sets `box-shadow`, so add no shadow utility beside it.'
+  minHeight={280}
+/>
+
+<Example
+  title="Beam"
+  demo="foundations/light-beam"
+  description="Add `aura-beam` and set `data-busy` while the agent works. When the work lands, swap it for `aura-edge` for about 1.5 s, then remove both."
+  minHeight={260}
+/>
+
+The beam uses both of its element's pseudo-elements, `::before` and `::after`, and keeps
+them inside the element with `contain: layout`. Do not add another utility that draws with
+them to the same element.
+
+<Example
+  title="Beam strength"
+  demo="foundations/light-beam-strength"
+  description="`data-strength` is `quiet` by default, then `standard` and `vivid`. For an exact value set `--aura-beam` from 0 to 1."
+  minHeight={220}
+/>
+
+<Example
+  title="Beam on an input"
+  demo="foundations/light-beam-line"
+  description='`data-beam="line"` runs the light along the bottom edge only, so it suits a field the agent is filling.'
+  minHeight={220}
+/>
+
+<Example
+  title="Beam that hears you"
+  demo="foundations/light-beam-level"
+  description="The agent hearing the person: set `--aura-level` on the prompt's line beam and the light stops sweeping and rises with the voice. Your app opens the microphone; Aura never does."
+  minHeight={200}
+/>
+
+<Example
+  title="Beam that waits"
+  demo="foundations/light-beam-breathe"
+  description='`data-beam="breathe"` pulses the whole edge in place. Nothing travels: the agent offers something or asks, and waits on the person.'
+  minHeight={260}
+/>
+
+<Example
+  title="Beam that is stuck"
+  demo="foundations/light-beam-still"
+  description='`data-beam="still"` lights the whole edge and holds it. With `data-aura-light="coral"` the beam is drawn in that one light: the work cannot go on until someone acts.'
+  minHeight={260}
+/>
+
+Which mode to use for which state is on [Status](/status/).
+
+<Example
+  title="Your own beam colours"
+  demo="foundations/light-beam-colours"
+  description="Set `--aura-c1` to `--aura-c5` on the element or any parent. Here they point at Aura's mint, cyan and blue."
+  minHeight={220}
+/>
+
+Aura's own lights are tested for contrast on light and dark pages. Colours you set are not,
+so check them on both schemes.
+
+<Example
+  title="Gradients"
+  demo="foundations/light-gradients"
+  description="Five named gradients, each with one job. The spectrum is a swatch of the beam, never a fill level. Up and down come as a pair; predicted is also dashed and labelled."
+  minHeight={400}
+/>
+
+<Example
+  title="Lit text"
+  demo="foundations/light-lit-text"
+  description="`aura-lit-text` on the one number the agent is pointing at, once per surface. Every other number stays ink. In forced colours it becomes ordinary text."
+  minHeight={240}
+/>
+
+<Example
+  title="Colour for meaning on the agent"
+  demo="foundations/light-meaning"
+  description="`meaning()` from `@oona/aura/paints` gives the agent the colour of its work and cross-fades over 0.7 s. The shape carries the same meaning."
+  minHeight={280}
+/>
+
+A paint colours the frame after the engine has drawn it, so `@oona/aura/paints` loads only
+where it is used. Pass your own map of action names to lights to change the meanings:
+`meaning({ thinking: "blue" })`.
+
+## When to use colour
+
+One rule for the whole site and every product built with Aura.
+
+1. **Chrome stays monochrome.** Buttons, tabs, navigation, panels, tables and chart series
+   are drawn on your theme's greys. One accent, `--primary`, is for the button that
+   commits. Plain facts get no light.
+2. **Colour belongs to the agent and to what it is acting on.** A beam or an edge appears
+   only where the agent is working, offering, stuck, or has just landed something. A landed
+   edge goes after about 1.5 s.
+3. **The agent may take the colour of its work.** Ink is the default. With `meaning()` it
+   turns violet while it thinks, magenta while it writes and mint when it is done. While it
+   waits on the person it stays ink.
+4. **The field is a place, not a status.** The [field](/field/) is the one lit thing that
+   does not mean the agent is doing something: it is where the agent lives.
+
+Colour is never the only signal: a state carries a word, an estimate is dashed and labelled.
+A gradient always means light, so grey things never get one.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The beam holds still: a turning beam shows its head at the top, a line sits in the middle and a breathing edge stays lit. `meaning()` still changes colour, without the agent moving.</Fallback>
+  <Fallback for="reader">Lights are decoration. Say the state in words beside them; `label()` and `announce()` from `@oona/aura/announce` help.</Fallback>
+  <Fallback for="contrast">Unit tests check every light: a mark on white holds 3 to 1, ink on white 4.5 to 1. Blue and coral hold apart under colour blindness; blue and violet do not, so violet also needs a shape or a word. Under forced colours, edges use the system highlight colour and bloom is off.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["status", "colour", "field", "agent"]} />

@@ -1,0 +1,61 @@
+export const metadata = {
+  title: "Meter",
+  summary: "A bar for a real, measured fraction.",
+};
+
+<Stage demo="components/meter-stage" minHeight={440} caption="An export writes its file: the app counts the bytes, so the bar is a real fraction. Storage below is measured too. Both are ink." />
+
+A meter is one ink bar that grows on the spring. It shows a fraction your app has measured:
+bytes uploaded, frames exported, storage used. It is always ink, because a measured fraction is
+a plain fact, not the agent.
+
+## Install
+
+<Install item="meter" />
+
+This writes `meter.tsx` to `lib/aura/` and adds the `aura-meter` utility.
+
+## Usage
+
+```tsx title="upload-progress.tsx" {4}
+import { AuraMeter } from "@/lib/aura/meter";
+
+export function UploadProgress({ sent, total }: { sent: number; total: number }) {
+  return <AuraMeter value={sent / total} label="Uploading 12 clips" />;
+}
+```
+
+`value` runs from 0 to 1 and is clamped. `label` is required: the bar has no text of its own,
+so the label is what a screen reader says. Show the figure in words beside it if people need
+it.
+
+Use a meter only for a fraction you can measure. Agent work has no known length, so it never
+gets a bar, a step count or a percentage: show it with [Work](/work/).
+
+## Examples
+
+<Example
+  title="A measured value"
+  demo="components/meter-measured"
+  description="Each new `value` grows from the old one on the spring. The bar stays ink."
+  minHeight={220}
+/>
+
+## Props
+
+<Props of="AuraMeter" />
+
+The meter passes every other prop to its `div`.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The bar jumps to its new length.</Fallback>
+  <Fallback for="reader">A `progressbar` with `label` as its name and the value as a percentage. Say that a job finished in words, with `announce()` from `@oona/aura/announce`, rather than relying on the bar.</Fallback>
+  <Fallback for="server">Renders at its value as plain HTML and CSS, with no client script.</Fallback>
+  <Fallback for="contrast">Under forced colours the bar is outlined and filled with the system highlight colour.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["work", "loading", "stat", "dashboard"]} />

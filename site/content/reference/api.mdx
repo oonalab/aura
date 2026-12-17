@@ -1,0 +1,64 @@
+export const metadata = {
+  title: "API",
+  summary: "Every export, searchable.",
+};
+
+The engines are one npm package, `@oona/aura`, in TypeScript with no dependencies. Each
+subpath below is its own entry, so a page loads only what it imports. The full reference,
+generated from the source with TypeDoc, is at [API reference](/api/reference/index.html); every
+export in it has a doc comment, because CI fails the build when one is missing. React props
+are on each part's page under Props.
+
+## Entry points
+
+| Import | Holds | Reference |
+| --- | --- | --- |
+| `@oona/aura` | `spring`, the same as `@oona/aura/motion`. | [index](/api/reference/modules/index.html) |
+| `@oona/aura/motion` | `spring()`: a spring as a CSS `linear()` easing, a duration and a `cubic-bezier()` fallback. | [motion](/api/reference/modules/motion.html) |
+| `@oona/aura/agent` | `createAgent`, `still`, the built-in `resting` action and `sphere` body, and the `Action`, `Body` and `Paint` types. | [agent](/api/reference/modules/agent.html) |
+| `@oona/aura/actions/<name>` | One action per entry: `thinking`, `writing`, `searching` and fifteen more. | [actions](/api/reference/modules.html) |
+| `@oona/aura/actions/ring` | Ring-shaped `listening`, `speaking` and `thinking`, for voice mode. They carry the same names, so import them in place of the wave-shaped ones. | [ring](/api/reference/modules/actions_ring.html) |
+| `@oona/aura/bodies/*` | `lines` and `dottedLines`, the two bodies that are not built in. | [lines](/api/reference/modules/bodies_lines.html), [dotted lines](/api/reference/modules/bodies_dotted-lines.html) |
+| `@oona/aura/paints` | `gradient()` and `meaning()`, the `MARKS` and `MEANING` maps, and the `Light` type. | [paints](/api/reference/modules/paints.html) |
+| `@oona/aura/paints/glow` | `glow()`: the agent drawn as light, with a white-hot core and a coloured body. `bloom` on `AuraAgent` adds the halo. | [glow](/api/reference/modules/paints_glow.html) |
+| `@oona/aura/announce` | `label()` and `announce()`: words for what the agent does. | [announce](/api/reference/modules/announce.html) |
+| `@oona/aura/presence` | `createTraveller`, `grow` and `pointIn`: the agent goes somewhere, and surfaces grow out of it. | [presence](/api/reference/modules/presence.html) |
+| `@oona/aura/presence/moves` | `write`, `caretPoint`, `dock`, `bite`, `retreat`, `spawn` and `handOff`. | [moves](/api/reference/modules/presence_moves.html) |
+| `@oona/aura/cocreate` | `notice`, `carry`, `arrange` and `suggest`: a person and the agent on one surface. | [cocreate](/api/reference/modules/cocreate.html) |
+| `@oona/aura/glass` | `light()` and `morph()`, the script halves of `aura-light` and `aura-morph`. | [glass](/api/reference/modules/glass.html) |
+| `@oona/aura/reflow` | `reflow()`: neighbours slide and new items arrive when a list changes. | [reflow](/api/reference/modules/reflow.html) |
+
+The package is ES modules only, with `sideEffects: false`. Nothing touches the DOM when it is
+imported. What each entry costs is on [Performance](/performance/).
+
+## Actions
+
+`resting` is built in. These eighteen are separate imports from `@oona/aura/actions/<name>`.
+Voice mode imports ring-shaped `listening`, `speaking` and `thinking` from
+`@oona/aura/actions/ring` instead.
+
+| Group | Actions |
+| --- | --- |
+| Presence | `listening`, `speaking`, `recording` (and the built-in `resting`) |
+| Thinking | `thinking`, `planning`, `organizing` |
+| Finding | `searching`, `researching`, `analyzing`, `summarizing` |
+| Making | `writing`, `editing`, `creating` |
+| Doing | `working`, `connecting` |
+| Status | `waiting`, `stuck`, `done` |
+
+How to choose one is on [Actions](/actions/).
+
+## Registry components
+
+The React parts are not in the npm package. They are registry items, copied into `lib/aura/`
+by the shadcn CLI, and their props are on their own pages:
+
+| Export | File | Page |
+| --- | --- | --- |
+| `AuraAgent`, `AuraAgentProvider` | `agent.tsx` | [Agent](/agent/) |
+| `AuraMeter` | `meter.tsx` | [Meter](/meter/) |
+| `AuraNumber` | `number.tsx` | [Number](/number/) |
+| `AuraStat` | `stat.tsx` | [Stat](/stat/) |
+| `AuraWork`, `zoomFor`, `nextZoom`, `formatElapsed` | `work.tsx` | [Work](/work/) |
+| `AuraBars`, `AuraAxis`, `AuraDelta`, `AuraHeat` | `charts.tsx` | [Charts](/charts/) |
+| `AuraThread`, `AuraMessage`, `AuraPrompt` | `message.tsx`, `prompt.tsx` | [Chat parts](/chat-parts/) |

@@ -1,0 +1,99 @@
+export const metadata = {
+  title: "Field",
+  summary: "A slow coloured ground for hero and empty states.",
+};
+
+<Stage
+  demo="foundations/field-stage"
+  minHeight={460}
+  className="p-0 sm:p-0 place-items-stretch"
+  caption="Switch between the three vivid fields and the quiet wash. Vivid is a fixed world with white ink; quiet follows your theme."
+/>
+
+The field is the agent's lights as one slow mesh: a place the agent lives in. It is one
+element with no script and no canvas: four radial gradients over a base, with a noise tile
+against banding. It drifts by moving `background-position` only, and is in the first paint.
+
+## Install
+
+<Install item="field" />
+
+## Usage
+
+```tsx title="home.tsx" {1}
+<main className="aura-field aura-media grid min-h-dvh place-items-center" data-field="dawn">
+  <form className="aura-glass h-13 w-full max-w-md rounded-full px-5 shadow-lg">…</form>
+</main>
+
+<section className="aura-field grid place-items-center py-24" data-quiet>…</section>
+```
+
+A vivid field needs [`aura-media`](/surfaces/#the-media-world) on the same element so the
+ink on top turns white. Quiet does not: it stays on your theme's ink.
+
+## Tokens
+
+### Two strengths
+
+| | Markup | Behaves like |
+| --- | --- | --- |
+| Vivid | `aura-field aura-media`, optionally `data-field="dawn"` or `"dusk"` | a fixed world, like footage: the same in both themes |
+| Quiet | `aura-field` with `data-quiet` | a wash that follows the theme: the lights mixed into `--background` |
+
+| Vivid field | Built on |
+| --- | --- |
+| spectrum (no `data-field`) | cyan, blue, violet and magenta over a deep blue |
+| `dawn` | cyan, blue and a pale cyan over a cobalt, `#2466e6` |
+| `dusk` | violet, magenta and blue over a deep indigo |
+
+### Options
+
+| | Default | |
+| --- | --- | --- |
+| `data-field` | spectrum | `"dawn"` or `"dusk"` |
+| `data-quiet` | | the wash |
+| `data-still` | | no drift |
+| `--aura-field-1` to `--aura-field-4`, `--aura-field-0` | per field | the four lights and the base, to build your own |
+| `--aura-field-mix` | `20%`, `26%` in dark | strength of the quiet wash |
+| `--aura-field-speed` | `26s` | one drift, there and back |
+
+## Examples
+
+<Example
+  title="Behind glass"
+  demo="foundations/field-behind-glass"
+  description="The pairing the field is made for: a vivid field as the place, and the words on glass above it."
+  minHeight={320}
+/>
+
+<Example
+  title="Quiet wash"
+  demo="foundations/field-quiet"
+  description="`data-quiet` for home and empty states on a working screen. Your theme's ink holds on it."
+  minHeight={320}
+/>
+
+## Rule
+
+**A place, not a status light.** The field is the one named exception to "light means the
+agent": it says where you are, never what the agent is doing, so it does not change with
+the agent's state.
+
+**Never behind data.** A field is allowed in four places: home and empty states (quiet),
+the placeholder while the agent makes media (vivid), identity tiles, and covers. Tables,
+charts, lists and settings stay on the [surfaces](/surfaces/), because a coloured ground
+changes how every colour on top of it reads.
+
+Keep at most one drifting field on screen. A large animated gradient repaints every frame it
+moves, so use `data-still` on long pages, on anything that scrolls, and on low-power devices.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The field holds still.</Fallback>
+  <Fallback for="contrast">A vivid field has bright and dark areas that move, so no ink holds everywhere on it. Put text on [glass](/glass/) or a thick material, never directly on the field. Under forced colours the field becomes the system canvas.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["glass", "light", "surfaces"]} />

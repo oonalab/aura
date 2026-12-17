@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Accessibility",
+  summary: "Motion, transparency, contrast and screen readers, gathered.",
+};
+
+Aura honours the settings a person has chosen on their device, and every part keeps its
+meaning when motion, translucency or colour is taken away. Each part's page has a short
+"Accessibility and fallbacks" section; this page is the whole picture in one place.
+
+## Settings Aura honours
+
+| Setting | What Aura does |
+| --- | --- |
+| Reduced motion | Every end state is kept; the travel is dropped. |
+| Reduced transparency | Glass and materials turn solid `--background`, with no blur. |
+| More contrast | The same as reduced transparency: solid glass and materials. |
+| Forced colours | Parts draw in system colours, glass gets an outline, bloom and pointer light are removed. |
+
+None of these needs any code from you. The CSS parts answer the media queries themselves, and
+the engines check `prefers-reduced-motion` each time they start a move.
+
+## Reduced motion
+
+| Part | Under reduced motion |
+| --- | --- |
+| Agent | One still frame per action. Changing the action swaps the frame, so state still reads. |
+| Presence | `to` and `follow` jump and resolve at once. `grow` resolves without animating. |
+| Presence moves | `write` puts the whole text in at once, `spawn` fills every row at once, `dock` bends without animating, `retreat` hides, `handOff` moves the element. |
+| Co-creation | `suggest` shows the whole suggestion at once; `arrange` only reorders. `notice` still sets `--aura-near`, so wrap any lean you build on it in `motion-safe:`. |
+| `reflow` | The change is made with no slide. |
+| `aura-enter` | No rise, scale or blur; the element fades in. No stagger. |
+| Controls | The segmented thumb, switch and lens move at once. |
+| `aura-press`, `aura-morph` | Press does not scale; morph switches faces at once. |
+| Lights, beam, field | The beam and the field hold still. `meaning()` still changes the agent's colour. |
+| `AuraWork` | The mark holds one still frame; zooming in or out happens at once. The words and the time still change. |
+| `aura-pending` | The dots stay; the wave over the part being made holds still. |
+| Meter, number, charts | The bar, the digits and the chart bars reach their value at once. |
+| Prompt | It does not grow when focused. |
+| Scroll edge | Stays: it follows the person's own scrolling. |
+
+For your own motion on Aura's springs, apply them under `motion-safe:`. The springs themselves
+are on [Motion](/motion/).
+
+```tsx
+<div className="motion-safe:transition-transform motion-safe:ease-aura-flow" />
+```
+
+## Transparency and contrast
+
+Under `prefers-reduced-transparency: reduce` or `prefers-contrast: more`, every glass tier and
+both materials become solid `--background` with no blur. Nothing else changes, so layouts
+hold. Where the browser has no `backdrop-filter`, the glass fill rises to 92% so text never
+sits over sharp content.
+
+Contrast on glass is yours to check over your real content. The tiers and their fills are on
+[Glass](/glass/).
+
+Primary text (`--foreground`) meets 4.5 to 1 on every surface step with shadcn's default
+neutrals. Quiet text (`--muted-foreground`) on a panel is close to that line: keep it for labels
+and metadata, not for anything a person must read. Never put text directly on a vivid field;
+put it on glass or a thick material.
+
+## Forced colours
+
+| Part | Under forced colours |
+| --- | --- |
+| Agent | Draws in the system text colour and redraws when the mode switches on. |
+| Glass, materials | The system `Canvas` colour; glass also gets a one-pixel `CanvasText` outline. |
+| `aura-light` | The pointer highlight is removed. |
+| Lights, beam, lit text, field | Dots and edges use `Highlight`; lit text uses `CanvasText`; bloom is off; the field becomes the system canvas. |
+| Charts | Bars in `CanvasText`, bloom off. |
+| Meter | An outline; the bar uses `Highlight`. |
+| `AuraWork` | A one-pixel `CanvasText` outline round the work. |
+| `aura-pending` | A dashed `GrayText` outline, so the waiting box still shows. |
+| Delta | The direction is always in `text`, so it never depends on the bar. |
+| Status (the beam on the agent's work and its asks) | Bloom is off. The beam never carries the meaning alone: the question, the reason and the answers are always text. See [Status](/status/). |
+| Segmented control, lens | No animation; the selected trigger keeps the system's own style. |
+
+In forced colours the surface ladder collapses to one colour, so grouping must also be in the
+markup (headings, lists, regions), not only in fill.
+
+## Screen readers
+
+The agent is decoration. Its wrapper is `aria-hidden` unless you pass `aria-label` (with
+`role="img"`). Say what it is doing in words, and say what it did when it is done.
+
+`@oona/aura/announce` has two helpers:
+
+| Helper | What it does |
+| --- | --- |
+| `label(action, name)` | A phrase: `label("thinking", "Orbi")` is `"Orbi is thinking"`. For `aria-label` or a status line. |
+| `announce(text)` | Says text through one visually hidden, polite live region, created on first use and shared by every part. Saying the same text twice is heard twice. It never takes focus. |
+
+```tsx
+import { announce, label } from "@oona/aura/announce";
+
+<p role="status">{label(action, "Orbi")}</p>;
+announce(answer); // once, when the reply is complete
+```
+
+| Part | What a screen reader gets |
+| --- | --- |
+| Chat thread | Ordinary flow content. Add `role="log" aria-live="polite"` if new messages should be read. |
+| Number | Real text, read as the final value. |
+| Meter | `role="progressbar"` with its value and your `label`, for a measured fraction only. Announce completion in words. |
+| `AuraWork` | `say` is announced politely each time it changes; the mark is decoration. Each zoom is a button labelled with where it goes next. Answers in `children` are ordinary buttons. |
+| `aura-pending` | The content inside is hidden, so nothing half-made is read. Set `aria-busy` on the element while it waits, and say what is coming in words only when it is the agent's work. |
+| Charts | `role="img"` with your `label`. Pass `names` to bars and they become a group, each bar labelled with its name and value. |
+| Delta | The bar is hidden; the name and `text` are read, so the direction is always words. |
+| Travelling agent | Hidden. Say what the agent found in a live region. |
+| Suggestions from `suggest()` | Hidden. Announce the offer through `onOffer`. |
+| Status | The beam is hidden. `AuraWork` announces its `say` politely; the answers are ordinary buttons. A fact is a word in a badge. |
+
+Colour is never the only signal. The agent's action carries the same meaning in its shape as
+`meaning()` does in colour.
+
+## Keyboard and focus
+
+| Part | Behaviour |
+| --- | --- |
+| Stock shadcn controls | Aura only restyles them; roles, focus order and keyboard behaviour stay Radix's. `aria-selected` and `aria-checked` are untouched. |
+| Agent, presence, co-creation | Never take focus, never move the pointer, never move the caret in a field a person is typing in. |
+| `suggest()` | Tab keeps the suggestion, Escape dismisses it, any other key removes it and gives the field back. It offers only while the field is focused. |
+| `arrange()`, `handOff()` | The DOM is reordered at once, so focus and state inside the moved element survive. |
+| `morph()` | The hidden face is `inert`, so it cannot be focused or clicked. |
+| Glass utilities | Take no focus and do not change focus order. |
+
+## Related
+
+<Related ids={["motion", "glass", "light", "agent"]} />

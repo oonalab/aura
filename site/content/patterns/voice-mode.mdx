@@ -1,0 +1,173 @@
+export const metadata = {
+  title: "Voice mode",
+  summary: "Listening and speaking with a ring and a level.",
+};
+
+<Stage
+  demo="patterns/voice-mode"
+  minHeight={640}
+  className="place-items-stretch justify-items-center"
+  caption="Press Talk. The demo voice asks a question and the bar's bottom edge follows it; then the agent answers and the ring opens with its voice. Switch to Microphone to use your own voice; if the browser says no, the demo voice takes over."
+/>
+
+Voice mode is the agent wearing the ring. There is no separate ring part: the ring is a
+shape of three actions you already know, `listening`, `speaking` and `thinking`, from
+`@oona/aura/actions/ring`. A few loose loops sit on top of each other, so at rest you read one
+ring. A voice pulls the loops apart and bends them deeper. Your app supplies the level, from
+0 to 1. Aura never opens a microphone: you measure the audio and pass the number.
+
+## What is in it
+
+| Part | Its job here |
+| --- | --- |
+| [Agent](/agent/) | The ring itself. Each line of the `lines` or `dottedLines` body is one loop. |
+| `@oona/aura/actions/ring` | `listening`, `speaking` and `thinking` as rings. Listening moves gently, speaking moves fully with `level`, thinking holds round with a bright head running round. |
+| [Beam](/light/) | `data-beam="line"` on the bar you speak into. Your voice is the line on its bottom edge. |
+| [Status](/status/) | The state in words: Ready, Listening, Thinking, Speaking. A plain mono label with no light: the words are a plain fact. The lit line on the prompt is the agent hearing the person. |
+| `announce` from `@oona/aura/announce` | Says the finished answer once, in a polite live region. |
+
+**Colour.** Mono is the default: the ring is drawn in your text colour. For light, use the
+`glow` paint from `@oona/aura/paints/glow` and the agent's `bloom` prop. The ring then runs
+through the spectrum, white-hot where loops cross, with a blurred halo behind it. Light reads
+best on a dark surface. See [Light](/light/).
+
+**Bodies.** `lines` and `dottedLines` draw the ring. The sphere does not: on the sphere the
+same actions make the dotted ball swell and ripple with the level. That is by design.
+
+## Build it
+
+<Steps>
+<Step title="Get a level from your audio">
+
+A level is loudness, 0 to 1, read once a frame. For a microphone, connect the stream to an
+`AnalyserNode` and take the root mean square of each frame. For the agent's own voice, put
+the same analyser on your playback. Keep the device so you can let it go.
+
+```tsx title="voice-level.tsx" {8,12}
+export async function openMicrophone() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const context = new AudioContext();
+  const analyser = context.createAnalyser();
+  context.createMediaStreamSource(stream).connect(analyser);
+  const samples = new Float32Array(analyser.fftSize);
+  return {
+    read() {
+      analyser.getFloatTimeDomainData(samples);
+      return Math.min(1, Math.sqrt(samples.reduce((sum, s) => sum + s * s, 0) / samples.length) * 6);
+    },
+    close: () => (stream.getTracks().forEach((track) => track.stop()), context.close()),
+  };
+}
+```
+
+`useLevel(read)` in the full code reads it once a frame and returns the number for React.
+
+</Step>
+<Step title="Give the agent the ring shape">
+
+Install the [agent](/agent/). Import the ring-shaped actions in place of the wave-shaped
+ones, and draw the agent with the `lines` body. Four lines is a good ring.
+
+```tsx {1,6}
+import { listening, speaking, thinking } from "@oona/aura/actions/ring";
+import { lines } from "@oona/aura/bodies/lines";
+
+const ACTIONS = [listening, thinking, speaking] as const;
+
+<AuraAgent size={208} body={lines} lines={4} actions={ACTIONS} action={phase} level={level} />
+```
+
+The actions keep their names, so `meaning()` and your labels work as before.
+
+</Step>
+<Step title="Show the person's voice on the bar">
+
+While the person speaks, the ring listens with their level, and the bar they speak into
+shows the same level as the beam's line on its bottom edge.
+
+<Install item="beam" />
+
+```tsx {2-4}
+<div
+  className="aura-beam flex items-center gap-3 rounded-full bg-background p-2"
+  data-beam="line"
+  data-busy={listening || undefined}
+  style={{ "--aura-level": level } as CSSProperties}
+>
+```
+
+Set `data-busy` only while you are listening, so the line goes out when the microphone is off.
+
+</Step>
+<Step title="Speak from the playback level">
+
+When the answer plays, switch the source to your playback's analyser and set the action to
+`speaking`. The ring opens with the agent's own voice. When playback ends, set the action back
+and announce the answer once with `announce(answer)`.
+
+</Step>
+<Step title="Fall back when there is no microphone">
+
+`getUserMedia` throws when the person refuses, when there is no device, and on pages that
+are not served over HTTPS. Catch it, carry on with another source, and say what happened.
+
+```tsx {4-6}
+try {
+  mic.current = await openMicrophone();
+  voice = mic.current.read;
+} catch {
+  setInput("demo");
+  setNote("The microphone is not available, so the demo voice is speaking for you.");
+}
+```
+
+Ask for the microphone only from a button the person pressed, and call `close()` when the
+turn ends and when the screen unmounts, so the browser's recording light goes out.
+
+</Step>
+</Steps>
+
+## Full code
+
+Two files. The stage at the top of this page runs exactly these. The demo voice is a
+made-up loudness envelope, not audio; replace the agent's `demoVoice(2)` with your
+playback's level.
+
+<Source demo="patterns/voice-mode" />
+
+<Source demo="patterns/voice-level" />
+
+## Variations
+
+<Example
+  title="Six looks"
+  demo="patterns/voice-looks"
+  description="Three bodies, in mono and in light, all hearing the same voice. Lines and dotted lines draw the ring; the sphere swells instead."
+  minHeight={520}
+/>
+
+<Example
+  title="The knobs"
+  demo="patterns/voice-knobs"
+  description="The ring has no options of its own. `lines` sets how many loops, `fluid` how soft they are, and `--aura-bloom` how strong the halo is."
+  minHeight={300}
+/>
+
+<Example
+  title="In a chat box"
+  demo="patterns/voice-chat-box"
+  description="Inside a conversation, voice stays small: the prompt shows your voice with the beam's line, and its mark listens as a small ring."
+  minHeight={200}
+/>
+
+<Example
+  title="Full screen"
+  demo="patterns/voice-full-screen"
+  description="A whole screen for voice. `aura-media` keeps it dark in both themes, so the ring, lit with `glow` and `bloom`, is the one lit thing."
+  minHeight={480}
+  previewClassName="place-items-stretch"
+/>
+
+## Related
+
+<Related ids={["actions", "agent", "light", "chat-reply"]} />

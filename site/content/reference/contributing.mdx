@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Contributing",
+  summary: "How to add a part, and what CI checks.",
+};
+
+Aura lives in `packages/aura`: `core/` is the `@oona/aura` package, `registry/` holds the items
+the shadcn CLI installs, `site/` is this site, and `examples/` are two consumer projects. You
+need Node.js 24 and pnpm 10 or newer. The repository's `CONTRIBUTING.md` is the short version
+of this page.
+
+## Add a part
+
+<Steps>
+<Step title="Write the item">
+
+A new capability is its own registry item in `registry/registry.json`, and if it has an engine,
+its own subpath in `core/`. Nobody should pay for a part they did not add.
+
+- Name it `aura/<part>`; it installs as `@oona/aura/<part>`. Never reuse a shadcn item name.
+- React files go in `registry/items/<part>/` with an explicit `target` under `lib/aura/`.
+- Read shadcn's variables first. Add an `--aura-*` variable only for something shadcn has no
+  word for. Every utility, variable and keyframe starts with `aura-`.
+- No `window`, `document` or `matchMedia` at module scope. Server rendering imports every entry.
+- Honour reduced motion, reduced transparency and forced colours in the item itself.
+- Every export has a doc comment. Props tables on this site are generated from them.
+
+</Step>
+<Step title="Pass the size budgets">
+
+Add a row for a new engine entry to `core/scripts/size-gate.mjs`, and for a new item's CSS to
+`site/css-budget.mjs`. An item without a row fails CI. Raising a budget needs a reason in the
+pull request. The budgets are on [Performance](/performance/).
+
+```sh
+pnpm --filter @oona/aura typecheck
+pnpm --filter @oona/aura test
+pnpm --filter @oona/aura build
+pnpm --filter @oona/aura size
+pnpm aura:registry && pnpm aura:css
+```
+
+</Step>
+<Step title="Write its page">
+
+Every part has a page on this site, built from the same blocks in the same order. The rules,
+the kit and a checklist are in `site/AUTHORING.md`. In short:
+
+- The page is `site/content/<chapter>/<id>.mdx`; its id, title and summary come from
+  `site/lib/nav.ts`.
+- It opens with a `<Stage>` running the real part. Demos go in `site/demos/<chapter>/`, one idea
+  per file, importing only what a reader has.
+- One home per fact: spring values only on Motion, glass values only on Glass, sizes only on
+  Performance. Elsewhere, link.
+- Copy `content/agent/agent.mdx` for a part, `content/patterns/chat-reply.mdx` for a pattern.
+
+```sh
+pnpm --filter @oona/aura-site dev   # http://localhost:4174
+```
+
+</Step>
+<Step title="Open the pull request">
+
+Describe the change from the user's side first, then how you verified it. Add a line to
+`CHANGELOG.md` under Unreleased.
+
+</Step>
+</Steps>
+
+## What CI checks
+
+`.github/workflows/aura.yml` runs on every push and pull request that touches
+`packages/aura`, the lockfile or the workspace file. Each step is one command you can run
+locally, in this order.
+
+| Step | Command | Fails when |
+| --- | --- | --- |
+| Typecheck | `pnpm --filter @oona/aura typecheck` | A type error in `core/`. |
+| Test | `pnpm --filter @oona/aura test` | A unit test fails. |
+| Build | `pnpm --filter @oona/aura build` | The engine does not bundle. |
+| Size budgets | `pnpm --filter @oona/aura size` | An engine entry is over its gzip budget. |
+| API reference | `pnpm --filter @oona/aura docs:api` | An export has no doc comment, or a doc link is broken. |
+| Registry | `pnpm aura:registry` | `registry.json` is invalid or names a missing file. |
+| CSS budgets | `pnpm aura:css` | An item's CSS, or all of it together, is over budget, or an item has no row. |
+| Docs site | `pnpm --filter @oona/aura-site build` | A page, a demo, the engine, the registry or the API reference is missing. |
+| Browser check | `pnpm --filter @oona/aura-site check` | A page is broken in Chromium or Firefox: a console error, a failed request, a blank canvas or sideways scroll. |
+| Examples | `pnpm --filter "@oona/aura-example-*" build` | A consumer project stops building, so an install path broke. |
+
+Later steps read what earlier ones build, so the order matters. The browser check first
+installs Chromium and Firefox with Playwright. No step needs a secret, and nothing is
+published.
+
+## When a gate fails
+
+| Symptom | Likely cause |
+| --- | --- |
+| Size gate fails after a small change | `@oona/aura/agent` has almost no room left. Put the addition in its own entry. |
+| API reference fails | A new export, or a new field on an exported type, without a doc comment. |
+| CSS budgets say "no budget" | A new item without a row in `site/css-budget.mjs`. |
+| Docs site fails on a demo path | An `<Example>` or `<Stage>` names a file that is not in `site/demos/`. |
+| Browser check reports a blank canvas | An action or body drew nothing in that mode. Open the page in that mode locally. |
+| `--frozen-lockfile` fails | A `package.json` changed without the lockfile. |
+
+## Not automated yet
+
+- **Publishing to npm.** There is no release workflow. `@oona/aura` is published from `core/`.
+- **Safari.** The browser check covers Chromium and Firefox only.
+- **The registry in a real project.** The examples build against the workspace package, not
+  through `shadcn add` from a published address.

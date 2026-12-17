@@ -1,0 +1,126 @@
+export const metadata = {
+  title: "Agent",
+  summary: "A small body that shows what your AI is doing.",
+};
+
+<Stage demo="agent/stage" minHeight={460} caption="Click the agent to step through its actions. Every dot travels to its new place; nothing cuts or fades." />
+
+The agent is one body that morphs between actions. Each action rearranges the same dots, so
+the agent never cuts between two kinds of work: it is the avatar and the sign that it is
+working, in one. It comes in three bodies, takes your text colour, and costs 4 KB.
+
+## Install
+
+<Install item="agent" />
+
+This writes `agent.tsx` to `lib/aura/` under your source root and adds `@oona/aura` to your
+`package.json` if it is not there.
+
+## Usage
+
+```tsx title="reply-status.tsx" {8}
+import { thinking } from "@oona/aura/actions/thinking";
+import { writing } from "@oona/aura/actions/writing";
+import { AuraAgent } from "@/lib/aura/agent";
+
+const ACTIONS = [thinking, writing] as const;
+
+export function ReplyStatus({ streaming }: { streaming: boolean }) {
+  return <AuraAgent actions={ACTIONS} action={streaming ? "writing" : "thinking"} />;
+}
+```
+
+Changing `action` morphs the body; the component does not remount. Keep `actions` a module
+constant: a new array on every render would rebuild the agent. `resting` is built in, so an
+agent with no actions still breathes.
+
+## Examples
+
+<Example
+  title="Inline with text"
+  demo="agent/inline-text"
+  description="At 20 px the agent sits on a line of text and the words beside it say what it is doing."
+  minHeight={160}
+/>
+
+<Example
+  title="Sizes"
+  demo="agent/sizes"
+  description="Set `size`; never scale the agent with CSS. Each band has its own dot count and frame rate."
+  minHeight={280}
+/>
+
+| Size | Sphere dots | Most lines | Frame rate | Use |
+| --- | --- | --- | --- | --- |
+| below 40 px | 70 | 6 | 30 fps | inline marks, list rows |
+| 40 to 109 px | 160 | 9 | 60 fps | prompts, cards |
+| 110 px and up | 280 | 12 | 60 fps | empty states, heroes |
+
+<Example
+  title="Bodies"
+  demo="agent/bodies"
+  description="The dotted sphere is built in. `lines` and `dottedLines` are separate imports, so a page ships only the body it uses."
+/>
+
+A body is fixed for the life of an agent: changing the prop rebuilds it rather than morphing.
+Pick one body for a product and keep it, because the body is the agent's face.
+
+<Example
+  title="Paint"
+  demo="agent/paint"
+  description="Ink by default. `gradient()` lights the whole body; `meaning()` gives it the colour of its work: violet thinking, magenta writing, mint done, and ink while it waits on you. `glow()` with `bloom` draws it as light on a dark surface."
+  minHeight={260}
+/>
+
+The agent draws in the text colour of its element, so any text utility colours it and it
+follows light and dark with no extra work. `--aura-ink` overrides the ink, and
+`--aura-accent` (then `--primary`) is what `paint="accent"` lights. A paint colours the frame
+after the engine has drawn it, so colour adds nothing to the engine and
+`@oona/aura/paints` loads only where it is used. The rest of the interface stays monochrome;
+see [Light](/light/) for when colour is allowed.
+
+`glow()` from `@oona/aura/paints/glow` draws the agent as light: the spectrum turns round the
+body and dense ink runs white-hot. Set `bloom` on `AuraAgent` and it adds a blurred halo
+behind the body, scaled by `--aura-bloom`. Together they make the glow recipe: a white-hot
+core, the body, a halo. Use it on dark and media surfaces, for one lit thing per view.
+
+<Example
+  title="Driven by a level"
+  demo="agent/level"
+  description="Actions that react to a voice or a stream read `level`, 0 to 1. Leave it `null` and they simulate one."
+  minHeight={280}
+/>
+
+<Example
+  title="Without React"
+  demo="agent/without-react"
+  description="`createAgent` from `@oona/aura/agent` draws on any canvas. `set()` morphs, `level()` feeds a level, `destroy()` releases it."
+  minHeight={200}
+/>
+
+## Playground
+
+<Playground demo="agent/playground" />
+
+## Props
+
+<Props of="AuraAgent" defaults={{ action: '"resting"', body: "sphere", paint: '"mono"' }} />
+
+To give every agent in an app the same body and paint, wrap it in `AuraAgentProvider` with a
+module-constant `value`; an agent's own props still win.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">One still frame per action. Changing the action swaps the frame, so state still reads.</Fallback>
+  <Fallback for="reader">Decorative by default: the wrapper is `aria-hidden`. Say what the agent is doing in text beside it, or pass `aria-label` with `role="img"`. For changes, `label()` and `announce()` from `@oona/aura/announce` speak through one polite live region.</Fallback>
+  <Fallback for="server">An inline SVG still of the first action, `size` × `size`. The canvas draws the same frame when it mounts, so nothing jumps. See [Server rendering](/server-rendering/).</Fallback>
+  <Fallback for="contrast">Under forced colours the agent draws in the system text colour and redraws when the mode changes. Nothing about it depends on colour alone.</Fallback>
+</Fallbacks>
+
+Off screen or in a hidden tab, nothing is drawn. Sizes and budgets are on
+[Performance](/performance/).
+
+## Related
+
+<Related ids={["actions", "presence", "chat-reply"]} />

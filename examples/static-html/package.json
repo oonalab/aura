@@ -1,0 +1,14 @@
+{
+  "name": "@oona/aura-example-static-html",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aura on a plain HTML page: the still is written at build time, the engine loads as an ES module.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && python3 -m http.server 4174 --directory dist"
+  },
+  "dependencies": {
+    "@oona/aura": "workspace:*"
+  }
+}

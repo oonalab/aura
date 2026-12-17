@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "Chat parts",
+  summary: "Thread, message and prompt.",
+};
+
+<Stage demo="components/chat-stage" minHeight={520} caption="Type a question and send it. The agent moves to the newest reply; earlier replies keep an empty slot. The prompt's own mark listens while you type." />
+
+The pieces of a conversation with an agent: a thread, a message and the bar you type in.
+What you said is a bubble. The agent's reply has no bubble: it is the page's own text beside
+the agent's mark, so it can hold anything a page can.
+
+The parts do not fetch or stream. For the whole behaviour, which action the mark takes when
+and how to announce a finished reply, follow the [Chat reply](/chat-reply/) pattern.
+
+## Install
+
+<Install item="chat-parts" />
+
+This writes `message.tsx` (`AuraThread` and `AuraMessage`) and `prompt.tsx` (`AuraPrompt`) to
+`lib/aura/`, and adds the `aura-thread`, `aura-msg` and `aura-prompt` utilities. The mark is
+an [Agent](/agent/); install it too.
+
+## Usage
+
+```tsx title="conversation.tsx" {8}
+import { AuraAgent } from "@/lib/aura/agent";
+import { AuraMessage, AuraThread } from "@/lib/aura/message";
+
+export function Conversation({ answer }: { answer: string }) {
+  return (
+    <AuraThread>
+      <AuraMessage from="you">Why did Tuesday do so well?</AuraMessage>
+      <AuraMessage from="agent" mark={<AuraAgent size={24} />}>
+        {answer}
+      </AuraMessage>
+    </AuraThread>
+  );
+}
+```
+
+Before the reply has any text, its slot shows [Work](/work/): `AuraWork` at `zoom="auto"`,
+which shows nothing for the first 300 ms, then the mark, then what the agent is doing. Once
+text streams, the text sits beside the agent's mark: writing, done for a moment, then
+resting. Do not add a spinner or typing dots.
+
+## Examples
+
+<Example
+  title="A thread"
+  demo="components/chat-thread"
+  description='`from="you"` is a bubble. `from="agent"` is plain text beside its `mark`.'
+  minHeight={240}
+/>
+
+<Example
+  title="The prompt"
+  demo="components/chat-prompt"
+  description="A form with the agent's mark first, then your input and send button. The mark listens while the person types."
+  minHeight={180}
+/>
+
+To float the prompt over content, add a glass utility: `className="aura-glass shadow-lg"`.
+See [Glass](/glass/).
+
+<Example
+  title="One agent per thread"
+  demo="components/chat-one-agent"
+  description="Only the newest reply is live. Earlier replies keep an empty slot the size of the mark, so their text stays aligned."
+  minHeight={320}
+/>
+
+Older replies that need a mark at all can show a still: see
+[Server rendering](/server-rendering/).
+
+<Example
+  title="A reply that holds more"
+  demo="components/chat-rich-reply"
+  description="The reply is page content: a stat, a chart or a card to keep sits in it as it is."
+  minHeight={300}
+/>
+
+## Props
+
+### AuraMessage
+
+<Props of="AuraMessage" />
+
+### AuraPrompt
+
+<Props of="AuraPrompt" />
+
+`AuraThread` has no props of its own: it is a `div` with the `aura-thread` column. All three
+pass every other prop to their element.
+
+## Accessibility and fallbacks
+
+<Fallbacks>
+  <Fallback for="motion">The prompt does not grow when focused, and new messages appear without the rise.</Fallback>
+  <Fallback for="reader">Give the thread `role="log"` and `aria-live="polite"` if new messages should be announced, and say a finished reply once, not token by token. The mark is decoration. The prompt has no visible label, so its input needs an `aria-label`.</Fallback>
+  <Fallback for="keyboard">The prompt is a form: Enter submits. Focus order is the order of your children.</Fallback>
+  <Fallback for="server">The thread, the messages and the prompt are plain HTML and CSS. The agent mark renders its still until it mounts.</Fallback>
+</Fallbacks>
+
+## Related
+
+<Related ids={["chat-reply", "agent", "work", "glass"]} />

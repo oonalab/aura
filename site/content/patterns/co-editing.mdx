@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Co-editing",
+  summary: "An agent suggests inside your document and you decide.",
+};
+
+<Stage
+  demo="patterns/co-editing"
+  minHeight={560}
+  className="place-items-stretch"
+  caption="Click after the last word of the first paragraph, type a few letters and pause: the agent offers the rest of the sentence. Tab keeps it, Esc dismisses it. Or press Write the next paragraph and watch the agent write as the caret; click into its text to stop it."
+/>
+
+A document is the person's. The agent may write in it, but what it writes looks different
+until the person takes it, and the person can always stop it. Both directions are here:
+you start a sentence and the agent finishes it, or the agent drafts a paragraph and you
+decide whether it stays.
+
+## What is in it
+
+| Part | Its job here |
+| --- | --- |
+| [Agent](/agent/) | One body. It rests beside the toolbar and moves to the caret while it writes. |
+| `suggest` from [Co-creation](/co-creation/) | Ghost text after a pause. Tab keeps it, Esc dismisses it, any other key gives the field back untouched. |
+| `write` from [Presence](/presence/) | Writes real text a few characters at a time and reports each caret position, so the agent can ride it. |
+| `aura-owner-text` from [Co-creation](/co-creation/), the beam from [Status](/status/) | Dimmed text on what the agent wrote, and a breathing edge on the paragraph while it asks to be kept. |
+| `announce` from `@oona/aura/announce` | Says the suggestion and the finished draft, in words. |
+
+**Colour.** The page is ink on white. The agent turns magenta while it writes, with
+`meaning()`. The breathing beam on a finished paragraph is the one light on the page that
+says "not yours yet". Nothing moves when ownership changes: the light and the text colour
+fade, and the paragraph stays where it is.
+
+## Build it
+
+<Steps>
+<Step title="Follow the caret">
+
+The agent travels to where the paragraph starts. From there it is the cursor: `write`
+appends one real text node and calls `onStep` with the viewport point just past the last
+character, and the agent `jump`s there, a step at a time, the way a caret moves.
+
+<Install item="cocreate" />
+
+```tsx {1,5}
+await agent.follow(() => afterCaret(caretPoint(target)));
+await write(target, draft, {
+  signal,
+  onStep: (caret) => {
+    const at = afterCaret(caret);
+    agent.jump(at.x, at.y);
+  },
+});
+```
+
+`afterCaret` turns the viewport point into the scene's box and moves it half the agent's
+width to the right, so the agent sits after the text, never on it.
+
+</Step>
+<Step title="Show a suggestion">
+
+Attach `suggest` to a `contenteditable` field once. After a 1.1 s pause it asks `complete`
+for the rest of the sentence and shows it as text that is not the person's yet. Pass the
+`signal` to your model call: a new keystroke cancels it.
+
+```tsx {2}
+const stop = suggest(field.current!, {
+  complete: (text, signal) => fetchContinuation(text, { signal }),
+  onOffer(text) {
+    setAction("writing");
+    announce(`Orbi suggests: ${text}. Tab to keep, Escape to dismiss.`);
+  },
+  onKeep: goHome,
+  onDismiss: goHome,
+});
+```
+
+The suggestion is hidden from screen readers, because it is not the field's value. Say it
+through `onOffer`, and print the keys near the field.
+
+</Step>
+<Step title="Keep or dismiss">
+
+`suggest` handles the keys: Tab keeps and puts the caret after the new text, Esc removes
+it. For a drafted paragraph, give the person two buttons, and stop the agent the moment
+they touch its text.
+
+```tsx {1}
+onPointerDown={() => paragraph.writing && stopWriting.current?.abort()}
+```
+
+The agent never takes focus and never moves the person's caret.
+
+</Step>
+<Step title="Mark what the agent wrote">
+
+Set `data-owner="agent"` on the text while the agent owns it, so it stays dimmed. When the
+agent has finished, the block asks: the beam breathes until the person keeps or discards it.
+
+<Install item="beam" />
+
+```tsx {3,6}
+<div
+  data-beam="breathe"
+  data-busy={(paragraph.owner === "agent" && !paragraph.writing) || undefined}
+  className="aura-beam rounded-md px-2"
+>
+  <p className="aura-owner-text" data-owner={paragraph.owner} />
+</div>
+```
+
+Pair the light with words ("Orbi wrote this") and the Keep and Discard buttons: the beam is
+never the only signal.
+
+</Step>
+</Steps>
+
+## Full code
+
+One file. The stage at the top of this page runs exactly this. `complete` and the drafts
+are faked; replace them with your model's calls.
+
+<Source demo="patterns/co-editing" />
+
+## Variations
+
+<Example
+  title="A card being edited"
+  demo="patterns/co-editing-card"
+  description="One card, three lights in turn: the beam turns while the agent works, `aura-edge` lands in mint, then the beam breathes until the person keeps or undoes it."
+  minHeight={320}
+/>
+
+A card never wears two of these lights at once. Each says one thing: working, landed, not
+yours yet. The full rule is on [Status](/status/).
+
+## Related
+
+<Related ids={["co-creation", "presence", "agent-on-a-canvas"]} />
