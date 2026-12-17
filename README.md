@@ -4,8 +4,8 @@ Aura is a design system for interfaces where a person and an AI agent share the 
 extends [shadcn/ui](https://ui.shadcn.com): parts install through the shadcn CLI, take your
 theme, and land in your repository as code you own.
 
-> **Status: pre-release.** Aura is being built inside Orbi, its first product, one slice at a
-> time. Nothing is published to npm or to a public registry yet.
+> **Status: early.** Aura was first built inside Orbi, its first product. Below 1.0, a minor
+> version can contain breaking changes; the [changelog](https://github.com/oonalab/aura/blob/main/CHANGELOG.md) lists them.
 
 ## What is here
 
@@ -18,7 +18,7 @@ theme, and land in your repository as code you own.
 | Components | `npx shadcn@latest add @oona/aura/work` | Controls, meter, number, stat, work, charts and chat parts. |
 | Engines | installed for you as `@oona/aura` | Framework-free TypeScript with no dependencies. Import a subpath to load only what you use: `@oona/aura/agent`, `@oona/aura/actions/thinking`, `@oona/aura/motion`. |
 
-The registry holds twenty-one items. The documentation site lists every one on its
+The registry holds twenty-one items. The [documentation site](https://oonalab.github.io/aura/) lists every one on its
 Introduction page, explains the choices behind them on its Principles page, and lists sizes
 on its Performance page.
 
@@ -31,20 +31,20 @@ Aura needs a shadcn project on Tailwind CSS v4.
    ```json
    {
      "registries": {
-       "@oona": "https://<registry-host>/r/{name}.json"
+       "@oona": "https://oonalab.github.io/aura/r/{name}.json"
      }
    }
    ```
-
-   The public host is not live yet. Inside this repository, build the registry and install
-   from disk instead; see the Installation page
-   (`site/content/start/installation.mdx`).
 
 2. Add the theme, then only the parts you use:
 
    ```sh
    npx shadcn@latest add @oona/aura
+   npx shadcn@latest add @oona/aura/agent
    ```
+
+Without React or shadcn, install the engines on their own with `npm install @oona/aura`. The
+[Installation page](https://oonalab.github.io/aura/installation/) covers both.
 
 ## Principles
 
@@ -60,21 +60,22 @@ Aura needs a shadcn project on Tailwind CSS v4.
 
 ## Documentation
 
-The documentation is a site with live previews that run the real parts. Run it locally:
+The documentation is at [oonalab.github.io/aura](https://oonalab.github.io/aura/), with live previews that run the
+real parts. To run it locally:
 
 ```sh
-pnpm aura:site                          # engine, registry, API reference, then the site
-pnpm --filter @oona/aura-site preview   # http://localhost:4173
-pnpm --filter @oona/aura-site dev       # http://localhost:4174, with hot reload
+pnpm build:site                        # engine, registry, API reference, then the site
+pnpm --filter @oona/aura-site preview  # http://localhost:4173
+pnpm --filter @oona/aura-site dev      # http://localhost:4174, with hot reload
 ```
 
-Pages are MDX in `site/content/<chapter>/`; see [docs/README.md](docs/README.md). The API
+Pages are MDX in `site/content/<chapter>/`; see [docs/README.md](https://github.com/oonalab/aura/blob/main/docs/README.md). The API
 reference is generated from the source with `pnpm --filter @oona/aura docs:api`.
 
 ## Repository layout
 
 ```
-packages/aura/
+aura/
   core/       @oona/aura, the engines (TypeScript, no dependencies)
   registry/   registry.json and the items the shadcn CLI installs
   docs/       a pointer to the site, and the generated API reference
@@ -84,8 +85,9 @@ packages/aura/
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](https://github.com/oonalab/aura/blob/main/CONTRIBUTING.md). Security reports: [SECURITY.md](https://github.com/oonalab/aura/blob/main/SECURITY.md).
 
 ## Licence
 
-Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache-2.0. See [LICENSE](https://github.com/oonalab/aura/blob/main/LICENSE) and [NOTICE](https://github.com/oonalab/aura/blob/main/NOTICE). The stock shadcn/ui components the
+documentation site uses are MIT: see [site/components/ui/LICENSE](https://github.com/oonalab/aura/blob/main/site/components/ui/LICENSE).

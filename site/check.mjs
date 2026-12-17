@@ -6,7 +6,7 @@
 // Every page loads in five modes (light, dark, reduced motion, forced colours, phone width)
 // and must be written, with no console errors, no failed requests, no blank canvas and no
 // sideways scroll. Then the shell and the page kit are driven the way a reader would drive
-// them. Build the site first: `pnpm aura:site`.
+// them. Build the site first: `pnpm build:site`.
 import { createReadStream, existsSync, readdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize } from "node:path";
@@ -28,7 +28,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 const NOT_PAGES = new Set(["_next", "_not-found", "404", "lib", "r"]);
 
 if (!existsSync(join(DIST, "index.html"))) {
-  console.error("No built site at site/dist. Run `pnpm aura:site` first.");
+  console.error("No built site at site/dist. Run `pnpm build:site` first.");
   process.exit(1);
 }
 const PAGES = ["/", ...readdirSync(DIST).filter((name) => !NOT_PAGES.has(name) && existsSync(join(DIST, name, "index.html"))).map((name) => `/${name}/`)];

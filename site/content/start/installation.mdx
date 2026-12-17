@@ -26,13 +26,10 @@ Add the `@oona` registry to `components.json`, once.
 ```json title="components.json"
 {
   "registries": {
-    "@oona": "https://<registry-host>/r/{name}.json"
+    "@oona": "https://oonalab.github.io/aura/r/{name}.json"
   }
 }
 ```
-
-The public host is not live yet. Until it is, install from a local build: see
-[From a local build](#from-a-local-build).
 
 </Step>
 <Step title="Add the theme">
@@ -117,15 +114,15 @@ code, because it watches the class on `<html>`.
 Inside the Aura repository the registry is built to disk and installed by path:
 
 ```sh
-pnpm aura:registry
-npx shadcn@latest add packages/aura/registry/public/r/aura.json
+pnpm build:registry
+npx shadcn@latest add ./registry/public/r/aura.json
 ```
 
 A part that depends on another item still resolves it through the `@oona` registry in
 `components.json`, so point that at a local server while developing:
 
 ```sh
-npx serve packages/aura/registry/public -l 8765
+npx serve registry/public -l 8765
 # components.json: "@oona": "http://localhost:8765/r/{name}.json"
 ```
 

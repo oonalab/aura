@@ -1,0 +1,70 @@
+name: Docs
+
+# Publishes site/dist to GitHub Pages: the documentation, the registry JSON
+# (r/*.json) and the engine as ES modules (lib/*.js).
+#
+# Needs Pages enabled for this repository with "GitHub Actions" as the source. Until then
+# the deploy job fails harmlessly; the build is also checked on every change by ci.yml.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: docs
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Reads the pnpm version from `packageManager` in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.1"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Pages serves a project site under /<repository>; a custom domain serves it at the root.
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # Engine, registry JSON, API reference, then the pages that use all three.
+      - name: Build site
+        run: pnpm build:site
+        env:
+          AURA_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,7 +2,7 @@ import createMDX from "@next/mdx";
 import { fileURLToPath } from "node:url";
 import { CODE_THEMES } from "./lib/mdx/code-theme.mjs";
 
-// Empty for a root deploy; "/orbi" (for example) under a GitHub Pages project sub-path.
+// Empty for a root deploy; "/aura" (for example) under a GitHub Pages project sub-path.
 const basePath = process.env.AURA_BASE_PATH ?? "";
 
 // Plugins are passed by name or absolute path, with plain-data options, so the config stays

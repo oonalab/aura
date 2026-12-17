@@ -2,6 +2,7 @@
 // Mapped onto MDX's elements in mdx-components.tsx, so pages never style text by hand.
 import Link from "next/link";
 import type { ComponentProps } from "react";
+import { asset } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./copy-button";
 import { PRE_CLASSES } from "./code-frame";
@@ -26,6 +27,8 @@ export const blockquote = (props: P<"blockquote">) => (
 
 export function a({ href = "", className, ...props }: P<"a">) {
   const classes = cn("font-medium underline decoration-foreground/25 underline-offset-[3px] transition-colors hover:decoration-foreground", className);
+  // Static files (TypeDoc's pages) are not routes: a Link would try to prefetch them.
+  if (href.startsWith("/") && href.endsWith(".html")) return <a href={asset(href)} className={classes} {...props} />;
   if (href.startsWith("/") || href.startsWith("#")) return <Link href={href} className={classes} {...props} />;
   return <a href={href} className={classes} target="_blank" rel="noreferrer" {...props} />;
 }

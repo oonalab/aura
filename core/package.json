@@ -7,11 +7,11 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oona/orbi.git",
-    "directory": "packages/aura/core"
+    "url": "git+https://github.com/oonalab/aura.git",
+    "directory": "core"
   },
-  "homepage": "https://github.com/oona/orbi/tree/main/packages/aura#readme",
-  "bugs": "https://github.com/oona/orbi/issues",
+  "homepage": "https://oonalab.github.io/aura/",
+  "bugs": "https://github.com/oonalab/aura/issues",
   "keywords": [
     "design-system",
     "shadcn",

@@ -46,5 +46,5 @@
     "invalidLink": true,
     "notDocumented": true
   },
-  "sourceLinkTemplate": "https://github.com/oona/orbi/blob/{gitRevision}/{path}#L{line}"
+  "sourceLinkTemplate": "https://github.com/oonalab/aura/blob/{gitRevision}/{path}#L{line}"
 }

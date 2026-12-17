@@ -89,7 +89,7 @@ All of these are inside the baseline above.
 | --- | --- | --- |
 | Chromium | Automated: every docs page and live preview, in light, dark, reduced motion, forced colours and at phone width | Clean |
 | Firefox | The same automated run | Clean. Headless Firefox computes the backdrop blur but does not paint it, which is how the 92% fallback was found. |
-| Safari | Not checked yet | Unknown. Expect it to work from 17.2; please [report](https://github.com/oona/orbi/issues) what you see. |
+| Safari | Not checked yet | Unknown. Expect it to work from 17.2; please [report](https://github.com/oonalab/aura/issues) what you see. |
 
 "Clean" means no console errors, no failed requests, no blank canvas and no sideways scroll.
 CI runs this on every change with `pnpm --filter @oona/aura-site check`; see

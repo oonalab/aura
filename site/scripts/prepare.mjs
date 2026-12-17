@@ -26,6 +26,6 @@ const props = readProps(site("tsconfig.json"), site("lib/aura"), files);
 writeFileSync(site("lib/props.generated.json"), `${JSON.stringify(props, null, 2)}\n`);
 console.log(`props.generated.json: ${Object.keys(props).join(", ")}`);
 
-copyOutput(aura("registry/public/r"), site("public/r"), "registry JSON", "pnpm aura:registry");
-copyOutput(aura("core/dist"), site("public/lib"), "engine modules", "pnpm aura:build");
+copyOutput(aura("registry/public/r"), site("public/r"), "registry JSON", "pnpm build:registry");
+copyOutput(aura("core/dist"), site("public/lib"), "engine modules", "pnpm build");
 copyOutput(aura("docs/api"), site("public/api/reference"), "API reference", "pnpm --filter @oona/aura docs:api");

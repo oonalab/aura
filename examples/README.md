@@ -15,8 +15,7 @@ In both, view the page source: the agent is inline SVG in the HTML before any sc
   and writes the registry's styles there as plain CSS (`lib/aura/aura.css`), because the
   example does not run Tailwind. Neither is committed. In a real project the shadcn CLI does
   both.
-- `next-ssr` builds with `--webpack`. Inside this monorepo Turbopack treats the repository
-  root as the project root and picks up the host application's files; a standalone project
-  does not need the flag.
+- `next-ssr` builds with `--webpack`. Inside this workspace Turbopack treats the repository
+  root as the project root; a standalone project does not need the flag.
 - `static-html` copies the engine next to the page. On a real site, import it from a
   versioned CDN URL instead.

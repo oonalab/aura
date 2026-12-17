@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  # release.yml runs these gates before it publishes.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# When called from release.yml, `github.workflow` is the caller's name, so a release run
+# and the ordinary push run on main never cancel each other.
+concurrency:
+  group: ${{ github.workflow }}-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    name: Engines + registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Reads the pnpm version from `packageManager` in package.json.
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.1"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      # Hard gate: every public entry stays inside its gzip budget.
+      - name: Size budgets
+        run: pnpm --filter @oona/aura size
+
+      # Hard gate: every export documented, every link resolves.
+      - name: API reference
+        run: pnpm --filter @oona/aura docs:api
+
+      # The registry must build from source; the JSON is never committed.
+      - name: Build registry
+        run: pnpm build:registry
+
+      # Hard gate: every registry item's CSS stays inside its gzip budget.
+      - name: CSS budgets
+        run: pnpm check:css
+
+      # The docs site must build from the same sources: MDX pages, engine, registry, API reference.
+      - name: Build docs site
+        run: pnpm --filter @oona/aura-site build
+
+      # Hard gate: every page and live preview in real browsers (the Browser support page).
+      - name: Install browsers
+        run: pnpm --filter @oona/aura-site exec playwright install --with-deps chromium firefox
+
+      - name: Check the site in Chromium and Firefox
+        run: pnpm --filter @oona/aura-site check
+
+      # The examples are consumers: if they stop building, an install path broke.
+      - name: Build examples
+        run: pnpm --filter "@oona/aura-example-*" build
+
+  # What users install is the tarball, not `src/`: pack it, install it into an empty
+  # project and import every entry, on the oldest supported Node line and the one CI uses.
+  package:
+    name: Published package (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24.22.1"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Pack, install and import the tarball
+        run: pnpm check:package
